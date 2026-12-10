@@ -23,4 +23,11 @@ export default [
       globals: { ...globals.node },
     },
   },
+  {
+    // テストは vitest のグローバル（describe・it・expect・vi など）を使う
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.vitest },
+    },
+  },
 ];

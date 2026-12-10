@@ -3,7 +3,8 @@
 // 移行やリファクタリングの前後で結果が変わっていないことを確かめるためのもの。
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+// describe・it・expect・beforeAll・afterAll・vi は import せず、vitest が用意するグローバルを使う
+// （理由は vite.config.js の test.globals を参照）
 import analyze from '../src/mixins/analyze';
 import common from '../src/mixins/common';
 

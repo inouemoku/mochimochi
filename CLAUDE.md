@@ -49,6 +49,7 @@ yarn test:update                # スナップショットを更新
 - `tests/setup.js` — happy-dom とブラウザの違い（`style.color` の形式）を補正している。
   - happy-dom の `innerText` と `Attr.nodeValue` はブラウザと違う値を返すため、解析処理では使わず `textContent` と `getAttribute` を使う。
   - テストで不具合らしい動きが出たら、アプリの不具合と決める前に、ブラウザ（ヘッドレス Chrome など）でも同じになるか確かめる。
+- テストでは `'vitest'` を import せず、グローバルの `describe`・`it`・`expect`・`vi` などを使う（`test.globals: true`）。Windows で小文字のドライブ文字から起動すると vitest が二重に読み込まれ、「Vitest failed to find the runner」で失敗するため。
 - スナップショットの差分は、意図した変更かどうかを確認してから `yarn test:update` で更新する。リファクタリングや移行では差分が出てはいけない。
 
 ## ディレクトリ構成

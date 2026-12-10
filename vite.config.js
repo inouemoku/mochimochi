@@ -24,5 +24,9 @@ export default defineConfig({
     environment: 'happy-dom',
     include: ['tests/**/*.test.js'],
     setupFiles: ['tests/setup.js'],
+    // テストから 'vitest' を import しない。Windows で vitest を小文字のドライブ文字（e:\…）で起動すると、
+    // テスト側の import は大文字（E:/…）のパスになって vitest が二重に読み込まれ、
+    // 「Vitest failed to find the runner」で失敗する（vitest 5.1.2 の不具合）。
+    globals: true,
   },
 });
