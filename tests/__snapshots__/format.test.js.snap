@@ -493,8 +493,9 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
       "name": "雑談",
     },
     {
-      "background_color": "#f7f7f7",
-      "line_color": "#aaa",
+      "background_color": "#fafff4",
+      "key": "tab0",
+      "line_color": "#7FBE1D",
       "name": "KP",
     },
     {
@@ -1007,8 +1008,9 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
       "name": "雑談",
     },
     {
-      "background_color": "#f7f7f7",
-      "line_color": "#aaa",
+      "background_color": "#fafff4",
+      "key": "tab0",
+      "line_color": "#7FBE1D",
       "name": "KP",
     },
     {
@@ -1676,11 +1678,13 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     },
     {
       "background_color": "#fafff4",
+      "key": "tab1",
       "line_color": "#adff2f",
       "name": "KP",
     },
     {
       "background_color": "#f7f7f7",
+      "key": "tab2",
       "line_color": "#aaa",
       "name": "呪文",
     },
@@ -3075,11 +3079,13 @@ Cthulhu : (1D10) ＞ 5      ",
     },
     {
       "background_color": "#fdf3f7",
+      "key": "tab1",
       "line_color": "#e91e63",
       "name": "秘匿(PL1,KP)",
     },
     {
       "background_color": "#f5f6fb",
+      "key": "tab2",
       "line_color": "#3f51b5",
       "name": "秘匿(KP,PL2)",
     },

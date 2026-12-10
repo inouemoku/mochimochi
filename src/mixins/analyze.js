@@ -167,13 +167,17 @@ export default {
         }
       
         // fallback
-        const key = `.tab${index++}`;
-        const content = getContent(`.tab${index}`)
+        // タブのクラス名は出力した時期によって tab0 始まり・tab1 始まりがあるため、
+        // そのタブの行に実際に付いているクラス名（secret tabN）から求める
+        const tag = tags.find(t => t.classList[0] == 'secret' && this.tabNameMochi(t) == x);
+        const key = tag?.classList[1] ?? `tab${index}`;
+        index++;
+        const content = getContent(`.${key}`)
         const lineColor = getLineColor(content)
         const backgroundColor = getBackgroundColor(content)
-      
+
         result.push(
-          this.tabColors(ccfoliaLog.rows, x, lineColor, backgroundColor, key.replace('.', ''))
+          this.tabColors(ccfoliaLog.rows, x, lineColor, backgroundColor, key)
         )
       
         return result
@@ -240,7 +244,7 @@ export default {
     // タブの色を決める
     tabColors(rows, name, lineColor = null, backgroundColor = null, key = 'tab0') {
       if(lineColor != null && backgroundColor != null) {
-        return { name, line_color: lineColor, background_color: backgroundColor };
+        return { name, line_color: lineColor, background_color: backgroundColor, key };
       }
       // KP, GM, DLを含む発言者は判定に使用しない
       const filteredRows = rows.filter(x => !x.is_divider && x.tab_name === name && x.color !== '#222222' && x.color !== '#888888' && !x.name.match(/GM|KP|DL/));
