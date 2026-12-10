@@ -1,301 +1,257 @@
 import CcfoliaLog from '../classes/ccfolia_log';
 import LogRow from '../classes/log_row';
+
+// 読み込んだログの文書は画面に描画されないため、テキストは innerText ではなく textContent で取る
+// （描画されない文書では、ブラウザの innerText も textContent と同じ値を返す）
+
+// メイン・情報・雑談のタブ（ログには日本語名と英語名のどちらでも書かれる）。
+// 色はココフォリアのログを読み込んだときの既定値。
+const FIXED_TABS = new Map([
+  ['メイン', { key: 'main', name: 'メイン', line_color: '#fff', background_color: '#fff' }],
+  ['情報', { key: 'info', name: '情報', line_color: '#aaa', background_color: '#fafafa' }],
+  ['雑談', { key: 'other', name: '雑談', line_color: '#bbb', background_color: '#f7f7f7' }],
+]);
+const FIXED_TAB_ALIASES = new Map([['main', 'メイン'], ['info', '情報'], ['other', '雑談']]);
+
+// タブ名がメイン・情報・雑談なら、その定義を返す
+function fixedTab(tabName) {
+  return FIXED_TABS.get(FIXED_TAB_ALIASES.get(tabName) ?? tabName);
+}
+
+// タブの並び順（メイン・情報・雑談が先頭、ほかは出てきた順）
+const TAB_ORDER = new Map([['メイン', 0], ['情報', 1], ['雑談', 2]]);
+
+// ログに出てくるタブ名を、重複なく並び順どおりに返す
+function uniqueTabNames(rows) {
+  return [...new Set(rows.map(x => x.replaced_tab_name))]
+    .filter(e => e)
+    .sort((a, b) => (TAB_ORDER.get(a) ?? 99) - (TAB_ORDER.get(b) ?? 99));
+}
+
+// ダイスを振った人の名前を、重複なく出てきた順に返す
+function diceRollerNames(rows) {
+  return [...new Set(rows.filter(x => x.dice_type != null).map(x => x.name))];
+}
+
+// 文字列を HTML に埋め込めるようエスケープする
+function htmlSpecialChars(unsafeText) {
+  const p = document.createElement('p');
+  p.appendChild(document.createTextNode(unsafeText));
+  return p.innerHTML;
+}
+
+// 整形済みログの行からタブ名を取り出す
+function tabNameMochi(tag) {
+  if (tag.hasAttribute('tab-name')) return tag.getAttribute('tab-name');
+  if (tag.classList[0] == null) return 'メイン';
+  if (tag.classList[0] == 'info') return '情報';
+  if (tag.classList[0] == 'other') return '雑談';
+  if (tag.classList[0] == 'secret') return tag.classList[1];
+}
+
+// 整形済みログの本文からダイスの種類（dice 要素のクラス）を取り出す。ダイスの行でなければ null
+function diceTypeMochi(text) {
+  const dice = text.children[1];
+  if (dice == null || dice.nodeName == 'BR') return null;
+  return dice.classList[1] ?? 'dice';
+}
+
+// CSS の文字列を [{ key: セレクタ, contents: { プロパティ: 値 } }] に変換する
+function parseCssToObject(inputString) {
+  const blocks = inputString.match(/(.*){([^{}]+)}/g) ?? [];
+  return blocks.flatMap((block) => {
+    const match = block.match(/(.*)\s*{([^}]*)}/);
+    if (!match) return [];
+    const contents = {};
+    match[2].trim().split(';').forEach((property) => {
+      const parts = property.replace(/\r?\n? /g, '').split(':');
+      if (parts[0].length == 0) return;
+      contents[parts[0].trim()] = parts[1].trim();
+    });
+    return [{ key: match[1].trim(), contents }];
+  });
+}
+
+// rgb(r, g, b) の形の色を #rrggbb に変換する
+function rgbTo16(col) {
+  return '#' + col.match(/\d+/g).map(a => ('0' + parseInt(a).toString(16)).slice(-2)).join('');
+}
+
+// 16 進数 2 桁の色の成分を、白と alpha の割合で混ぜる
+function compositeColor(code, alpha) {
+  const colorCode = parseInt(code, 16) * alpha + 255 * (1 - alpha);
+  return Math.floor(colorCode).toString(16);
+}
+
+// #rrggbb の色を、白と混ぜた薄い色にする
+function convertToPaleColorSharp(colorCodeSharp, alpha) {
+  const colorCode = colorCodeSharp.slice(1);
+  const codes = [colorCode.slice(0, 2), colorCode.slice(2, 4), colorCode.slice(4, 6)];
+  return '#' + codes.map(code => compositeColor(code, alpha)).join('');
+}
+
+// メイン・情報・雑談以外のタブの色を決める。
+// 色が指定されていなければ、そのタブで発言した人の最初の行の文字色から作る
+function tabColors(rows, name, lineColor = null, backgroundColor = null, key = 'tab0') {
+  if (lineColor != null && backgroundColor != null) {
+    return { name, line_color: lineColor, background_color: backgroundColor, key };
+  }
+  // KP, GM, DL を含む発言者と、システムの文字色（#222222・#888888）の行は判定に使用しない
+  const firstRow = rows.find(x => !x.is_divider && x.tab_name === name && x.color !== '#222222' && x.color !== '#888888' && !x.name.match(/GM|KP|DL/));
+  if (firstRow == null) {
+    return { name, line_color: '#aaa', background_color: '#f7f7f7', key };
+  }
+  return { name, line_color: firstRow.color, background_color: convertToPaleColorSharp(firstRow.color, 0.05), key };
+}
+
+// システムごとのダイス判定用の正規表現（行ごとに作り直さないよう保存しておく）
+const dicePatternCache = new WeakMap();
+function dicePatterns(system) {
+  if (!dicePatternCache.has(system)) {
+    const names = system.diceTypes.map(x => x.name).join('|');
+    dicePatternCache.set(system, {
+      oneline: new RegExp(`.*＞ (${names})`),
+      multiline: new RegExp(`.*${system.diceText} :.*＞ (${names})`),
+      types: system.diceTypes.map(d => ({ diceType: d, pattern: new RegExp(d.name) })),
+    });
+  }
+  return dicePatternCache.get(system);
+}
+
 export default {
   methods: {
     // ココフォリアから出力したログを解析する
     analyzeHtmlCcfolia(doc) {
-      let ccfoliaLog = CcfoliaLog.fromObject();
-      const ptags = Array.from(doc.getElementsByTagName('p'));
-      ccfoliaLog.rows = ptags.map((p) => {
-        const { isOneline, diceType, isSecret } = this.diceType(p.children[2].innerHTML);
-        const row = {
-          color: p.outerHTML.match(/<p style="color:(.*);">/)[1],
-          tab_name: p.children[0].innerText.replace(/^ \[(.*)\]/, '$1'),
-          name: p.children[1].innerText,
-          body: p.children[2].innerHTML,
+      const ccfoliaLog = CcfoliaLog.fromObject();
+      const rows = Array.from(doc.getElementsByTagName('p')).map((p) => {
+        const body = p.children[2].innerHTML;
+        const { isOneline, diceType, isSecret } = this.diceType(body);
+        return LogRow.fromObject({
+          color: p.getAttribute('style').match(/color:(.*);/)[1],
+          tab_name: p.children[0].textContent.replace(/^ \[(.*)\]/, '$1'),
+          name: p.children[1].textContent,
+          body,
           dice_type: diceType,
           is_oneline: isOneline,
           is_secret: isSecret,
-        };
-        return LogRow.fromObject(row);
+        });
       });
-      const { names, selectedNameTabs } = ccfoliaLog.rows.filter(x => x.dice_type != null)
-        .reduce(({ names, selectedNameTabs }, x) => {
-          if (!names.includes(x.name)) {
-            names.push(x.name);
-            selectedNameTabs.push(x.name);
-          }
-          return { names, selectedNameTabs };
-        }, { names: [], selectedNameTabs: [] });
-      const order = {
-        メイン: 0,
-        情報: 1,
-        雑談: 2,
-      }
-      const uniqTabs = [...new Set(ccfoliaLog.rows.map(x => x.replaced_tab_name))].filter(e => e).sort((a, b) => (order[a] ?? 99) - (order[b] ?? 99));
+      const names = diceRollerNames(rows);
+      const uniqTabs = uniqueTabNames(rows);
+      let index = 0;
+      ccfoliaLog.tabs = uniqTabs.map((x) => {
+        const fixed = fixedTab(x);
+        if (fixed) return { ...fixed };
+        index++;
+        return tabColors(rows, x, null, null, `tab${index}`);
+      });
+      // 先頭に「1日目」の見出しを入れる
       const dayLine = LogRow.fromObject({
         key: 0,
         is_divider: true,
         name: '1',
         body: '1日目',
       });
-      let index = 0;
-      const tabs = uniqTabs.reduce((result, x) => {
-        if (x == 'メイン' || x == 'main') {
-          result.push({ key: 'main', name: 'メイン', line_color: '#fff', background_color: '#fff' });
-        }
-        else if (x == '雑談' || x == 'other') {
-          result.push({ key: 'other', name: '雑談', line_color: '#bbb', background_color: '#f7f7f7' });
-        }
-        else if (x == '情報' || x == 'info') {
-          result.push({ key: 'info', name: '情報', line_color: '#aaa', background_color: '#fafafa' });
-        }
-        else {
-          index = index + 1;
-          const key = `tab${index}`;
-          result.push(this.tabColors(ccfoliaLog.rows, x, null, null, key));
-        }
-        return result;
-      }, []);
-      ccfoliaLog.rows = [dayLine].concat(ccfoliaLog.rows);
-      ccfoliaLog.tabs = tabs;
-      return { ccfoliaLog, names, selectedNameTabs, uniqTabs }
+      ccfoliaLog.rows = [dayLine, ...rows];
+      return { ccfoliaLog, names, selectedNameTabs: [...names], uniqTabs };
     },
     // MochiMochiで整形したログを解析する
     analyzeHtmlMochiMochi(doc) {
-      let ccfoliaLog = CcfoliaLog.fromObject();
+      const ccfoliaLog = CcfoliaLog.fromObject();
       const header = Array.from(doc.getElementById('header').children);
-      ccfoliaLog.title = header[0].innerText;
+      ccfoliaLog.title = header[0].textContent;
       const menus = Array.from(header[1].children).map((menu) => {
-        return { key: menu.hash.slice(1), name: menu.innerText }
+        return { key: menu.hash.slice(1), name: menu.textContent };
       });
       const tags = Array.from(doc.getElementsByClassName('main')[0].children);
-      const style = doc.getElementsByTagName('style')[0].innerText;
-      const css = this.parseCssToObject(style)
+      const css = parseCssToObject(doc.getElementsByTagName('style')[0].textContent);
+      const getContent = (key) => css.find(c => c.key === key)?.contents || {};
       // ヘッダー背景色
-      const headerColor = css.find(c => c.key == '#header').contents.background.match(/linear-gradient\((#.*),(#.*)\)/)
+      const headerColor = getContent('#header').background.match(/linear-gradient\((#.*),(#.*)\)/);
       ccfoliaLog.header_color1 = headerColor[1];
       ccfoliaLog.header_color2 = headerColor[2];
-      const dividerColor = css.find(c => c.key == '.day')?.contents?.color ?? "#000";
-      ccfoliaLog.divider_color = dividerColor;
-      const defaultBodyColor = css.find(c => c.key == '.text')?.contents?.color;
-      if(defaultBodyColor) {
+      ccfoliaLog.divider_color = getContent('.day').color ?? '#000';
+      const defaultBodyColor = getContent('.text').color;
+      if (defaultBodyColor) {
         ccfoliaLog.is_change_default_body_color = true;
         ccfoliaLog.default_body_color = defaultBodyColor;
       }
-      // RGBを16進数に変換
-      const rgbTo16 = function(col) {
-        return "#" + col.match(/\d+/g).map(function(a){return ("0" + parseInt(a).toString(16)).slice(-2)}).join("");
-      }
-      ccfoliaLog.rows = tags.map((tag) => {
-        if(tag.className == "day-line") return;
-        if(tag.className == "day") {
+      ccfoliaLog.rows = tags.filter(tag => tag.className != 'day-line').map((tag) => {
+        if (tag.className == 'day') {
           const key = tag.id.slice(3);
-          const dayLine = LogRow.fromObject({
-            key: key,
+          return LogRow.fromObject({
+            key,
             is_divider: true,
             name: menus.find(m => m.key.slice(3) == key).name,
-            body: tag.innerText,
+            body: tag.textContent,
           });
-          return dayLine;
         }
-        const diceTypeM =  this.diceTypeMochi(tag.children[1]);
-        const body = diceTypeM == null ? tag.children[1].innerHTML : this.htmlSpecialChars(`${tag.children[1].innerText}`);
+        const text = tag.children[1];
+        // ダイスの行は、整形で付けたタグを外して元の文字列に戻す
+        const body = diceTypeMochi(text) == null ? text.innerHTML : htmlSpecialChars(text.textContent);
         const { isOneline, diceType, isSecret } = this.diceType(body);
-        const row = {
+        return LogRow.fromObject({
           color: rgbTo16(tag.style.color),
-          tab_name: this.tabNameMochi(tag),
-          name: tag.children[0].children[0].innerText.slice(0, -2),
-          body: body,
+          tab_name: tabNameMochi(tag),
+          name: tag.children[0].children[0].textContent.slice(0, -2),
+          body,
           dice_type: diceType,
           is_oneline: isOneline,
           is_secret: isSecret,
-        };
-        return LogRow.fromObject(row);
-      }).filter(e => e);
-      const { names, selectedNameTabs } = ccfoliaLog.rows.filter(x => x.dice_type != null)
-        .reduce(({ names, selectedNameTabs }, x) => {
-          if (!names.includes(x.name)) {
-            names.push(x.name);
-            selectedNameTabs.push(x.name);
-          }
-          return { names, selectedNameTabs };
-        }, { names: [], selectedNameTabs: [] });
-      const order = {
-        メイン: 0,
-        情報: 1,
-        雑談: 2,
-      }
-      const uniqTabs = [...new Set(ccfoliaLog.rows.map(x => x.replaced_tab_name))].filter(e => e).sort((a, b) => (order[a] ?? 99) - (order[b] ?? 99));
-      const getContent = (key) =>
-        css.find(c => c.key === key)?.contents || {}
-      
-      const getLineColor = (content) =>
-        content['border-left']?.match(/.*(#.*)/)?.[1]
-      
-      const getBackgroundColor = (content) =>
-        content['background-color']
-      
-      const tabConfig = {
-        メイン: { key: '.main', defaultLine: '#fff', defaultBackground: "#fff", name: 'メイン' },
-        main:   { key: '.main', defaultLine: '#fff', defaultBackground: "#fff", name: 'メイン' },
-      
-        雑談: { key: '.other', defaultLine: "#888", defaultBackground: "#f7f7f7", name: '雑談' },
-        other:{ key: '.other', defaultLine: "#888", defaultBackground: "#f7f7f7",  name: '雑談' },
-      
-        情報: { key: '.info', defaultLine: "#aaa", defaultBackground: "#fafafa", name: '情報' },
-        info:{ key: '.info', defaultLine: "#aaa", defaultBackground: "#fafafa", name: '情報' },
-      }
-      
-      let index = 0
-      
-      const tabs = uniqTabs.reduce((result, x) => {
-        const config = tabConfig[x]
-      
-        if (config) {
-          const content = getContent(config.key)
-          const lineColor = getLineColor(content) ?? config.defaultLine
-          const backgroundColor = getBackgroundColor(content) ?? config.defaultBackground
-      
-          result.push({
-            key: config.key,
-            name: config.name,
-            line_color: lineColor,
-            background_color: backgroundColor
-          })
-          return result
+        });
+      });
+      const names = diceRollerNames(ccfoliaLog.rows);
+      const uniqTabs = uniqueTabNames(ccfoliaLog.rows);
+      const getLineColor = (content) => content['border-left']?.match(/.*(#.*)/)?.[1];
+      const getBackgroundColor = (content) => content['background-color'];
+      let index = 0;
+      ccfoliaLog.tabs = uniqTabs.map((x) => {
+        const fixed = fixedTab(x);
+        if (fixed) {
+          // CSS に書かれた色を使い、無ければ既定値にする。
+          // ※ key の先頭に「.」が付くことと、雑談の線の色の既定値が #888 なのは以前からの動き
+          //   （メイン・情報・雑談の key は出力に使っていない）
+          const content = getContent(`.${fixed.key}`);
+          const defaultLine = fixed.key == 'other' ? '#888' : fixed.line_color;
+          return {
+            key: `.${fixed.key}`,
+            name: fixed.name,
+            line_color: getLineColor(content) ?? defaultLine,
+            background_color: getBackgroundColor(content) ?? fixed.background_color,
+          };
         }
-      
-        // fallback
         // タブのクラス名は出力した時期によって tab0 始まり・tab1 始まりがあるため、
         // そのタブの行に実際に付いているクラス名（secret tabN）から求める
-        const tag = tags.find(t => t.classList[0] == 'secret' && this.tabNameMochi(t) == x);
+        const tag = tags.find(t => t.classList[0] == 'secret' && tabNameMochi(t) == x);
         const key = tag?.classList[1] ?? `tab${index}`;
         index++;
-        const content = getContent(`.${key}`)
-        const lineColor = getLineColor(content)
-        const backgroundColor = getBackgroundColor(content)
-
-        result.push(
-          this.tabColors(ccfoliaLog.rows, x, lineColor, backgroundColor, key)
-        )
-      
-        return result
-      }, [])
-      ccfoliaLog.tabs = tabs;
-      return { ccfoliaLog, names, selectedNameTabs, uniqTabs }
+        const content = getContent(`.${key}`);
+        return tabColors(ccfoliaLog.rows, x, getLineColor(content), getBackgroundColor(content), key);
+      });
+      return { ccfoliaLog, names, selectedNameTabs: [...names], uniqTabs };
     },
-    htmlSpecialChars(unsafeText){
-      var text = document.createTextNode(unsafeText);
-      var p = document.createElement('p');
-      p.appendChild(text);
-      return p.innerHTML;
-    },
-    // タブ名を抽出する
-    tabNameMochi(tag) {
-      if(tag.attributes['tab-name'] != null) return tag.attributes['tab-name'].nodeValue
-      if(tag.classList[0] == null) return 'メイン';
-      if(tag.classList[0] == 'info') return '情報';
-      if(tag.classList[0] == 'other') return '雑談';
-      if(tag.classList[0] == 'secret') return tag.classList[1];
-    },
-    // ダイスタイプを取得する
-    diceTypeMochi(text) {
-      if(text.children[1] == null) return null;
-      if(text.children[1].nodeName == 'BR') return null;
-      const diceType = text.children[1].classList[1];
-      if(diceType == null) return 'dice';
-      return diceType;
-    },
-    // CSSの文字列をオブジェクトに変換する
-    parseCssToObject(inputString) {
-      var resultObject = [];
-    
-      // ブロックを正規表現で抽出
-      var blocks = inputString.match(/(.*){([^{}]+)}/g);
-    
-      if (blocks) {
-        blocks.forEach(block => {
-          const regex = /(.*)\s*{([^}]*)}/;
-          const match = block.match(regex);
-          
-          if (match) {
-            const key = match[1].trim();
-            const content = match[2].trim();
-
-            // 中身をオブジェクトに変換
-            var contentObject = {};
-            content.split(";").forEach(function (property) {
-              property = property.replace(/\r?\n? /g, '');
-              var parts = property.split(":");
-              if(parts[0].length == 0) return;
-              var key = parts[0].trim();
-              var value = parts[1].trim();
-              contentObject[key] = value;
-            });
-    
-            resultObject.push({key, contents: contentObject});
-          }
-        });
-      }
-    
-      return resultObject;
-    },
-    // タブの色を決める
-    tabColors(rows, name, lineColor = null, backgroundColor = null, key = 'tab0') {
-      if(lineColor != null && backgroundColor != null) {
-        return { name, line_color: lineColor, background_color: backgroundColor, key };
-      }
-      // KP, GM, DLを含む発言者は判定に使用しない
-      const filteredRows = rows.filter(x => !x.is_divider && x.tab_name === name && x.color !== '#222222' && x.color !== '#888888' && !x.name.match(/GM|KP|DL/));
-      if (filteredRows.length === 0) {
-        return { name, line_color: '#aaa', background_color: '#f7f7f7', key };
-      }
-      const uniqueRow = filteredRows.reduce((acc, cur) => {
-        if (!acc || acc.color === cur.color) {
-          return cur;
-        }
-        return acc;
-      }, null);
-      return { name, line_color: uniqueRow.color, background_color: this.convertToPaleColorSharp(uniqueRow.color, 0.05), key };
-    },
-    compositeColor(code, alpha) {
-      const colorCode = parseInt(code, 16) * alpha + 255 * (1 - alpha);
-      return Math.floor(colorCode).toString(16);
-    },
-    convertToPaleColor(colorCode, alpha) {
-      // colorCodeは`#`を除いた16進数とします。
-      const codes = [colorCode.slice(0, 2), colorCode.slice(2, 4), colorCode.slice(4, 6)];
-      return codes.map(code => this.compositeColor(code, alpha)).join("");
-    },
-    convertToPaleColorSharp(colorCodeSharp, alpha) {
-      const colorCode = colorCodeSharp.slice(1);
-      return '#' + this.convertToPaleColor(colorCode, alpha);
-    },
+    // 本文から、1 行のダイスか・ダイスの種類・シークレットダイスかを判定する
     diceType(body) {
       const { system } = this;
+      const patterns = dicePatterns(system);
       const isSecret = /\n\s*[sS]/.test(body);
+      // TODO: この正規表現は ${system.diceText} が展開されず何にも一致しないため、isOneline は常に true になる
+      //       （旧形式の coc6 のログで「Cthulhu :」が改行の前に残る原因。直すと出力が変わるため別途対応する）
       const isOneline = !/.*${system.diceText} :.*＞.*/.test(body);
-      const isDiceRoll = body.match(/(.*)\((.*)\)(.*)＞ (.*)/);
+      const isDiceRoll = /(.*)\((.*)\)(.*)＞ (.*)/.test(body);
       if (isOneline) {
-        const regO = new RegExp(`.*＞ (${system.diceTypes.map(x => x.name).join('|')})`)
-        // const regO = new RegExp(`.*＞ 成功数`)
-        const rowO = body.match(regO);
+        const rowO = body.match(patterns.oneline);
         if (rowO) {
-          const diceType = system.diceTypes.find(d => {
-            const regO2 = new RegExp(d.name);
-            return !!rowO[1].match(regO2);
-          });
+          const diceType = patterns.types.find(t => t.pattern.test(rowO[1]))?.diceType;
           return { isOneline: true, diceType, isSecret };
         }
         if (isDiceRoll) return { isOneline: true, diceType: null, isSecret };
         return { isOneline: true, diceType: null, isSecret: false };
       }
-      const reg = new RegExp(`.*${system.diceText} :.*＞ (${system.diceTypes.map(x => x.name).join('|')})`)
-      const row = body.match(reg);
+      const row = body.match(patterns.multiline);
       if (row) {
         const diceType = system.diceTypes.find(d => d.name === row[1]);
-        return { isOneLlne: false, diceType, isSecret };
+        return { isOneline: false, diceType, isSecret };
       }
       if (isDiceRoll) return { isOneline: false, diceType: null, isSecret };
       return { isOneline: false, diceType: null, isSecret: false };

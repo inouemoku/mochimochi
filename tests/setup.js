@@ -1,34 +1,7 @@
 // テスト環境（happy-dom）とブラウザの違いを埋める
 
-// happy-dom では Attr.nodeValue が常に null を返す。
-// DOM の仕様とブラウザでは属性の値を返すため、それに合わせる。
-// （analyze.js の tabNameMochi が attributes['tab-name'].nodeValue を使っている）
-const probe = document.createElement('div');
-probe.setAttribute('data-probe', 'x');
-if (probe.attributes['data-probe'].nodeValue !== 'x') {
-  Object.defineProperty(Attr.prototype, 'nodeValue', {
-    configurable: true,
-    get() {
-      return this.value;
-    },
-    set(value) {
-      this.value = value;
-    },
-  });
-}
-
-// happy-dom の innerText は、描画されない文書でも改行を空白にまとめるなど独自に整形する。
-// ブラウザでは DOMParser で作った文書は描画されないため、innerText は textContent と同じ値を返す
-// （Chrome で確認済み）。解析処理は DOMParser の文書だけで innerText を使うので、それに合わせる。
-// （analyze.js はシークレットダイスの判定などで、innerText に含まれる改行を使っている）
-const innerTextDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText');
-Object.defineProperty(HTMLElement.prototype, 'innerText', {
-  ...innerTextDescriptor,
-  get() {
-    if (this.ownerDocument !== document) return this.textContent;
-    return innerTextDescriptor.get.call(this);
-  },
-});
+// 注意: happy-dom の Attr.nodeValue（常に null）と innerText（独自に整形する）はブラウザと違う。
+// 解析処理では使わず、getAttribute と textContent を使うこと。
 
 // happy-dom では element.style.color が書かれたままの値（#7FBE1D など）を返す。
 // ブラウザは 16 進数の色を rgb(127, 190, 29) の形で返すため、それに合わせる。
@@ -41,6 +14,7 @@ function hexToRgb(value) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
+const probe = document.createElement('div');
 probe.setAttribute('style', 'color:#000000;');
 if (probe.style.color !== 'rgb(0, 0, 0)') {
   const styleDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'style');
