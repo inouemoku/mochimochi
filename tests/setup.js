@@ -17,6 +17,19 @@ if (probe.attributes['data-probe'].nodeValue !== 'x') {
   });
 }
 
+// happy-dom の innerText は、描画されない文書でも改行を空白にまとめるなど独自に整形する。
+// ブラウザでは DOMParser で作った文書は描画されないため、innerText は textContent と同じ値を返す
+// （Chrome で確認済み）。解析処理は DOMParser の文書だけで innerText を使うので、それに合わせる。
+// （analyze.js はシークレットダイスの判定などで、innerText に含まれる改行を使っている）
+const innerTextDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText');
+Object.defineProperty(HTMLElement.prototype, 'innerText', {
+  ...innerTextDescriptor,
+  get() {
+    if (this.ownerDocument !== document) return this.textContent;
+    return innerTextDescriptor.get.call(this);
+  },
+});
+
 // happy-dom では element.style.color が書かれたままの値（#7FBE1D など）を返す。
 // ブラウザは 16 進数の色を rgb(127, 190, 29) の形で返すため、それに合わせる。
 // （analyze.js の analyzeHtmlMochiMochi が rgb() の形を前提に 16 進数へ戻している）

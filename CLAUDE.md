@@ -46,7 +46,8 @@ yarn test:update                # スナップショットを更新
   - 解析結果は `tests/__snapshots__/format.test.js.snap`、出力 HTML は `tests/__snapshots__/<形式>/<名前>.*.html` に保存される。
 - `tests/fixtures/` — テスト用のログ（`old/` 旧形式、`new/` 新形式、`mochimochi/` 整形済み）。詳細は `tests/fixtures/README.md`。
   - 実際のセッションのログは置かない。名前と本文を書き換えた短いログだけを置く。
-- `tests/setup.js` — happy-dom とブラウザの違い（`Attr.nodeValue`、`style.color` の形式）を補正している。
+- `tests/setup.js` — happy-dom とブラウザの違い（`Attr.nodeValue`、`innerText`、`style.color` の形式）を補正している。
+  - テストで不具合らしい動きが出たら、アプリの不具合と決める前に、ブラウザ（ヘッドレス Chrome など）でも同じになるか確かめる。
 - スナップショットの差分は、意図した変更かどうかを確認してから `yarn test:update` で更新する。リファクタリングや移行では差分が出てはいけない。
 
 ## ディレクトリ構成
