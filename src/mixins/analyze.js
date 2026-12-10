@@ -1,5 +1,5 @@
 import CcfoliaLog from '../classes/ccfolia_log';
-import LogRow from '../classes/log_row';
+import LogRow, { DICE_RESULT } from '../classes/log_row';
 
 // 読み込んだログの文書は画面に描画されないため、テキストは innerText ではなく textContent で取る
 // （描画されない文書では、ブラウザの innerText も textContent と同じ値を返す）
@@ -70,6 +70,19 @@ function parseCssToObject(inputString) {
     });
     return [{ key: match[1].trim(), contents }];
   });
+}
+
+// 整形で付けたダイスの枠（「<br>\n<span class="dice …">…</span>」）を外し、整形前の本文に戻す。
+// 以前の版は普通の発言にも枠を付けることがあり、読み込み直して整形するたびに入れ子が深くなっていた。
+// 本物のダイスなら、整形し直すときにまた枠が付く。内側の枠から順に外す
+function unwrapDiceSpans(html) {
+  const innermost = /<br>\n<span class="dice[^"]*">((?:(?!<span)[\s\S])*?)<\/span>/;
+  let result = html;
+  for (let prev = null; prev !== result;) {
+    prev = result;
+    result = result.replace(innermost, '$1');
+  }
+  return result;
 }
 
 // rgb(r, g, b) の形の色を #rrggbb に変換する
@@ -189,8 +202,9 @@ export default {
           });
         }
         const text = tag.children[1];
-        // ダイスの行は、整形で付けたタグを外して元の文字列に戻す
-        const body = diceTypeMochi(text) == null ? text.innerHTML : htmlSpecialChars(text.textContent);
+        // ダイスの行は、整形で付けたタグを外して元の文字列に戻す。
+        // それ以外の行も、間違って付いたダイスの枠があれば外す
+        const body = diceTypeMochi(text) == null ? unwrapDiceSpans(text.innerHTML) : htmlSpecialChars(text.textContent);
         const { isOneline, diceType, isSecret } = this.diceType(body);
         return LogRow.fromObject({
           color: rgbTo16(tag.style.color),
@@ -238,7 +252,7 @@ export default {
       const patterns = dicePatterns(system);
       const isSecret = /\n\s*[sS]/.test(body);
       const isOneline = !patterns.hasDiceText.test(body);
-      const isDiceRoll = /(.*)\((.*)\)(.*)＞ (.*)/.test(body);
+      const isDiceRoll = DICE_RESULT.test(body);
       if (isOneline) {
         const rowO = body.match(patterns.oneline);
         if (rowO) {

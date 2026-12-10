@@ -1,3 +1,8 @@
+// ダイスの結果「(ダイス) ＞ 結果」に一致する正規表現（$1: 前の文、$2: ダイス、$3: 空白、$4: 結果）。
+// 「)」と「＞」の間は空白だけに限る。普通の発言（「(黒)の場合…＜POW×3＞ をロール」など）を
+// ダイスと間違えて整形しないため。
+export const DICE_RESULT = /(.*)\((.*)\)( *)＞ (.*)/;
+
 export default class LogRow {
   /**
    * コンストラクタ
@@ -68,7 +73,7 @@ export default class LogRow {
     const diceText = this.dice_type ? this.dice_type.class : '';
     if(system == "coc6") {
       if(this.is_oneline) {
-        return this.body.replace(/(.*)\((.*)\)(.*)＞ (.*)/, `$1<br>\n<span class="dice ${diceText}">($2)$3＞ $4</span>`);
+        return this.body.replace(DICE_RESULT, `$1<br>\n<span class="dice ${diceText}">($2)$3＞ $4</span>`);
       } else {
         // 「Cthulhu : 」の空白を残す（整形したログを読み込み直したとき、この正規表現にまた一致させるため）
         return this.body.replace(/(.*)\nCthulhu : (.*)/, `$1<br>\n<span class="dice ${diceText}">Cthulhu : $2\n</span>`);
@@ -79,7 +84,7 @@ export default class LogRow {
       if(dareq.test(this.body)) {
         return this.body.replace(dareq, `$1<br>\n<span class="dice ${diceText}">($2) ＞ ($3) ＞ $4</span>`);
       } else {
-        return this.body.replace(/(.*)\((.*)\)(.*)＞ (.*)/, `$1<br>\n<span class="dice ${diceText}">($2)$3＞ $4</span>`);
+        return this.body.replace(DICE_RESULT, `$1<br>\n<span class="dice ${diceText}">($2)$3＞ $4</span>`);
       }
     }
     return this.body;
