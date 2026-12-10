@@ -4,8 +4,12 @@
       <div style="height:60vh; overflow-y:scroll;">
         <div v-for="(row, index) in ccfoliaLog.rows" :key="index" class="my-1">
           <div v-if="!row.is_divider" :style="`color:${row.color};background-color:${backgroundColor(index)}`">
-            <el-button size="small" icon="MagicStick" :type="addButtonType(index)" @click="select(index)"></el-button>
-            [{{row.tab_name}}] {{row.name}}： <span v-html="row.body" /><el-tag v-show="row.is_secret" size="small" type="warning">シークレットダイス</el-tag>
+            <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
+                 el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
+            <button type="button" :class="['el-button', 'el-button--small', addButtonClass(index)]" @click="select(index)">
+              <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64h64v192h-64zm0 576h64v192h-64zM160 480v-64h192v64zm576 0v-64h192v64zM249.856 199.04l45.248-45.184L430.848 289.6 385.6 334.848 249.856 199.104zM657.152 606.4l45.248-45.248 135.744 135.744-45.248 45.248zM114.048 923.2 68.8 877.952l316.8-316.8 45.248 45.248zM702.4 334.848 657.152 289.6l135.744-135.744 45.248 45.248z"/></svg></i>
+            </button>
+            [{{row.tab_name}}] {{row.name}}： <span v-html="row.body" /><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light"><span class="el-tag__content">シークレットダイス</span></span>
           </div>
         </div>
       </div>
@@ -22,6 +26,9 @@
 <script>
   import common from "../mixins/common";
   import CcfoliaLog from '../classes/ccfolia_log';
+  // 行のボタンとタグは el-button・el-tag のクラスだけを使うため、CSS を明示して読み込む
+  import 'element-plus/es/components/button/style/css';
+  import 'element-plus/es/components/tag/style/css';
   export default {
     name: "LogSeconds",
     mixins: [common],
@@ -61,6 +68,11 @@
       addButtonType(index) {
         if (this.fromIndex == index || this.toIndex == index) return 'primary';
         return '';
+      },
+      // ボタンタイプに合わせた el-button のクラス
+      addButtonClass(index) {
+        const type = this.addButtonType(index);
+        return type ? `el-button--${type}` : '';
       },
       // 行の背景色を返す
       backgroundColor(index) {

@@ -89,7 +89,8 @@
 
 <script>
   // テンプレート外で使う Element Plus の API は自動で読み込まれないため、CSS と一緒に読み込む
-  import { ElMessage } from 'element-plus';
+  import { ElLoading, ElMessage } from 'element-plus';
+  import 'element-plus/es/components/loading/style/css';
   import 'element-plus/es/components/message/style/css';
   import SystemForm from './SystemForm.vue';
   import DiceResult from './DiceResult.vue';
@@ -210,7 +211,6 @@
         this.resetSeconds();
         this.ccfoliaLogSecond.file = file;
         this.analyzeHtmlSeconds();
-        this.$refs.logSeconds.visible = true;
       },
       // おかわり用変数のリセット
       resetSeconds() {
@@ -236,67 +236,77 @@
           linkEl.parentNode.removeChild(linkEl);
         }
       },
-      // 初回用ログHTMLを解析する
-      analyzeHtmlFirst() {
-        const fileReader = new FileReader();
-        const self = this;
-        fileReader.onload = function() {
+      // 読み込み中の表示を出す。大きいログは解析と表示に時間がかかり、その間は画面が止まるため、
+      // 止まる前に表示が画面に描かれるのを待ってから返す
+      async showLoading() {
+        const loading = ElLoading.service({ lock: true, text: '読み込み中…' });
+        await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+        return loading;
+      },
+      // ファイルを読み込み、ログHTMLを解析する（失敗したときはメッセージを出して null を返す）
+      async readAndAnalyzeHtml(raw) {
+        try {
+          const text = await raw.text();
           const parser = new DOMParser();
-          const doc = parser.parseFromString(fileReader.result, "text/html");
+          const doc = parser.parseFromString(text, "text/html");
           const parsererror = doc.getElementsByTagName('parsererror');
           if (parsererror.length > 0) {
-            ElMessage({
-              type: 'error',
-              message: 'ファイルの解析に失敗しました',
-            });
             console.log(parsererror);
-            return;
+            throw new Error('parsererror');
           }
           const mochi = doc.getElementsByClassName('main');
-          const { ccfoliaLog, names, selectedNameTabs, uniqTabs } = mochi.length > 0
-            ? self.analyzeHtmlMochiMochi(doc)
-            : self.analyzeHtmlCcfolia(doc);
-          
-          self.ccfoliaLog = ccfoliaLog;
-          if(self.ccfoliaLog.title == '') {
-            self.ccfoliaLog.title = self.title;
-          }
-          self.$refs.headerSetting.reset(self.ccfoliaLog);
-          self.names = names;
-          self.selectedNameTabs = selectedNameTabs;
-          self.selectedOutputTabs = uniqTabs;
+          const result = mochi.length > 0
+            ? this.analyzeHtmlMochiMochi(doc)
+            : this.analyzeHtmlCcfolia(doc);
           console.log('onload end')
+          return result;
+        } catch (e) {
+          console.error(e);
+          ElMessage({
+            type: 'error',
+            message: 'ファイルの解析に失敗しました',
+          });
+          return null;
         }
-        fileReader.readAsText(this.ccfoliaLog.file.raw);
+      },
+      // 初回用ログHTMLを解析する
+      async analyzeHtmlFirst() {
+        const loading = await this.showLoading();
+        try {
+          const result = await this.readAndAnalyzeHtml(this.ccfoliaLog.file.raw);
+          if (result == null) return;
+          const { ccfoliaLog, names, selectedNameTabs, uniqTabs } = result;
+          this.ccfoliaLog = ccfoliaLog;
+          if(this.ccfoliaLog.title == '') {
+            this.ccfoliaLog.title = this.title;
+          }
+          this.$refs.headerSetting.reset(this.ccfoliaLog);
+          this.names = names;
+          this.selectedNameTabs = selectedNameTabs;
+          this.selectedOutputTabs = uniqTabs;
+          // ログ全文の表示が終わるまで読み込み中の表示を残す
+          await this.$nextTick();
+        } finally {
+          loading.close();
+        }
       },
       // おかわり用ログHTMLを解析する
-      analyzeHtmlSeconds() {
-        const fileReader = new FileReader();
-        const self = this;
-        fileReader.onload = function() {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(fileReader.result, "text/html");
-          const parsererror = doc.getElementsByTagName('parsererror');
-          if (parsererror.length > 0) {
-            ElMessage({
-              type: 'error',
-              message: 'ファイルの解析に失敗しました',
-            });
-            console.log(parsererror);
-            return;
-          }
-          const mochi = doc.getElementsByClassName('main');
-          const { ccfoliaLog, names, selectedNameTabs, uniqTabs } = mochi.length > 0
-            ? self.analyzeHtmlMochiMochi(doc)
-            : self.analyzeHtmlCcfolia(doc);
-          
-          self.ccfoliaLogSecond = ccfoliaLog;
-          self.namesSecond = names;
-          self.selectedNameTabsSecond = selectedNameTabs;
-          self.selectedOutputTabsSecond = uniqTabs;
-          console.log('onload end')
+      async analyzeHtmlSeconds() {
+        const loading = await this.showLoading();
+        try {
+          const result = await this.readAndAnalyzeHtml(this.ccfoliaLogSecond.file.raw);
+          if (result == null) return;
+          const { ccfoliaLog, names, selectedNameTabs, uniqTabs } = result;
+          this.ccfoliaLogSecond = ccfoliaLog;
+          this.namesSecond = names;
+          this.selectedNameTabsSecond = selectedNameTabs;
+          this.selectedOutputTabsSecond = uniqTabs;
+          this.$refs.logSeconds.visible = true;
+          // ログの追加ダイアログの表示が終わるまで読み込み中の表示を残す
+          await this.$nextTick();
+        } finally {
+          loading.close();
         }
-        fileReader.readAsText(this.ccfoliaLogSecond.file.raw);
       },
       // おかわりを追加
       addSelected(indexes) {

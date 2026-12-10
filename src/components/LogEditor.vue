@@ -14,10 +14,16 @@
       <template #item="{ element: row, index }">
         <div class="my-1">
           <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="`color:${row.color};background-color:${backgroundColor(row.tab_name)}`" class="draggable handle">
-            <el-button size="small" @click="addRow(index)">+</el-button>
-            <el-button size="small" icon="Magnet" :type="attractButtonType(index)" :disabled="attractFrom && (index < attractFrom)" @click="attract(index)"></el-button>
-            <el-button size="small" @click="removeRowConfirm(index, `[${row.tab_name}] ${row.name}： ${row.body}`)" icon="Delete" />
-            [{{row.tab_name}}] {{row.name}}： <span :style="bodyStyle" v-html="row.body" /><el-tag  v-show="row.is_secret" size="small" type="warning">シークレットダイス</el-tag>
+            <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
+                 el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
+            <button type="button" class="el-button el-button--small" @click="addRow(index)"><span>+</span></button>
+            <button type="button" :class="['el-button', 'el-button--small', attractButtonClass(index), { 'is-disabled': isAttractDisabled(index) }]" :disabled="isAttractDisabled(index)" @click="attract(index)">
+              <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 320V192H704v320a192 192 0 1 1-384 0V192H192v128h128v64H192v128a320 320 0 0 0 640 0V384H704v-64zM640 512V128h256v384a384 384 0 1 1-768 0V128h256v384a128 128 0 1 0 256 0"/></svg></i>
+            </button>
+            <button type="button" class="el-button el-button--small" @click="removeRowConfirm(index, `[${row.tab_name}] ${row.name}： ${row.body}`)">
+              <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></svg></i>
+            </button>
+            [{{row.tab_name}}] {{row.name}}： <span :style="bodyStyle" v-html="row.body" /><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light"><span class="el-tag__content">シークレットダイス</span></span>
           </div>
           <div v-if="row.is_divider">
             <el-row :gutter="5">
@@ -48,6 +54,9 @@
 <script>
   import { toRaw } from 'vue';
   import draggable from 'vuedraggable';
+  // 行のボタンとタグは el-button・el-tag のクラスだけを使うため、CSS を明示して読み込む
+  import 'element-plus/es/components/button/style/css';
+  import 'element-plus/es/components/tag/style/css';
   import common from "../mixins/common";
   import CcfoliaLog from '../classes/ccfolia_log';
   import LogRow from '../classes/log_row';
@@ -145,6 +154,15 @@
         if(this.dogs.includes(index)) return 'warning';
         if(this.attractFrom == null || index < this.attractFrom || this.ccfoliaLog.rows[index].tab_name != this.ccfoliaLog.rows[this.attractFrom].tab_name) return '';
         return 'primary';
+      },
+      // 結合ボタンの種類に合わせた el-button のクラス
+      attractButtonClass(index) {
+        const type = this.attractButtonType(index);
+        return type ? `el-button--${type}` : '';
+      },
+      // 結合ボタンを押せないか（結合の始点より前の行）
+      isAttractDisabled(index) {
+        return !!(this.attractFrom && index < this.attractFrom);
       },
       // 行の背景色
       backgroundColor(tabName) {

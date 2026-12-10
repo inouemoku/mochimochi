@@ -282,7 +282,6 @@ export default {
         // const regO = new RegExp(`.*＞ 成功数`)
         const rowO = body.match(regO);
         if (rowO) {
-          console.log(body, rowO[1])
           const diceType = system.diceTypes.find(d => {
             const regO2 = new RegExp(d.name);
             return !!rowO[1].match(regO2);
