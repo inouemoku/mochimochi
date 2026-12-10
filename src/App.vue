@@ -1,4 +1,5 @@
 <template>
+  <el-config-provider :locale="ja">
   <div id="app">
     <div class="container-fluid">
       <h3 class="my-3">MochiMochi - ココフォリアログ整形ツール</h3>
@@ -14,15 +15,20 @@
       </div>
     </div>
   </div>
+  </el-config-provider>
 </template>
 
 <script>
+import ja from 'element-plus/es/locale/lang/ja';
 import CcfoliaFormatter from './components/CcfoliaFormatter.vue'
 
 export default {
   name: 'App',
   components: {
     CcfoliaFormatter
-  }
+  },
+  data() {
+    return { ja };
+  },
 }
 </script>

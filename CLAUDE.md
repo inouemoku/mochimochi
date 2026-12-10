@@ -13,7 +13,7 @@ MochiMochi は、ココフォリア（TRPG オンラインセッションツー�
 ## 技術スタック
 
 - Vue 3（Options API）＋ Vite
-- UI: Element Plus（日本語ロケール）、Bootstrap 4（CSS のみ）、vuedraggable 4（Vue 3 版）
+- UI: Element Plus（日本語ロケール。`unplugin-vue-components` で使うコンポーネントだけ読み込む）、Bootstrap 4（CSS のみ）、vuedraggable 4（Vue 3 版）
 - Lint: ESLint 9（`eslint.config.js`。`flat/essential` + `eslint:recommended`）
 - テスト: Vitest + happy-dom（設定は `vite.config.js` の `test`）
 - TypeScript への移行や、新しいライブラリの追加は、指示がない限り行わない。
@@ -53,8 +53,8 @@ yarn test:update                # スナップショットを更新
 ## ディレクトリ構成
 
 - `index.html` — ページの HTML（Vite のエントリ。OGP や Google Analytics のタグもここ）
-- `src/main.js` — エントリポイント（Element Plus と、使うアイコンの登録）
-- `src/App.vue` — ページの外枠
+- `src/main.js` — エントリポイント（使うアイコンの登録）
+- `src/App.vue` — ページの外枠（`el-config-provider` で Element Plus の日本語ロケールを設定）
 - `src/components/CcfoliaFormatter.vue` — メイン画面。他のコンポーネントをまとめる
   - `SystemForm` / `HeaderSetting` / `TabSetting` / `LogEditor` / `LogSeconds` / `DiceResult` / `Histories`
 - `src/classes/ccfolia_log.js` — ログ全体を表すクラス（設定値と出力 HTML の生成）
@@ -77,6 +77,7 @@ yarn test:update                # スナップショットを更新
 ## 開発上のルール
 
 - 既存のコードスタイルに合わせる（Options API、mixins、`src/classes` のクラス）。
+- Element Plus のコンポーネントは、テンプレートに書けば自動で読み込まれる（import 不要）。テンプレート外で使う API（`ElMessage` など）は自動で読み込まれないため、`import { ElMessage } from 'element-plus'` と CSS（`element-plus/es/components/message/style/css`）を明示して読み込む。`this.$message` などのグローバル API は使えない。
 - Element Plus のアイコンは `icon="Delete"` のように名前で指定している。新しいアイコンを使うときは `src/main.js` の登録に追加する（全アイコンを登録するとバンドルが大きくなる）。
 - `v-for` やドラッグで並べ替える行の key に配列の位置（index）を使わない。行を挿入・並べ替えたときに表示がずれる（`LogEditor.vue` の `rowKey` を参照）。
 - 対応 TRPG システム（現在は coc6 / coc7 / emoklore / insane / shinobigami / other）を追加・変更するときは、`src/mixins/common.js` の `systems` と `src/mixins/analyze.js` のダイス判定を合わせて更新する。

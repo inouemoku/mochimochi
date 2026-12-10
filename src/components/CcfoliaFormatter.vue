@@ -88,6 +88,9 @@
 </template>
 
 <script>
+  // テンプレート外で使う Element Plus の API は自動で読み込まれないため、CSS と一緒に読み込む
+  import { ElMessage } from 'element-plus';
+  import 'element-plus/es/components/message/style/css';
   import SystemForm from './SystemForm.vue';
   import DiceResult from './DiceResult.vue';
   import HeaderSetting from './HeaderSetting.vue';
@@ -242,7 +245,7 @@
           const doc = parser.parseFromString(fileReader.result, "text/html");
           const parsererror = doc.getElementsByTagName('parsererror');
           if (parsererror.length > 0) {
-            self.$message({
+            ElMessage({
               type: 'error',
               message: 'ファイルの解析に失敗しました',
             });
@@ -275,7 +278,7 @@
           const doc = parser.parseFromString(fileReader.result, "text/html");
           const parsererror = doc.getElementsByTagName('parsererror');
           if (parsererror.length > 0) {
-            self.$message({
+            ElMessage({
               type: 'error',
               message: 'ファイルの解析に失敗しました',
             });
