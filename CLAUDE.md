@@ -12,18 +12,17 @@ MochiMochi は、ココフォリア（TRPG オンラインセッションツー�
 
 ## 技術スタック
 
-- Vue 2（Options API）＋ Vue CLI 4（webpack 4）
-- UI: Element UI（日本語ロケール）、Bootstrap 4 / BootstrapVue、vuedraggable
-- Lint: ESLint（`plugin:vue/essential` + `eslint:recommended`）
-- テスト: Vitest + happy-dom（アプリのビルドとは独立して動く）
-- Vue 3 / Vite / TypeScript への移行や、新しいライブラリの追加は、指示がない限り行わない。
+- Vue 3（Options API）＋ Vite
+- UI: Element Plus（日本語ロケール）、Bootstrap 4（CSS のみ）、vuedraggable 4（Vue 3 版）
+- Lint: ESLint 9（`eslint.config.js`。`flat/essential` + `eslint:recommended`）
+- テスト: Vitest + happy-dom（設定は `vite.config.js` の `test`）
+- TypeScript への移行や、新しいライブラリの追加は、指示がない限り行わない。
 
 ## パッケージ管理
 
 - **yarn v1（`yarn.lock`）** で管理する。npm は使わない（`package-lock.json` は置かない）。
-  - npm で入れると依存のバージョンが変わり、`browserslist` が上がって `??` などが変換されなくなり、webpack 4 のビルドが壊れる。
 - yarn が入っていない環境では `npx yarn@1 <コマンド>` で実行する。
-- yarn v1 は peer dependency を自動で入れないため、Vitest が必要とする `vite` は devDependencies に明示している。
+- yarn v1 は peer dependency を自動で入れないため、必要なもの（`vite`、`vue-eslint-parser` など）は package.json に明示している。
 
 ## コマンド
 
@@ -31,14 +30,15 @@ MochiMochi は、ココフォリア（TRPG オンラインセッションツー�
 yarn install --frozen-lockfile  # 依存関係のインストール
 yarn serve                      # 開発サーバー起動
 yarn build                      # 本番ビルド（出力先は docs/）
-yarn lint --no-fix              # Lint（--no-fix を付けないと自動修正される）
+yarn preview                    # ビルド結果（docs/）をローカルで確認
+yarn lint                       # Lint
 yarn test                       # テスト
 yarn test:update                # スナップショットを更新
 ```
 
-- Node 17 以上では webpack 4 のビルドが `ERR_OSSL_EVP_UNSUPPORTED` で失敗するため、`NODE_OPTIONS=--openssl-legacy-provider` を付けて実行する。
-- 変更後は `yarn test`・`yarn lint --no-fix`・`yarn build` が通ることを確認する。
-- 動作確認のためだけにビルドするときは、`docs/` を上書きしないよう `npx vue-cli-service build --dest <一時フォルダ>` で出力先を変える。
+- 変更後は `yarn test`・`yarn lint`・`yarn build` が通ることを確認する。
+- 動作確認のためだけにビルドするときは、`docs/` を上書きしないよう `npx vite build --outDir <一時フォルダ> --emptyOutDir` で出力先を変える。
+- 画面の変更は、テストだけでなく実際のブラウザでも確認する（`yarn serve` で開き、コンソールに Vue / Element Plus の警告が出ていないかも見る）。
 
 ## テスト
 
@@ -52,7 +52,8 @@ yarn test:update                # スナップショットを更新
 
 ## ディレクトリ構成
 
-- `src/main.js` — エントリポイント（Element UI などの登録）
+- `index.html` — ページの HTML（Vite のエントリ。OGP や Google Analytics のタグもここ）
+- `src/main.js` — エントリポイント（Element Plus と、使うアイコンの登録）
 - `src/App.vue` — ページの外枠
 - `src/components/CcfoliaFormatter.vue` — メイン画面。他のコンポーネントをまとめる
   - `SystemForm` / `HeaderSetting` / `TabSetting` / `LogEditor` / `LogSeconds` / `DiceResult` / `Histories`
@@ -60,21 +61,24 @@ yarn test:update                # スナップショットを更新
 - `src/classes/log_row.js` — ログ 1 行を表すクラス
 - `src/mixins/analyze.js` — ココフォリアのログ HTML の解析、ダイス結果の判定
 - `src/mixins/common.js` — 共通定数（色のプリセット、対応 TRPG システムとダイス判定の定義）
-- `public/` — 静的ファイル（`index.html`、favicon など）
+- `public/` — そのまま docs/ にコピーされる静的ファイル（favicon、OGP 画像）
+- `vite.config.js` — ビルド（出力先 docs/、相対パス）とテストの設定
 - `docs/` — **ビルド成果物**。GitHub Pages の公開元
 
 ## GitHub Pages での公開
 
-- `vue.config.js` で `outputDir: 'docs'`、`publicPath: './'` を指定している。GitHub Pages は main ブランチの `docs/` を配信する。
+- `vite.config.js` で `build.outDir: 'docs'`、`base: './'` を指定している。GitHub Pages は main ブランチの `docs/` を配信する。
 - 公開には `yarn build` を実行し、`src/` の変更と `docs/` の成果物を **同じコミット** に含める。
-- ファイル名にハッシュが付くため、ビルドのたびに `docs/js/app.*.js` などが入れ替わる。古い成果物が削除されるのは正常。
+- ファイル名にハッシュが付くため、ビルドのたびに `docs/assets/index-*.js` などが入れ替わる。古い成果物が削除されるのは正常。
 - `docs/` 内のファイルを直接編集しない。必ず `src/` を変更してビルドし直す。
-- 相対パス（`publicPath: './'`）で配信しているため、アセットを絶対パス（`/xxx`）で参照しない。
+- 相対パス（`base: './'`）で配信しているため、アセットを絶対パス（`/xxx`）で参照しない。
 - バックエンドや API キーを必要とする機能は追加できない。外部サービスへの通信も原則行わない（ログはユーザーの手元から外に出さない）。
 
 ## 開発上のルール
 
 - 既存のコードスタイルに合わせる（Options API、mixins、`src/classes` のクラス）。
+- Element Plus のアイコンは `icon="Delete"` のように名前で指定している。新しいアイコンを使うときは `src/main.js` の登録に追加する（全アイコンを登録するとバンドルが大きくなる）。
+- `v-for` やドラッグで並べ替える行の key に配列の位置（index）を使わない。行を挿入・並べ替えたときに表示がずれる（`LogEditor.vue` の `rowKey` を参照）。
 - 対応 TRPG システム（現在は coc6 / coc7 / emoklore / insane / shinobigami / other）を追加・変更するときは、`src/mixins/common.js` の `systems` と `src/mixins/analyze.js` のダイス判定を合わせて更新する。
 - ココフォリアのログ形式は、旧形式と新形式（タブ名の表記など）の両方に対応している。解析処理を変更するときは、どちらの形式も壊さないようにする。
 - ユーザーから見える機能追加や不具合修正をしたら、`src/components/Histories.vue` の `histories` の **先頭** に `{ date: 'YYYY-MM-DD', text: '変更内容' }` を追加する（先頭の日付が「最終更新」として表示される）。

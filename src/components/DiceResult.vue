@@ -1,20 +1,22 @@
 <template>
   <el-card shadow="never" class="mb-3" v-if="visible">
-    <div slot="header" class="clearfix">
-      <span>ダイス結果  <el-tooltip
-        effect="dark"  placement="top-start"
-        content="ダイス結果だけまとめて見られます。">
-        <el-button icon="el-icon-question" type="text"></el-button>
-      </el-tooltip></span>
-    </div>
-    <el-radio-group v-model="selectedDiceResult" size="mini">
-      <el-radio-button v-for="r in system.diceResults" :key="r.key" :label="r.key">{{ r.name }}</el-radio-button>
+    <template #header>
+      <div class="clearfix">
+        <span>ダイス結果  <el-tooltip
+          effect="dark"  placement="top-start"
+          content="ダイス結果だけまとめて見られます。">
+          <el-button icon="QuestionFilled" link type="primary"></el-button>
+        </el-tooltip></span>
+      </div>
+    </template>
+    <el-radio-group v-model="selectedDiceResult" size="small">
+      <el-radio-button v-for="r in system.diceResults" :key="r.key" :value="r.key">{{ r.name }}</el-radio-button>
     </el-radio-group>
     <el-checkbox-group v-model="selectedDiceTabs">
-      <el-checkbox v-for="(tab, index) in ccfoliaLog.tabs" :key="index" :label="tab.name"></el-checkbox>
+      <el-checkbox v-for="(tab, index) in ccfoliaLog.tabs" :key="index" :value="tab.name" :label="tab.name"></el-checkbox>
     </el-checkbox-group>
     <el-checkbox-group v-model="selectedNameTabs">
-      <el-checkbox v-for="(aname, index) in names" :key="index" :label="aname"></el-checkbox>
+      <el-checkbox v-for="(aname, index) in names" :key="index" :value="aname" :label="aname"></el-checkbox>
     </el-checkbox-group>
     <small>計</small> {{diceRows.length}} <small>回</small>
     <div v-for="(row, index) in diceRows" :key="index">

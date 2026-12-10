@@ -1,12 +1,14 @@
 <template>
   <el-card shadow="never" class="mb-3">
-    <div slot="header" class="clearfix">
-      <span>ヘッダー設定  <el-tooltip
-        effect="dark"  placement="top-start">
-        <div slot="content">ヘッダー色とタイトルの設定ができます。<br/>色は左と真ん中が背景色、右が文字色です。</div>
-        <el-button icon="el-icon-question" type="text"></el-button>
-      </el-tooltip></span>
-    </div>
+    <template #header>
+      <div class="clearfix">
+        <span>ヘッダー設定  <el-tooltip
+          effect="dark"  placement="top-start">
+          <template #content>ヘッダー色とタイトルの設定ができます。<br/>色は左と真ん中が背景色、右が文字色です。</template>
+          <el-button icon="QuestionFilled" link type="primary"></el-button>
+        </el-tooltip></span>
+      </div>
+    </template>
     <el-color-picker
       v-model="headerColor1"
       :predefine="predefineColors">
@@ -63,6 +65,7 @@
         default: () => []
       }
     },
+    emits: ['changeHeaderColor1', 'changeHeaderColor2', 'changeLinkColor', 'changeDividerColor', 'changeTitle'],
     data() {
       return {
         headerColor1: this.initialHeaderColor1,

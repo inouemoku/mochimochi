@@ -1,10 +1,10 @@
 <template>
   <div>
     <small>
-      <div>最終更新: {{ histories[0].date }} <el-button @click="drawer=true" type="text" size="small">履歴</el-button></div>
+      <div>最終更新: {{ histories[0].date }} <el-button @click="drawer=true" link type="primary" size="small">履歴</el-button></div>
       <div class="mb-4">Twitter: <a href="https://twitter.com/inouemoku" target="_blank">@inouemoku</a></div>
     </small>
-    <el-drawer title="履歴" :visible.sync="drawer">
+    <el-drawer title="履歴" v-model="drawer">
       <ul style="font-size:0.8em;" v-for="history in histories" :key="history.index">
         <li>{{ history.date }} {{ history.text }}</li>
       </ul>
@@ -19,6 +19,7 @@
       return {
         drawer: false,
         histories: [
+          { date: '2026-12-10', text: '内部の仕組みを新しくした（Vue 3）。見出しを追加するとシークレットダイスの表示がずれる不具合修正' },
           { date: '2026-12-10', text: '整形したログを読み込むと、追加したタブの色が反映されない・ずれる不具合修正' },
           { date: '2026-04-06', text: '追加したタブの色が反映されない不具合修正' },
           { date: '2026-04-04', text: 'メイン/情報/雑談の背景色と本文の文字色を変更できる機能を追加' },

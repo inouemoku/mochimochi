@@ -1,49 +1,66 @@
 <template>
   <el-card shadow="never" class="mb-4" :body-style="{height:'95vh', 'overflow-y':'scroll'}">
-    <div slot="header" class="clearfix">
-      <span>ログ全文  <el-tooltip
-        effect="dark"  placement="top-start">
-        <el-button icon="el-icon-question" type="text"></el-button>
-        <div slot="content">+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。</div>
-      </el-tooltip>
-      </span>
-    </div>
-    <draggable :options="{animation:200, handle:'.handle'}" :list="ccfoliaLog.rows">
-      <div v-for="(row, index) in ccfoliaLog.rows" :key="index" class="my-1">
-        <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="`color:${row.color};background-color:${backgroundColor(row.tab_name)}`" class="draggable handle">
-          <el-button size="mini" @click="addRow(index)">+</el-button>
-          <el-button size="mini" icon="el-icon-attract" :type="attractButtonType(index)" :disabled="attractFrom && (index < attractFrom)" @click="attract(index)"></el-button>
-          <el-button size="mini" @click="removeRowConfirm(index, `[${row.tab_name}] ${row.name}： ${row.body}`)" icon="el-icon-delete" />
-          [{{row.tab_name}}] {{row.name}}： <span :style="bodyStyle" v-html="row.body" /><el-tag  v-show="row.is_secret" size="mini" type="warning">シークレットダイス</el-tag>
-        </div>
-        <div v-if="row.is_divider">
-          <el-row :gutter="5">
-            <el-col :span="1"><el-button size="mini" @click="addRow(index)">+</el-button></el-col>
-            <el-col :span="2"><el-input v-model="row.name" size="mini" placeholder="リンク名"></el-input></el-col>
-            <el-col :span="10"><el-input v-model="row.body" size="mini" placeholder="表示名"></el-input></el-col>
-            <el-col :span="1"><el-button size="mini" @click="removeRow(index)" icon="el-icon-delete" /></el-col>
-            <el-col :span="10" class="draggable handle text-white">:</el-col>
-          </el-row>
-        </div>
+    <template #header>
+      <div class="clearfix">
+        <span>ログ全文  <el-tooltip
+          effect="dark"  placement="top-start">
+          <el-button icon="QuestionFilled" link type="primary"></el-button>
+          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。</template>
+        </el-tooltip>
+        </span>
       </div>
+    </template>
+    <draggable :list="ccfoliaLog.rows" :item-key="rowKey" handle=".handle" :animation="200">
+      <template #item="{ element: row, index }">
+        <div class="my-1">
+          <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="`color:${row.color};background-color:${backgroundColor(row.tab_name)}`" class="draggable handle">
+            <el-button size="small" @click="addRow(index)">+</el-button>
+            <el-button size="small" icon="Magnet" :type="attractButtonType(index)" :disabled="attractFrom && (index < attractFrom)" @click="attract(index)"></el-button>
+            <el-button size="small" @click="removeRowConfirm(index, `[${row.tab_name}] ${row.name}： ${row.body}`)" icon="Delete" />
+            [{{row.tab_name}}] {{row.name}}： <span :style="bodyStyle" v-html="row.body" /><el-tag  v-show="row.is_secret" size="small" type="warning">シークレットダイス</el-tag>
+          </div>
+          <div v-if="row.is_divider">
+            <el-row :gutter="5">
+              <el-col :span="1"><el-button size="small" @click="addRow(index)">+</el-button></el-col>
+              <el-col :span="2"><el-input v-model="row.name" size="small" placeholder="リンク名"></el-input></el-col>
+              <el-col :span="10"><el-input v-model="row.body" size="small" placeholder="表示名"></el-input></el-col>
+              <el-col :span="1"><el-button size="small" @click="removeRow(index)" icon="Delete" /></el-col>
+              <el-col :span="10" class="draggable handle text-white">:</el-col>
+            </el-row>
+          </div>
+        </div>
+      </template>
     </draggable>
     <el-dialog
-      :visible.sync="visibleRemoveRow">
+      v-model="visibleRemoveRow">
       <div class="mb-3">{{ removeText }}</div>
       <span>を削除しますか？</span>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="visibleRemoveRow = false">キャンセル</el-button>
-        <el-button type="danger" @click="removeRow(removeIndex)">削除する</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="visibleRemoveRow = false">キャンセル</el-button>
+          <el-button type="danger" @click="removeRow(removeIndex)">削除する</el-button>
+        </span>
+      </template>
     </el-dialog>
   </el-card>
 </template>
 
 <script>
+  import { toRaw } from 'vue';
   import draggable from 'vuedraggable';
   import common from "../mixins/common";
   import CcfoliaLog from '../classes/ccfolia_log';
   import LogRow from '../classes/log_row';
+
+  // 並べ替えても変わらない行の key（vuedraggable の item-key に使う）
+  const rowIds = new WeakMap();
+  let nextRowId = 0;
+  function rowKey(row) {
+    const raw = toRaw(row);
+    if (!rowIds.has(raw)) rowIds.set(raw, nextRowId++);
+    return rowIds.get(raw);
+  }
+
   export default {
     name: "TabSetting",
     mixins: [common],
@@ -74,7 +91,9 @@
         removeText: null,
       }
     },
+    emits: ['changeCcFoliaLog'],
     methods: {
+      rowKey,
       // 行を追加
       addRow(index) {
         this.ccfoliaLog.rows.splice(index, 0, LogRow.fromObject({ is_divider: true, name: '', body: '', key: this.dividerRows.length }));
@@ -124,7 +143,7 @@
       attractButtonType(index) {
         if(this.attractFrom == index) return 'info';
         if(this.dogs.includes(index)) return 'warning';
-        if(this.attractFrom == null || index < this.attractFrom || this.ccfoliaLog.rows[index].tab_name != this.ccfoliaLog.rows[this.attractFrom].tab_name) return null;
+        if(this.attractFrom == null || index < this.attractFrom || this.ccfoliaLog.rows[index].tab_name != this.ccfoliaLog.rows[this.attractFrom].tab_name) return '';
         return 'primary';
       },
       // 行の背景色

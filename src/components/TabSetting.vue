@@ -1,28 +1,30 @@
 <template>
   <el-card shadow="never" class="mb-3">
-    <div slot="header" class="clearfix">
-      <span>タブ設定  <el-tooltip
-        effect="dark"  placement="top-start">
-        <div slot="content">出力するタブを設定できます。<br/>雑談、情報以外のタブの色の設定ができます。<br/>左側がラインの色、右側が背景色です。</div>
-        <el-button icon="el-icon-question" type="text"></el-button>
-      </el-tooltip></span>
-    </div>
+    <template #header>
+      <div class="clearfix">
+        <span>タブ設定  <el-tooltip
+          effect="dark"  placement="top-start">
+          <template #content>出力するタブを設定できます。<br/>雑談、情報以外のタブの色の設定ができます。<br/>左側がラインの色、右側が背景色です。</template>
+          <el-button icon="QuestionFilled" link type="primary"></el-button>
+        </el-tooltip></span>
+      </div>
+    </template>
     <small>チェックの入っているタブが出力されます。</small>
     <el-checkbox-group v-model="selectedOutputTabs">
-      <el-checkbox v-for="(tab, index) in ccfoliaLog.tabs" :key="index" :label="tab.name"></el-checkbox>
+      <el-checkbox v-for="(tab, index) in ccfoliaLog.tabs" :key="index" :value="tab.name" :label="tab.name"></el-checkbox>
     </el-checkbox-group>
     <div style="display: flex;">
       <el-checkbox v-model="isHideSecretDice" label="シークレットダイスを隠す" border size="small"></el-checkbox>
       <el-checkbox
-        :value="isChangeDefaultBodyColor"
-        @input="$emit('changeIsChangeDefaultBodyColor', $event)"
+        :model-value="isChangeDefaultBodyColor"
+        @update:model-value="$emit('changeIsChangeDefaultBodyColor', $event)"
         label="本文の文字色を設定する" border size="small" class="mr-2"
       />
       <el-color-picker
         v-show="isChangeDefaultBodyColor"
         size="small"
-        :value="defaultBodyColor"
-        @input="$emit('changeDefaultBodyColor', $event)"
+        :model-value="defaultBodyColor"
+        @update:model-value="$emit('changeDefaultBodyColor', $event)"
         :predefine="predefineColors">
       </el-color-picker>
     </div>
@@ -79,6 +81,7 @@
         default: ''
       }
     },
+    emits: ['changeSelectedOutputTabs', 'changeIsHideSecretDice', 'changeIsChangeDefaultBodyColor', 'changeDefaultBodyColor'],
     data() {
       return {
         selectedOutputTabs: this.initialSelectedOutputTabs,

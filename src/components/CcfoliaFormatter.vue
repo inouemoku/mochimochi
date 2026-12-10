@@ -49,30 +49,36 @@
         ></log-seconds>
       </div>
       <el-form-item prop="file">
+        <!-- Element Plus のフォーム項目は中身を横並びにするため、旧版と同じく縦に並べる -->
+        <div class="w-100">
         <el-upload
+          style="width:360px"
           drag
           action=""
           :auto-upload="false"
           :on-change="handleChangeFile"
           :file-list="fileList"
           >
-          <i class="el-icon-upload"></i>
+          <el-icon class="el-icon--upload"><upload-filled /></el-icon>
           <div class="el-upload__text">Drop file here or <em>click to upload</em></div>
         </el-upload>
         <div v-show="ccfoliaLog.rows.length > 0">もう一度ファイルを読み込むとログを追加できます。</div>
+        </div>
       </el-form-item>
       <el-tooltip placement="top-start">
-        <div slot="content">ヘッダーやタブなど全ての設定が反映されます。</div>
+        <template #content>ヘッダーやタブなど全ての設定が反映されます。</template>
         <el-button class="px-5" @click="postCcfoliaLog" type="primary" :disabled="ccfoliaLog.rows.length <= 0">整形！</el-button>
       </el-tooltip>
       <el-tooltip placement="top-start">
-        <div slot="content">タブとシークレットダイスの設定だけ反映されます。</div>
+        <template #content>タブとシークレットダイスの設定だけ反映されます。</template>
         <el-dropdown class="px-3" @click="postOriginalCcfoliaLog" @command="postOriginalCcfoliaLogConvert" split-button type="warning" :disabled="ccfoliaLog.rows.length <= 0">
           整形しないでダウンロード
-          <el-dropdown-menu slot="dropdown">
-            <el-dropdown-item command="japanese">タブ名を [メイン] [情報] [雑談] に統一する</el-dropdown-item>
-            <el-dropdown-item command="english">タブ名を [main] [info] [other] に統一する</el-dropdown-item>
-          </el-dropdown-menu>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="japanese">タブ名を [メイン] [情報] [雑談] に統一する</el-dropdown-item>
+              <el-dropdown-item command="english">タブ名を [main] [info] [other] に統一する</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
         </el-dropdown>
       </el-tooltip>
     </el-form>

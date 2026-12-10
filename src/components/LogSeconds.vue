@@ -1,18 +1,20 @@
 <template>
   <div>
-    <el-dialog title="ログの追加" :visible.sync="visible" width="80%" :close-on-click-modal="false" top="10vh">
+    <el-dialog title="ログの追加" v-model="visible" width="80%" :close-on-click-modal="false" top="10vh">
       <div style="height:60vh; overflow-y:scroll;">
         <div v-for="(row, index) in ccfoliaLog.rows" :key="index" class="my-1">
           <div v-if="!row.is_divider" :style="`color:${row.color};background-color:${backgroundColor(index)}`">
-            <el-button size="mini" icon="el-icon-magic-stick" :type="addButtonType(index)" @click="select(index)"></el-button>
-            [{{row.tab_name}}] {{row.name}}： <span v-html="row.body" /><el-tag v-show="row.is_secret" size="mini" type="warning">シークレットダイス</el-tag>
+            <el-button size="small" icon="MagicStick" :type="addButtonType(index)" @click="select(index)"></el-button>
+            [{{row.tab_name}}] {{row.name}}： <span v-html="row.body" /><el-tag v-show="row.is_secret" size="small" type="warning">シークレットダイス</el-tag>
           </div>
         </div>
       </div>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="visible = false">キャンセル</el-button>
-        <el-button type="primary" :disabled="beforeIndex == null" @click="clickAddButton">選択範囲をログの末尾に追加する</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="visible = false">キャンセル</el-button>
+          <el-button type="primary" :disabled="beforeIndex == null" @click="clickAddButton">選択範囲をログの末尾に追加する</el-button>
+        </span>
+      </template>
     </el-dialog>
   </div>
 </template>
@@ -31,6 +33,7 @@
         default: CcfoliaLog.fromObject()
       },
     },
+    emits: ['addSelected'],
     data() {
       return {
         ccfoliaLog: this.initialCcfoliaLog,
@@ -57,7 +60,7 @@
       // ボタンタイプを返す
       addButtonType(index) {
         if (this.fromIndex == index || this.toIndex == index) return 'primary';
-        return null;
+        return '';
       },
       // 行の背景色を返す
       backgroundColor(index) {

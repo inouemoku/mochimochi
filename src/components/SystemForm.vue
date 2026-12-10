@@ -22,6 +22,7 @@
         default: "coc6"
       }
     },
+    emits: ['select'],
     data() {
       return {
         selectedSystem: this.initialSystem,

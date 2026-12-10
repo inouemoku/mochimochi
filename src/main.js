@@ -1,18 +1,15 @@
-import Vue from 'vue'
+import { createApp } from 'vue'
 import App from './App.vue'
-import ElementUI from 'element-ui';
-import lang from 'element-ui/lib/locale/lang/ja';
-import locale from 'element-ui/lib/locale';
-import 'element-ui/lib/theme-chalk/index.css';
-import 'element-ui/lib/theme-chalk/display.css';
+import ElementPlus from 'element-plus';
+import ja from 'element-plus/es/locale/lang/ja';
+import { Delete, MagicStick, Magnet, QuestionFilled, UploadFilled } from '@element-plus/icons-vue';
+import 'element-plus/dist/index.css';
 import 'bootstrap/dist/css/bootstrap.css';
-import 'bootstrap-vue/dist/bootstrap-vue.css';
 
-// configure language
-locale.use(lang);
-Vue.use(ElementUI);
-Vue.config.productionTip = true
-
-new Vue({
-  render: h => h(App),
-}).$mount('#app')
+const app = createApp(App);
+app.use(ElementPlus, { locale: ja });
+// アイコンを icon="Delete" のように名前で指定できるよう、使うアイコンだけ登録する
+for (const [name, component] of Object.entries({ Delete, MagicStick, Magnet, QuestionFilled, UploadFilled })) {
+  app.component(name, component);
+}
+app.mount('#app');
