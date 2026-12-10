@@ -1,5 +1,5 @@
 import CcfoliaLog from '../classes/ccfolia_log';
-import LogRow, { DICE_RESULT } from '../classes/log_row';
+import LogRow, { DICE_RESULT, REPEAT_ROLL } from '../classes/log_row';
 
 // 読み込んだログの文書は画面に描画されないため、テキストは innerText ではなく textContent で取る
 // （描画されない文書では、ブラウザの innerText も textContent と同じ値を返す）
@@ -133,6 +133,23 @@ function dicePatterns(system) {
   return dicePatternCache.get(system);
 }
 
+// 1 行のダイスの結果「… ＞ 成功」から、ダイスの種類を求める。結果の文字が無ければ undefined
+function onelineDiceType(patterns, text) {
+  const row = text.match(patterns.oneline);
+  if (!row) return undefined;
+  return patterns.types.find(t => t.pattern.test(row[1]))?.diceType;
+}
+
+// 繰り返しロール（x5 CCB<=50 など）の 1 回ずつの結果を取り出す。繰り返しロールでなければ null
+function repeatRolls(patterns, body) {
+  const rolls = [...body.matchAll(REPEAT_ROLL)].map(m => ({
+    number: m[1],
+    result: m[2].trim(),
+    dice_type: onelineDiceType(patterns, m[2]) ?? null,
+  }));
+  return rolls.length > 0 ? rolls : null;
+}
+
 export default {
   methods: {
     // ココフォリアから出力したログを解析する
@@ -140,7 +157,7 @@ export default {
       const ccfoliaLog = CcfoliaLog.fromObject();
       const rows = Array.from(doc.getElementsByTagName('p')).map((p) => {
         const body = p.children[2].innerHTML;
-        const { isOneline, diceType, isSecret } = this.diceType(body);
+        const { isOneline, diceType, isSecret, diceRolls } = this.diceType(body);
         return LogRow.fromObject({
           color: p.getAttribute('style').match(/color:(.*);/)[1],
           tab_name: p.children[0].textContent.replace(/^ \[(.*)\]/, '$1'),
@@ -149,6 +166,7 @@ export default {
           dice_type: diceType,
           is_oneline: isOneline,
           is_secret: isSecret,
+          dice_rolls: diceRolls,
         });
       });
       const names = diceRollerNames(rows);
@@ -205,7 +223,7 @@ export default {
         // ダイスの行は、整形で付けたタグを外して元の文字列に戻す。
         // それ以外の行も、間違って付いたダイスの枠があれば外す
         const body = diceTypeMochi(text) == null ? unwrapDiceSpans(text.innerHTML) : htmlSpecialChars(text.textContent);
-        const { isOneline, diceType, isSecret } = this.diceType(body);
+        const { isOneline, diceType, isSecret, diceRolls } = this.diceType(body);
         return LogRow.fromObject({
           color: rgbTo16(tag.style.color),
           tab_name: tabNameMochi(tag),
@@ -214,6 +232,7 @@ export default {
           dice_type: diceType,
           is_oneline: isOneline,
           is_secret: isSecret,
+          dice_rolls: diceRolls,
         });
       });
       const names = diceRollerNames(ccfoliaLog.rows);
@@ -254,6 +273,12 @@ export default {
       const isOneline = !patterns.hasDiceText.test(body);
       const isDiceRoll = DICE_RESULT.test(body);
       if (isOneline) {
+        // 繰り返しロールは 1 回ずつ判定し、行のダイスの種類は最初に判定できた結果にする
+        const diceRolls = repeatRolls(patterns, body);
+        if (diceRolls) {
+          const diceType = diceRolls.find(r => r.dice_type)?.dice_type;
+          return { isOneline: true, diceType, isSecret, diceRolls };
+        }
         const rowO = body.match(patterns.oneline);
         if (rowO) {
           const diceType = patterns.types.find(t => t.pattern.test(rowO[1]))?.diceType;

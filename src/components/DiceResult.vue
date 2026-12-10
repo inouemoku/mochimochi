@@ -62,8 +62,13 @@
       }
     },
     computed: {
+      // 選んだ結果のダイス。繰り返しロール（x5 CCB<=50 など）は 1 回ずつ数える
       diceRows: function() {
-        return this.ccfoliaLog.rows.filter(x => x.dice_type && x.dice_type.resultKey == this.selectedDiceResult && this.isIncludeSelectedDiceTabs(x.tab_name) && this.selectedNameTabs.includes(x.name));
+        return this.ccfoliaLog.rows
+          .filter(x => this.isIncludeSelectedDiceTabs(x.tab_name) && this.selectedNameTabs.includes(x.name))
+          .flatMap(x => x.is_divider ? [] : x.diceResultEntries()
+            .filter(e => e.dice_type && e.dice_type.resultKey == this.selectedDiceResult)
+            .map(e => ({ color: x.color, tab_name: x.tab_name, name: x.name, body: e.body })));
       }
     },
     watch: {

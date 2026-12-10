@@ -54,6 +54,7 @@ function toPlain({ ccfoliaLog, names, selectedNameTabs, uniqTabs }) {
       dice_type: row.dice_type,
       is_oneline: row.is_oneline,
       is_secret: row.is_secret,
+      dice_rolls: row.dice_rolls,
     })),
   };
 }

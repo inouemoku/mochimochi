@@ -3,6 +3,13 @@
 // ダイスと間違えて整形しないため。
 export const DICE_RESULT = /(.*)\((.*)\)( *)＞ (.*)/;
 
+// 繰り返しロール（「x5 CCB<=50」など）の 1 回分「#番号 (ダイス) ＞ 結果」（$1: 番号、$2: 結果）。
+// ココフォリアのログでは「#番号」と結果の間が改行、整形したログを読み込み直すと空白になる
+export const REPEAT_ROLL = /#(\d+)\s+(\(.*\) *＞ .*)/g;
+
+// 整形するシステム（ほかのシステムは本文をそのまま出力する）
+const FORMATTED_SYSTEMS = ['coc6', 'emoklore', 'insane', 'shinobigami'];
+
 export default class LogRow {
   /**
    * コンストラクタ
@@ -19,6 +26,7 @@ export default class LogRow {
     this._dice_type  = this.paramFromObject(log_row, 'dice_type');
     this._is_oneline = this.paramFromObject(log_row, 'is_oneline');
     this._is_secret  = this.paramFromObject(log_row, 'is_secret');
+    this._dice_rolls = this.paramFromObject(log_row, 'dice_rolls');
   }
 
   paramFromObject(log_row, param, initValue = null) {
@@ -70,6 +78,7 @@ export default class LogRow {
 
   formatBySystem(system, isHideSecretDice) {
     if(isHideSecretDice && this.is_secret) return 'シークレットダイス';
+    if(this.dice_rolls && FORMATTED_SYSTEMS.includes(system)) return this.formatRepeatRolls();
     const diceText = this.dice_type ? this.dice_type.class : '';
     if(system == "coc6") {
       if(this.is_oneline) {
@@ -88,6 +97,39 @@ export default class LogRow {
       }
     }
     return this.body;
+  }
+
+  // 繰り返しロールを、コマンドの下に 1 回ずつ「#番号 (ダイス) ＞ 結果」の枠を並べて整形する。
+  // 整形したログを読み込み直すと本文は「コマンド\n#1 (ダイス) ＞ 結果\n#2 …」になり、
+  // 整形し直しても同じ出力になる
+  formatRepeatRolls() {
+    const { before, after } = this.splitRepeatRolls();
+    const rolls = this.dice_rolls.map((roll) => {
+      const diceText = roll.dice_type ? roll.dice_type.class : '';
+      return `<br>\n<span class="dice ${diceText}">#${roll.number} ${roll.result}</span>`;
+    });
+    return `${before.trimEnd()}${rolls.join('')}${after}`;
+  }
+
+  // 繰り返しロールの本文を、最初の「#番号」より前（コマンド）と、最後の結果より後に分ける
+  splitRepeatRolls() {
+    const matches = [...this.body.matchAll(REPEAT_ROLL)];
+    const first = matches[0];
+    const last = matches[matches.length - 1];
+    return {
+      before: this.body.slice(0, first.index),
+      after: this.body.slice(last.index + last[0].length),
+    };
+  }
+
+  // ダイス結果の一覧に出す内容。繰り返しロールは 1 回ずつに分けて「コマンド #番号 結果」にする
+  diceResultEntries() {
+    if(!this.dice_rolls) return [{ dice_type: this.dice_type, body: this.body }];
+    const command = this.splitRepeatRolls().before.trim();
+    return this.dice_rolls.map(roll => ({
+      dice_type: roll.dice_type,
+      body: `${command} #${roll.number} ${roll.result}`,
+    }));
   }
 
   class_name(tabs) {
@@ -208,4 +250,12 @@ export default class LogRow {
   get is_secret() { return this._is_secret; }
 
   set is_secret(value) { this._is_secret = value; }
+
+  /**
+   * 繰り返しロール（x5 CCB<=50 など）の 1 回ずつの結果。繰り返しロールでなければ null
+   * @returns {{number: string, result: string, dice_type: Object}[]|null}
+   */
+  get dice_rolls() { return this._dice_rolls; }
+
+  set dice_rolls(value) { this._dice_rolls = value; }
 }

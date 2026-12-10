@@ -16,6 +16,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     {
       "body": "week1",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -30,6 +31,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     よろしくお願いします♡ 
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -44,6 +46,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     この色にします 
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -58,6 +61,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     ・ルール1<br>・ルール2<br><br>❚ 補足<br>テスト用の説明文です。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -72,6 +76,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     雨が降っている。<br>静かな朝。<br><br>あなたがいる。<br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -86,6 +91,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     <br><br>クトゥルフ神話TRPG<br>「テストシナリオ」<br><br>🌧 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -100,6 +106,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     <br>week1 - Day 1<br><br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -114,6 +121,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     ＜目星＞ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -128,6 +136,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     ＜聞き耳＞+20 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -144,6 +153,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (5D4) ＞ 14[2,3,3,2,4] ＞ 14
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -160,6 +170,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100&lt;=45) ＞ 56 ＞ 失敗
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -180,6 +191,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100&lt;=70) ＞ 12 ＞ スペシャル
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "スペシャル",
@@ -200,6 +212,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100&lt;=65) ＞ 20 ＞ 成功
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -218,6 +231,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     AAAさんだけに聞こえた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -232,6 +246,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     ステータスに＜不眠＞、＜？＞を追加する。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -246,6 +261,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     ・アロマの場合、+6<br>・錠剤(黒)の場合、-5<br>摂取しない場合、＜POW×3＞ をロールする。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -262,6 +278,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100&lt;=60) ＞ 84 ＞ 失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -280,6 +297,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     NPC「なにしてるの？」<br>＜聞き耳＞<br>ダイス「&gt;&gt; 2 &lt;&lt;」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -292,6 +310,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     {
       "body": "week2",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -306,6 +325,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     <br>week2 Day 1-2<br>　 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -322,6 +342,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100&lt;=85) ＞ 96 ＞ 致命的失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "致命的失敗",
@@ -342,6 +363,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100&lt;=3) ＞ 3 ＞ 決定的成功
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -362,6 +384,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100&lt;=50) ＞ 2 ＞ 決定的成功/スペシャル
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -382,6 +405,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (choice 赤 青 黄) ＞ 青
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -396,6 +420,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     「おはよう」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -410,6 +435,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     誰かの声がする。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -424,6 +450,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     ……。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -438,6 +465,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     MP3消費。<br>効果はテスト用。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -452,6 +480,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     呪文を覚えた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -468,6 +497,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
 (1D100) ＞ 34
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -482,6 +512,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     これで終了です。<br>お疲れさまでした！ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -496,6 +527,7 @@ exports[`mochimochi/coc6.html > 整形したログを再度読み込んだ解析
     ありがとうございました！ 
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -570,6 +602,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     {
       "body": "week1",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -584,6 +617,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     よろしくお願いします♡ 
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -598,6 +632,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     この色にします 
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -612,6 +647,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     ・ルール1<br>・ルール2<br><br>❚ 補足<br>テスト用の説明文です。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -626,6 +662,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     雨が降っている。<br>静かな朝。<br><br>あなたがいる。<br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -640,6 +677,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     <br><br>クトゥルフ神話TRPG<br>「テストシナリオ」<br><br>🌧 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -654,6 +692,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     <br>week1 - Day 1<br><br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -668,6 +707,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     ＜目星＞ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -682,6 +722,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     ＜聞き耳＞+20 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -697,6 +738,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (5D4) ＞ 14[2,3,3,2,4] ＞ 14
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -712,6 +754,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100&lt;=45) ＞ 56 ＞ 失敗
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -731,6 +774,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100&lt;=70) ＞ 12 ＞ スペシャル
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "スペシャル",
@@ -750,6 +794,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100&lt;=65) ＞ 20 ＞ 成功
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -768,6 +813,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     AAAさんだけに聞こえた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -782,6 +828,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     ステータスに＜不眠＞、＜？＞を追加する。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -796,6 +843,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     ・アロマの場合、+6<br>・錠剤(黒)の場合、-5<br>摂取しない場合、＜POW×3＞ をロールする。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -811,6 +859,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100&lt;=60) ＞ 84 ＞ 失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -829,6 +878,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     NPC「なにしてるの？」<br>＜聞き耳＞<br>ダイス「&gt;&gt; 2 &lt;&lt;」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -841,6 +891,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     {
       "body": "week2",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -855,6 +906,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     <br>week2 Day 1-2<br>　 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -870,6 +922,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100&lt;=85) ＞ 96 ＞ 致命的失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "致命的失敗",
@@ -889,6 +942,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100&lt;=3) ＞ 3 ＞ 決定的成功
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -908,6 +962,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100&lt;=50) ＞ 2 ＞ 決定的成功/スペシャル
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -927,6 +982,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (choice 赤 青 黄) ＞ 青
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -941,6 +997,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     「おはよう」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -955,6 +1012,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     誰かの声がする。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -969,6 +1027,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     ……。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -983,6 +1042,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     MP3消費。<br>効果はテスト用。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -997,6 +1057,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     呪文を覚えた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1012,6 +1073,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
 (1D100) ＞ 34
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1026,6 +1088,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     これで終了です。<br>お疲れさまでした！ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1040,6 +1103,7 @@ exports[`mochimochi/coc6.html > 解析結果 1`] = `
     ありがとうございました！ 
   ",
       "color": "#7fbe1d",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1114,6 +1178,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     {
       "body": "1日目",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -1128,6 +1193,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     よろしくお願いします♡ 
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1142,6 +1208,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     この色にします 
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1156,6 +1223,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     ・ルール1<br>・ルール2<br><br>❚ 補足<br>テスト用の説明文です。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1170,6 +1238,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     雨が降っている。<br>静かな朝。<br><br>あなたがいる。<br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1184,6 +1253,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     <br><br>クトゥルフ神話TRPG<br>「テストシナリオ」<br><br>🌧 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1198,6 +1268,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     <br>week1 - Day 1<br><br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1212,6 +1283,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     ＜目星＞ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1226,6 +1298,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     ＜聞き耳＞+20 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1241,6 +1314,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (5D4) ＞ 14[2,3,3,2,4] ＞ 14
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1256,6 +1330,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (2B100) ＞ 25,93
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1271,6 +1346,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=45) ＞ 56 ＞ 失敗
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -1290,6 +1366,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=70) ＞ 12 ＞ スペシャル
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "スペシャル",
@@ -1309,6 +1386,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=100) ＞ 67 ＞ 成功
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -1328,6 +1406,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=71) ＞ 22 ＞ 成功
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -1346,6 +1425,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     [ BBB ] SAN : 71 → 70 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1360,6 +1440,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     [ 💊 ] 錠剤(黒) : 0 → 3 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1375,6 +1456,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=65) ＞ 20 ＞ 成功
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -1393,6 +1475,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     AAAさんだけに聞こえた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1408,6 +1491,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D10+10) ＞ 7[7]+10 ＞ 17
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1422,6 +1506,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     ステータスに＜不眠＞、＜？＞を追加する。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1436,6 +1521,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     ・アロマの場合、+6<br>・錠剤(黒)の場合、-5<br>摂取しない場合、＜POW×3＞ をロールする。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1451,6 +1537,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=60) ＞ 84 ＞ 失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -1469,6 +1556,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     NPC「なにしてるの？」<br>＜聞き耳＞<br>ダイス「&gt;&gt; 2 &lt;&lt;」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1484,6 +1572,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (choice ある ない) ＞ ある
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1498,6 +1587,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     <br>week2 Day 1-2<br>　 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1513,6 +1603,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=85) ＞ 96 ＞ 致命的失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "致命的失敗",
@@ -1532,6 +1623,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=60) ＞ 87 ＞ 失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -1551,6 +1643,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100) ＞ 35
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1566,6 +1659,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=3) ＞ 3 ＞ 決定的成功
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -1585,6 +1679,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100&lt;=50) ＞ 2 ＞ 決定的成功/スペシャル
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -1604,6 +1699,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (11B100&lt;=85) ＞ 11,22,38,80,24,93,26,60,25,4,8 ＞ 成功数10
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -1623,6 +1719,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (choice 赤 青 黄) ＞ 青
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1638,6 +1735,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (7) ＞ 被愛妄想(KPCに深く愛されていると確信する)
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1652,6 +1750,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     「おはよう」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1666,6 +1765,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     「こんにちは」 
   ",
       "color": "#98fb98",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1680,6 +1780,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     誰かの声がする。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1694,6 +1795,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     ……。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1708,6 +1810,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     MP3消費。<br>効果はテスト用。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1722,6 +1825,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     呪文を覚えた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1737,6 +1841,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
 (1D100) ＞ 34
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1751,6 +1856,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     これで終了です。<br>お疲れさまでした！ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1765,6 +1871,7 @@ exports[`new/coc6.html > 整形したログを再度読み込んだ解析結果 
     ありがとうございました！ 
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1839,6 +1946,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     {
       "body": "1日目",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -1853,6 +1961,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     よろしくお願いします♡ 
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1867,6 +1976,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     この色にします 
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1881,6 +1991,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     ・ルール1<br>・ルール2<br><br>❚ 補足<br>テスト用の説明文です。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1895,6 +2006,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     雨が降っている。<br>静かな朝。<br><br>あなたがいる。<br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1909,6 +2021,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     <br><br>クトゥルフ神話TRPG<br>「テストシナリオ」<br><br>🌧 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1923,6 +2036,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     <br>week1 - Day 1<br><br> 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1937,6 +2051,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     ＜目星＞ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1951,6 +2066,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     ＜聞き耳＞+20 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1965,6 +2081,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     5d4 (5D4) ＞ 14[2,3,3,2,4] ＞ 14
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1979,6 +2096,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     2b100 (2B100) ＞ 25,93
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -1993,6 +2111,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     sCCB&lt;=(13*5)-20 【EDU】 (1D100&lt;=45) ＞ 56 ＞ 失敗
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -2011,6 +2130,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     CCB&lt;=70 【目星】 (1D100&lt;=70) ＞ 12 ＞ スペシャル
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "スペシャル",
@@ -2029,6 +2149,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     CCB&lt;=80+20 聞き耳 (1D100&lt;=100) ＞ 67 ＞ 成功
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -2047,6 +2168,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     1D100&lt;=71 正気度ロール (1D100&lt;=71) ＞ 22 ＞ 成功
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -2065,6 +2187,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     [ BBB ] SAN : 71 → 70 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2079,6 +2202,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     [ 💊 ] 錠剤(黒) : 0 → 3 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2093,6 +2217,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     CCB&lt;=65 【聞き耳】 (1D100&lt;=65) ＞ 20 ＞ 成功
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -2111,6 +2236,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     AAAさんだけに聞こえた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2125,6 +2251,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     これはなし (1D10+10) ＞ 7[7]+10 ＞ 17
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2139,6 +2266,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     ステータスに＜不眠＞、＜？＞を追加する。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2153,6 +2281,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     ・アロマの場合、+6<br>・錠剤(黒)の場合、-5<br>摂取しない場合、＜POW×3＞ をロールする。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2167,6 +2296,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     CCB&lt;=12*5 APP×5 私服チェック (1D100&lt;=60) ＞ 84 ＞ 失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -2185,6 +2315,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     NPC「なにしてるの？」<br>＜聞き耳＞<br>ダイス「&gt;&gt; 2 &lt;&lt;」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2199,6 +2330,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     choice ある ない (choice ある ない) ＞ ある
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2213,6 +2345,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     <br>week2 Day 1-2<br>　 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2227,6 +2360,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     CCB&lt;=85 【SANチェック】 (1D100&lt;=85) ＞ 96 ＞ 致命的失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "致命的失敗",
@@ -2245,6 +2379,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
      (1D100&lt;=60) ＞ 87 ＞ 失敗
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -2263,6 +2398,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     s1d100 (1D100) ＞ 35
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2277,6 +2413,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     CCB&lt;=3 【幸運】 (1D100&lt;=3) ＞ 3 ＞ 決定的成功
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -2295,6 +2432,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     CCB&lt;=50 【アイデア】 (1D100&lt;=50) ＞ 2 ＞ 決定的成功/スペシャル
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -2313,6 +2451,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     11b100&lt;=17*5 (11B100&lt;=85) ＞ 11,22,38,80,24,93,26,60,25,4,8 ＞ 成功数10
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -2331,6 +2470,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     choice 赤 青 黄 (choice 赤 青 黄) ＞ 青
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2345,6 +2485,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     【不定狂気表】 1d10 【不定狂気表】(7) ＞ 被愛妄想(KPCに深く愛されていると確信する)
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2359,6 +2500,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     「おはよう」 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2373,6 +2515,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     「こんにちは」 
   ",
       "color": "#98fb98",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2387,6 +2530,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     誰かの声がする。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2401,6 +2545,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     ……。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2415,6 +2560,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     MP3消費。<br>効果はテスト用。 
   ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2429,6 +2575,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     呪文を覚えた。 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2443,6 +2590,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     1d100 (1D100) ＞ 34
   ",
       "color": "#e4ab9b",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2457,6 +2605,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     これで終了です。<br>お疲れさまでした！ 
   ",
       "color": "#687b99",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2471,6 +2620,7 @@ exports[`new/coc6.html > 解析結果 1`] = `
     ありがとうございました！ 
   ",
       "color": "#adff2f",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2529,6 +2679,539 @@ exports[`new/coc6.html > 解析結果 1`] = `
 }
 `;
 
+exports[`new/coc6-repeat.html > 整形したログを再度読み込んだ解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "KP",
+    "AAA",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": "0",
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    まとめて振ります
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CCB&lt;=50 
+(1D100&lt;=50) ＞ 30 ＞ 成功
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x3CCB&lt;=50
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x3 CCB&lt;=10
+#1 (1D100&lt;=10) ＞ 25 ＞ 失敗
+#2 (1D100&lt;=10) ＞ 51 ＞ 失敗
+#3 (1D100&lt;=10) ＞ 98 ＞ 致命的失敗
+  ",
+      "color": "#888888",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "1",
+          "result": "(1D100&lt;=10) ＞ 25 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "2",
+          "result": "(1D100&lt;=10) ＞ 51 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "致命的失敗",
+            "resultKey": "famble",
+          },
+          "number": "3",
+          "result": "(1D100&lt;=10) ＞ 98 ＞ 致命的失敗",
+        },
+      ],
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x5 CCB&lt;=50 目星
+#1 (1D100&lt;=50) ＞ 59 ＞ 失敗
+#2 (1D100&lt;=50) ＞ 11 ＞ 成功
+#3 (1D100&lt;=50) ＞ 3 ＞ 決定的成功
+#4 (1D100&lt;=50) ＞ 9 ＞ スペシャル
+#5 (1D100&lt;=50) ＞ 32 ＞ 成功
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "1",
+          "result": "(1D100&lt;=50) ＞ 59 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "2",
+          "result": "(1D100&lt;=50) ＞ 11 ＞ 成功",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "決定的成功",
+            "resultKey": "critical",
+          },
+          "number": "3",
+          "result": "(1D100&lt;=50) ＞ 3 ＞ 決定的成功",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "スペシャル",
+            "resultKey": "special",
+          },
+          "number": "4",
+          "result": "(1D100&lt;=50) ＞ 9 ＞ スペシャル",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "5",
+          "result": "(1D100&lt;=50) ＞ 32 ＞ 成功",
+        },
+      ],
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 1d100
+#1 (1D100) ＞ 81
+#2 (1D100) ＞ 25
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": null,
+          "number": "1",
+          "result": "(1D100) ＞ 81",
+        },
+        {
+          "dice_type": null,
+          "number": "2",
+          "result": "(1D100) ＞ 25",
+        },
+      ],
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    ありがとうございました
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "KP",
+    "AAA",
+  ],
+  "system": "coc6",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": ".main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【CoC】coc6-repeat",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
+exports[`new/coc6-repeat.html > 解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "KP",
+    "AAA",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": 0,
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    まとめて振ります
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CCB&lt;=50 (1D100&lt;=50) ＞ 30 ＞ 成功
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x3CCB&lt;=50
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x3 CCB&lt;=10 #1
+(1D100&lt;=10) ＞ 25 ＞ 失敗
+
+#2
+(1D100&lt;=10) ＞ 51 ＞ 失敗
+
+#3
+(1D100&lt;=10) ＞ 98 ＞ 致命的失敗
+  ",
+      "color": "#888888",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "1",
+          "result": "(1D100&lt;=10) ＞ 25 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "2",
+          "result": "(1D100&lt;=10) ＞ 51 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "致命的失敗",
+            "resultKey": "famble",
+          },
+          "number": "3",
+          "result": "(1D100&lt;=10) ＞ 98 ＞ 致命的失敗",
+        },
+      ],
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x5 CCB&lt;=50 目星 #1
+(1D100&lt;=50) ＞ 59 ＞ 失敗
+
+#2
+(1D100&lt;=50) ＞ 11 ＞ 成功
+
+#3
+(1D100&lt;=50) ＞ 3 ＞ 決定的成功
+
+#4
+(1D100&lt;=50) ＞ 9 ＞ スペシャル
+
+#5
+(1D100&lt;=50) ＞ 32 ＞ 成功
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "1",
+          "result": "(1D100&lt;=50) ＞ 59 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "2",
+          "result": "(1D100&lt;=50) ＞ 11 ＞ 成功",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "決定的成功",
+            "resultKey": "critical",
+          },
+          "number": "3",
+          "result": "(1D100&lt;=50) ＞ 3 ＞ 決定的成功",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "スペシャル",
+            "resultKey": "special",
+          },
+          "number": "4",
+          "result": "(1D100&lt;=50) ＞ 9 ＞ スペシャル",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "5",
+          "result": "(1D100&lt;=50) ＞ 32 ＞ 成功",
+        },
+      ],
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 1d100 #1
+(1D100) ＞ 81
+
+#2
+(1D100) ＞ 25
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": null,
+          "number": "1",
+          "result": "(1D100) ＞ 81",
+        },
+        {
+          "dice_type": null,
+          "number": "2",
+          "result": "(1D100) ＞ 25",
+        },
+      ],
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    ありがとうございました
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "KP",
+    "AAA",
+  ],
+  "system": "coc6",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": "main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【CoC】coc6-repeat",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
 exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 1`] = `
 {
   "default_body_color": "#333",
@@ -2546,6 +3229,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
     {
       "body": "1日目",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -2560,6 +3244,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         ◆ご案内<br>本日はテスト用のセッションです。<br>よろしくお願いします。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2574,6 +3259,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         KP着席しました 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2588,6 +3274,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         こんばんは！よろしくお願いします！ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2602,6 +3289,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         こんばんは～ 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2616,6 +3304,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         名前はCCCにしておきます！ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2630,6 +3319,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         ◆HO1「AAA」<br>あなたは白い部屋にいる。<br>理由は分からない。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2644,6 +3334,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         ◆HO2「BBB」<br>あなたは長い間ここにいる。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2658,6 +3349,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         それではセッションを始めます。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2672,6 +3364,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         目の前に扉があります。<br>扉に対して＜聞き耳＞を振ることができます。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2686,6 +3379,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         動いてたりします？
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2700,6 +3394,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         ＞休憩＜ 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2714,6 +3409,7 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
         ＞＜＞＜ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2730,6 +3426,7 @@ Cthulhu : (1D100) ＞ 65
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -2746,6 +3443,7 @@ Cthulhu : (1D100&lt;=90) ＞ 83 ＞ 成功
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -2766,6 +3464,7 @@ Cthulhu : (1D100&lt;=90) ＞ 18 ＞ スペシャル
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "スペシャル",
@@ -2786,6 +3485,7 @@ Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -2804,6 +3504,7 @@ Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
         ＜博物学＞成功情報<br>部屋の隅に古い本が置いてある。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2818,6 +3519,7 @@ Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
         調べる場合は＜機械修理＞＜電気修理＞を振ることができます。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2834,6 +3536,7 @@ Cthulhu : (CHOICE[機械修理,電気修理]) ＞ 電気修理
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -2850,6 +3553,7 @@ Cthulhu : (1D100&lt;=42) ＞ 2 ＞ 決定的成功/スペシャル
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -2870,6 +3574,7 @@ Cthulhu : (1D100&lt;=50) ＞ 54 ＞ 失敗
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -2890,6 +3595,7 @@ Cthulhu : (1D100) ＞ 62
 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -2904,6 +3610,7 @@ Cthulhu : (1D100) ＞ 62
         「こんにちは。"テスト"へようこそ」 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -2920,6 +3627,7 @@ Cthulhu : (CHOICE[CCC,BBB]) ＞ CCC
 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -2936,6 +3644,7 @@ Cthulhu : (1D100&lt;=25) ＞ 38 ＞ 失敗
 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -2956,6 +3665,7 @@ Cthulhu : (1D100&lt;=50) ＞ 66 ＞ 失敗
 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -2976,6 +3686,7 @@ Cthulhu : (1D100&lt;=52) ＞ 91 ＞ 失敗
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -2996,6 +3707,7 @@ Cthulhu : (1D100&lt;=25) ＞ 19 ＞ 成功
 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3016,6 +3728,7 @@ Cthulhu : (1D100&lt;=32) ＞ 80 ＞ 失敗
 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3036,6 +3749,7 @@ Cthulhu : (1D4+2-1D4) ＞ 2[2]+2-4[4] ＞ 0
 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3052,6 +3766,7 @@ Cthulhu : (1D6) ＞ 3
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3068,6 +3783,7 @@ Cthulhu : (1D100&lt;=30) ＞ 74 ＞ 失敗
 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3088,6 +3804,7 @@ Cthulhu : (1D100&lt;=89) ＞ 98 ＞ 致命的失敗
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "致命的失敗",
@@ -3108,6 +3825,7 @@ Cthulhu : (1D100&lt;=89) ＞ 29 ＞ 成功
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3128,6 +3846,7 @@ Cthulhu : (1D3) ＞ 2
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3144,6 +3863,7 @@ Cthulhu : (1D100&lt;=85) ＞ 2 ＞ 決定的成功/スペシャル
 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -3164,6 +3884,7 @@ Cthulhu : (1D100&lt;=84) ＞ 44 ＞ 成功
 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3184,6 +3905,7 @@ Cthulhu : (1D10) ＞ 5
 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3198,6 +3920,7 @@ Cthulhu : (1D10) ＞ 5
          
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3212,6 +3935,7 @@ Cthulhu : (1D10) ＞ 5
         これでセッションは終了です。<br>お疲れさまでした！ 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3226,6 +3950,7 @@ Cthulhu : (1D10) ＞ 5
         ありがとうございました！ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3240,6 +3965,7 @@ Cthulhu : (1D10) ＞ 5
         おつかれさまでした～(*´ω｀) 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3309,6 +4035,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
     {
       "body": "1日目",
       "color": null,
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": true,
       "is_oneline": null,
@@ -3323,6 +4050,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         ◆ご案内<br>本日はテスト用のセッションです。<br>よろしくお願いします。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3337,6 +4065,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         KP着席しました 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3351,6 +4080,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         こんばんは！よろしくお願いします！ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3365,6 +4095,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         こんばんは～ 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3379,6 +4110,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         名前はCCCにしておきます！ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3393,6 +4125,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         ◆HO1「AAA」<br>あなたは白い部屋にいる。<br>理由は分からない。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3407,6 +4140,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         ◆HO2「BBB」<br>あなたは長い間ここにいる。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3421,6 +4155,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         それではセッションを始めます。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3435,6 +4170,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         目の前に扉があります。<br>扉に対して＜聞き耳＞を振ることができます。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3449,6 +4185,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         動いてたりします？
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3463,6 +4200,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         ＞休憩＜ 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3477,6 +4215,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
         ＞＜＞＜ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3492,6 +4231,7 @@ exports[`old/coc6.html > 解析結果 1`] = `
 Cthulhu : (1D100) ＞ 65
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3507,6 +4247,7 @@ Cthulhu : (1D100) ＞ 65
 Cthulhu : (1D100&lt;=90) ＞ 83 ＞ 成功
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3526,6 +4267,7 @@ Cthulhu : (1D100&lt;=90) ＞ 83 ＞ 成功
 Cthulhu : (1D100&lt;=90) ＞ 18 ＞ スペシャル
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "スペシャル",
@@ -3545,6 +4287,7 @@ Cthulhu : (1D100&lt;=90) ＞ 18 ＞ スペシャル
 Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3563,6 +4306,7 @@ Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
         ＜博物学＞成功情報<br>部屋の隅に古い本が置いてある。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3577,6 +4321,7 @@ Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
         調べる場合は＜機械修理＞＜電気修理＞を振ることができます。 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3592,6 +4337,7 @@ Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
 Cthulhu : (CHOICE[機械修理,電気修理]) ＞ 電気修理
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3607,6 +4353,7 @@ Cthulhu : (CHOICE[機械修理,電気修理]) ＞ 電気修理
 Cthulhu : (1D100&lt;=42) ＞ 2 ＞ 決定的成功/スペシャル
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -3626,6 +4373,7 @@ Cthulhu : (1D100&lt;=42) ＞ 2 ＞ 決定的成功/スペシャル
 Cthulhu : (1D100&lt;=50) ＞ 54 ＞ 失敗
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3645,6 +4393,7 @@ Cthulhu : (1D100&lt;=50) ＞ 54 ＞ 失敗
 Cthulhu : (1D100) ＞ 62
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3659,6 +4408,7 @@ Cthulhu : (1D100) ＞ 62
         「こんにちは。"テスト"へようこそ」 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3674,6 +4424,7 @@ Cthulhu : (1D100) ＞ 62
 Cthulhu : (CHOICE[CCC,BBB]) ＞ CCC
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3689,6 +4440,7 @@ Cthulhu : (CHOICE[CCC,BBB]) ＞ CCC
 Cthulhu : (1D100&lt;=25) ＞ 38 ＞ 失敗
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3708,6 +4460,7 @@ Cthulhu : (1D100&lt;=25) ＞ 38 ＞ 失敗
 Cthulhu : (1D100&lt;=50) ＞ 66 ＞ 失敗
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3727,6 +4480,7 @@ Cthulhu : (1D100&lt;=50) ＞ 66 ＞ 失敗
 Cthulhu : (1D100&lt;=52) ＞ 91 ＞ 失敗
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3746,6 +4500,7 @@ Cthulhu : (1D100&lt;=52) ＞ 91 ＞ 失敗
 Cthulhu : (1D100&lt;=25) ＞ 19 ＞ 成功
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3765,6 +4520,7 @@ Cthulhu : (1D100&lt;=25) ＞ 19 ＞ 成功
 Cthulhu : (1D100&lt;=32) ＞ 80 ＞ 失敗
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3784,6 +4540,7 @@ Cthulhu : (1D100&lt;=32) ＞ 80 ＞ 失敗
 Cthulhu : (1D4+2-1D4) ＞ 2[2]+2-4[4] ＞ 0
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3799,6 +4556,7 @@ Cthulhu : (1D4+2-1D4) ＞ 2[2]+2-4[4] ＞ 0
 Cthulhu : (1D6) ＞ 3
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3814,6 +4572,7 @@ Cthulhu : (1D6) ＞ 3
 Cthulhu : (1D100&lt;=30) ＞ 74 ＞ 失敗
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "失敗",
@@ -3833,6 +4592,7 @@ Cthulhu : (1D100&lt;=30) ＞ 74 ＞ 失敗
 Cthulhu : (1D100&lt;=89) ＞ 98 ＞ 致命的失敗
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "failed",
         "name": "致命的失敗",
@@ -3852,6 +4612,7 @@ Cthulhu : (1D100&lt;=89) ＞ 98 ＞ 致命的失敗
 Cthulhu : (1D100&lt;=89) ＞ 29 ＞ 成功
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3871,6 +4632,7 @@ Cthulhu : (1D100&lt;=89) ＞ 29 ＞ 成功
 Cthulhu : (1D3) ＞ 2
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3886,6 +4648,7 @@ Cthulhu : (1D3) ＞ 2
 Cthulhu : (1D100&lt;=85) ＞ 2 ＞ 決定的成功/スペシャル
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "決定的成功",
@@ -3905,6 +4668,7 @@ Cthulhu : (1D100&lt;=85) ＞ 2 ＞ 決定的成功/スペシャル
 Cthulhu : (1D100&lt;=84) ＞ 44 ＞ 成功
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": {
         "class": "success",
         "name": "成功",
@@ -3924,6 +4688,7 @@ Cthulhu : (1D100&lt;=84) ＞ 44 ＞ 成功
 Cthulhu : (1D10) ＞ 5
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": false,
@@ -3938,6 +4703,7 @@ Cthulhu : (1D10) ＞ 5
          
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3952,6 +4718,7 @@ Cthulhu : (1D10) ＞ 5
         これでセッションは終了です。<br>お疲れさまでした！ 
       ",
       "color": "#888888",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3966,6 +4733,7 @@ Cthulhu : (1D10) ＞ 5
         ありがとうございました！ 
       ",
       "color": "#e91e63",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
@@ -3980,6 +4748,7 @@ Cthulhu : (1D10) ＞ 5
         おつかれさまでした～(*´ω｀) 
       ",
       "color": "#3f51b5",
+      "dice_rolls": null,
       "dice_type": null,
       "is_divider": null,
       "is_oneline": true,
