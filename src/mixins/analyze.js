@@ -110,6 +110,8 @@ function dicePatterns(system) {
   if (!dicePatternCache.has(system)) {
     const names = system.diceTypes.map(x => x.name).join('|');
     dicePatternCache.set(system, {
+      // 旧形式のログは「コマンド」の次の行に「システム名 : (ダイス) ＞ 結果」が書かれる
+      hasDiceText: new RegExp(`.*${system.diceText} :.*＞.*`),
       oneline: new RegExp(`.*＞ (${names})`),
       multiline: new RegExp(`.*${system.diceText} :.*＞ (${names})`),
       types: system.diceTypes.map(d => ({ diceType: d, pattern: new RegExp(d.name) })),
@@ -235,9 +237,7 @@ export default {
       const { system } = this;
       const patterns = dicePatterns(system);
       const isSecret = /\n\s*[sS]/.test(body);
-      // TODO: この正規表現は ${system.diceText} が展開されず何にも一致しないため、isOneline は常に true になる
-      //       （旧形式の coc6 のログで「Cthulhu :」が改行の前に残る原因。直すと出力が変わるため別途対応する）
-      const isOneline = !/.*${system.diceText} :.*＞.*/.test(body);
+      const isOneline = !patterns.hasDiceText.test(body);
       const isDiceRoll = /(.*)\((.*)\)(.*)＞ (.*)/.test(body);
       if (isOneline) {
         const rowO = body.match(patterns.oneline);

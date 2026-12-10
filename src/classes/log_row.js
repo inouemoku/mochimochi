@@ -70,7 +70,8 @@ export default class LogRow {
       if(this.is_oneline) {
         return this.body.replace(/(.*)\((.*)\)(.*)＞ (.*)/, `$1<br>\n<span class="dice ${diceText}">($2)$3＞ $4</span>`);
       } else {
-        return this.body.replace(/(.*)\nCthulhu : (.*)/, `$1<br>\n<span class="dice ${diceText}">Cthulhu :$2\n</span>`);
+        // 「Cthulhu : 」の空白を残す（整形したログを読み込み直したとき、この正規表現にまた一致させるため）
+        return this.body.replace(/(.*)\nCthulhu : (.*)/, `$1<br>\n<span class="dice ${diceText}">Cthulhu : $2\n</span>`);
       }
     }
     if(system == "emoklore" || system == "insane" || system == "shinobigami") {

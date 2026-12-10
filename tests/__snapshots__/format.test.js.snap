@@ -2730,13 +2730,13 @@ exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 
     {
       "body": "
         1d100 
-Cthulhu : 
-(1D100) ＞ 65
+Cthulhu : (1D100) ＞ 65
+
       ",
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -2746,8 +2746,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=(90) 聞き耳 
-Cthulhu : 
-(1D100&lt;=90) ＞ 83 ＞ 成功
+Cthulhu : (1D100&lt;=90) ＞ 83 ＞ 成功
+
       ",
       "color": "#3f51b5",
       "dice_type": {
@@ -2756,7 +2756,7 @@ Cthulhu :
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -2766,8 +2766,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=90 聞き耳 
-Cthulhu : 
-(1D100&lt;=90) ＞ 18 ＞ スペシャル
+Cthulhu : (1D100&lt;=90) ＞ 18 ＞ スペシャル
+
       ",
       "color": "#3f51b5",
       "dice_type": {
@@ -2776,7 +2776,7 @@ Cthulhu :
         "resultKey": "special",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -2786,8 +2786,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=95 【博物学】 
-Cthulhu : 
-(1D100&lt;=95) ＞ 57 ＞ 成功
+Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
+
       ",
       "color": "#e91e63",
       "dice_type": {
@@ -2796,7 +2796,7 @@ Cthulhu :
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -2834,13 +2834,13 @@ Cthulhu :
     {
       "body": "
         choice[機械修理,電気修理] 
-Cthulhu : 
-(CHOICE[機械修理,電気修理]) ＞ 電気修理
+Cthulhu : (CHOICE[機械修理,電気修理]) ＞ 電気修理
+
       ",
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -2850,8 +2850,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=42 電気修理 
-Cthulhu : 
-(1D100&lt;=42) ＞ 2 ＞ 決定的成功/スペシャル
+Cthulhu : (1D100&lt;=42) ＞ 2 ＞ 決定的成功/スペシャル
+
       ",
       "color": "#3f51b5",
       "dice_type": {
@@ -2860,7 +2860,7 @@ Cthulhu :
         "resultKey": "critical",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -2870,8 +2870,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=(50) クトゥルフ神話 
-Cthulhu : 
-(1D100&lt;=50) ＞ 54 ＞ 失敗
+Cthulhu : (1D100&lt;=50) ＞ 54 ＞ 失敗
+
       ",
       "color": "#3f51b5",
       "dice_type": {
@@ -2880,7 +2880,7 @@ Cthulhu :
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -2890,13 +2890,13 @@ Cthulhu :
     {
       "body": "
         1d100 
-Cthulhu : 
-(1D100) ＞ 62
+Cthulhu : (1D100) ＞ 62
+
       ",
       "color": "#e91e63",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -2920,13 +2920,13 @@ Cthulhu :
     {
       "body": "
         choice[CCC,BBB] 
-Cthulhu : 
-(CHOICE[CCC,BBB]) ＞ CCC
+Cthulhu : (CHOICE[CCC,BBB]) ＞ CCC
+
       ",
       "color": "#888888",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "CCC？",
@@ -2936,8 +2936,8 @@ Cthulhu :
     {
       "body": "
         sCCB&lt;=25 ナイフ 
-Cthulhu : 
-(1D100&lt;=25) ＞ 38 ＞ 失敗
+Cthulhu : (1D100&lt;=25) ＞ 38 ＞ 失敗
+
       ",
       "color": "#888888",
       "dice_type": {
@@ -2946,7 +2946,7 @@ Cthulhu :
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": true,
       "key": null,
       "name": "CCC？",
@@ -2956,8 +2956,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=50 【こぶし（パンチ）】 
-Cthulhu : 
-(1D100&lt;=50) ＞ 66 ＞ 失敗
+Cthulhu : (1D100&lt;=50) ＞ 66 ＞ 失敗
+
       ",
       "color": "#e91e63",
       "dice_type": {
@@ -2966,7 +2966,7 @@ Cthulhu :
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -2976,8 +2976,8 @@ Cthulhu :
     {
       "body": "
         ccb&lt;=52 こぶし 
-Cthulhu : 
-(1D100&lt;=52) ＞ 91 ＞ 失敗
+Cthulhu : (1D100&lt;=52) ＞ 91 ＞ 失敗
+
       ",
       "color": "#3f51b5",
       "dice_type": {
@@ -2986,7 +2986,7 @@ Cthulhu :
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -2996,8 +2996,8 @@ Cthulhu :
     {
       "body": "
         sCCB&lt;=25 ナイフ 
-Cthulhu : 
-(1D100&lt;=25) ＞ 19 ＞ 成功
+Cthulhu : (1D100&lt;=25) ＞ 19 ＞ 成功
+
       ",
       "color": "#888888",
       "dice_type": {
@@ -3006,7 +3006,7 @@ Cthulhu :
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": true,
       "key": null,
       "name": "CCC？",
@@ -3016,8 +3016,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=32 【回避】 
-Cthulhu : 
-(1D100&lt;=32) ＞ 80 ＞ 失敗
+Cthulhu : (1D100&lt;=32) ＞ 80 ＞ 失敗
+
       ",
       "color": "#e91e63",
       "dice_type": {
@@ -3026,7 +3026,7 @@ Cthulhu :
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3036,13 +3036,13 @@ Cthulhu :
     {
       "body": "
         1d4+2-1d4 ナイフダメージ 
-Cthulhu : 
-(1D4+2-1D4) ＞ 2[2]+2-4[4] ＞ 0
+Cthulhu : (1D4+2-1D4) ＞ 2[2]+2-4[4] ＞ 0
+
       ",
       "color": "#888888",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "CCC？",
@@ -3052,13 +3052,13 @@ Cthulhu :
     {
       "body": "
         1d6 南無三！ 
-Cthulhu : 
-(1D6) ＞ 3
+Cthulhu : (1D6) ＞ 3
+
       ",
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3068,8 +3068,8 @@ Cthulhu :
     {
       "body": "
         sCCB&lt;=(6*5) 【CON】 
-Cthulhu : 
-(1D100&lt;=30) ＞ 74 ＞ 失敗
+Cthulhu : (1D100&lt;=30) ＞ 74 ＞ 失敗
+
       ",
       "color": "#888888",
       "dice_type": {
@@ -3078,7 +3078,7 @@ Cthulhu :
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": true,
       "key": null,
       "name": "CCC？",
@@ -3088,8 +3088,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=89 応急手当 
-Cthulhu : 
-(1D100&lt;=89) ＞ 98 ＞ 致命的失敗
+Cthulhu : (1D100&lt;=89) ＞ 98 ＞ 致命的失敗
+
       ",
       "color": "#3f51b5",
       "dice_type": {
@@ -3098,7 +3098,7 @@ Cthulhu :
         "resultKey": "famble",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3108,8 +3108,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=89 応急手当（CCC？さん） 
-Cthulhu : 
-(1D100&lt;=89) ＞ 29 ＞ 成功
+Cthulhu : (1D100&lt;=89) ＞ 29 ＞ 成功
+
       ",
       "color": "#3f51b5",
       "dice_type": {
@@ -3118,7 +3118,7 @@ Cthulhu :
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3128,13 +3128,13 @@ Cthulhu :
     {
       "body": "
         1d3 回復 
-Cthulhu : 
-(1D3) ＞ 2
+Cthulhu : (1D3) ＞ 2
+
       ",
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3144,8 +3144,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=85【SANチェック】 
-Cthulhu : 
-(1D100&lt;=85) ＞ 2 ＞ 決定的成功/スペシャル
+Cthulhu : (1D100&lt;=85) ＞ 2 ＞ 決定的成功/スペシャル
+
       ",
       "color": "#e91e63",
       "dice_type": {
@@ -3154,7 +3154,7 @@ Cthulhu :
         "resultKey": "critical",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3164,8 +3164,8 @@ Cthulhu :
     {
       "body": "
         CCB&lt;=84　【SANチェック】 
-Cthulhu : 
-(1D100&lt;=84) ＞ 44 ＞ 成功
+Cthulhu : (1D100&lt;=84) ＞ 44 ＞ 成功
+
       ",
       "color": "#e91e63",
       "dice_type": {
@@ -3174,7 +3174,7 @@ Cthulhu :
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3184,13 +3184,13 @@ Cthulhu :
     {
       "body": "
         1d10 
-Cthulhu : 
-(1D10) ＞ 5
+Cthulhu : (1D10) ＞ 5
+
       ",
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3498,7 +3498,7 @@ Cthulhu : (1D100) ＞ 65
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3517,7 +3517,7 @@ Cthulhu : (1D100&lt;=90) ＞ 83 ＞ 成功
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3536,7 +3536,7 @@ Cthulhu : (1D100&lt;=90) ＞ 18 ＞ スペシャル
         "resultKey": "special",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3555,7 +3555,7 @@ Cthulhu : (1D100&lt;=95) ＞ 57 ＞ 成功
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3598,7 +3598,7 @@ Cthulhu : (CHOICE[機械修理,電気修理]) ＞ 電気修理
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3617,7 +3617,7 @@ Cthulhu : (1D100&lt;=42) ＞ 2 ＞ 決定的成功/スペシャル
         "resultKey": "critical",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3636,7 +3636,7 @@ Cthulhu : (1D100&lt;=50) ＞ 54 ＞ 失敗
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3651,7 +3651,7 @@ Cthulhu : (1D100) ＞ 62
       "color": "#e91e63",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3680,7 +3680,7 @@ Cthulhu : (CHOICE[CCC,BBB]) ＞ CCC
       "color": "#888888",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "CCC？",
@@ -3699,7 +3699,7 @@ Cthulhu : (1D100&lt;=25) ＞ 38 ＞ 失敗
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": true,
       "key": null,
       "name": "CCC？",
@@ -3718,7 +3718,7 @@ Cthulhu : (1D100&lt;=50) ＞ 66 ＞ 失敗
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3737,7 +3737,7 @@ Cthulhu : (1D100&lt;=52) ＞ 91 ＞ 失敗
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3756,7 +3756,7 @@ Cthulhu : (1D100&lt;=25) ＞ 19 ＞ 成功
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": true,
       "key": null,
       "name": "CCC？",
@@ -3775,7 +3775,7 @@ Cthulhu : (1D100&lt;=32) ＞ 80 ＞ 失敗
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3790,7 +3790,7 @@ Cthulhu : (1D4+2-1D4) ＞ 2[2]+2-4[4] ＞ 0
       "color": "#888888",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "CCC？",
@@ -3805,7 +3805,7 @@ Cthulhu : (1D6) ＞ 3
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3824,7 +3824,7 @@ Cthulhu : (1D100&lt;=30) ＞ 74 ＞ 失敗
         "resultKey": "failed",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": true,
       "key": null,
       "name": "CCC？",
@@ -3843,7 +3843,7 @@ Cthulhu : (1D100&lt;=89) ＞ 98 ＞ 致命的失敗
         "resultKey": "famble",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3862,7 +3862,7 @@ Cthulhu : (1D100&lt;=89) ＞ 29 ＞ 成功
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3877,7 +3877,7 @@ Cthulhu : (1D3) ＞ 2
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
@@ -3896,7 +3896,7 @@ Cthulhu : (1D100&lt;=85) ＞ 2 ＞ 決定的成功/スペシャル
         "resultKey": "critical",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3915,7 +3915,7 @@ Cthulhu : (1D100&lt;=84) ＞ 44 ＞ 成功
         "resultKey": "success",
       },
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC1- CCC",
@@ -3930,7 +3930,7 @@ Cthulhu : (1D10) ＞ 5
       "color": "#3f51b5",
       "dice_type": null,
       "is_divider": null,
-      "is_oneline": true,
+      "is_oneline": false,
       "is_secret": false,
       "key": null,
       "name": "PC2-BBB",
