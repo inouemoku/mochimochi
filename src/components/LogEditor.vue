@@ -5,12 +5,12 @@
         <span>ログ全文  <el-tooltip
           effect="dark"  placement="top-start">
           <el-button icon="QuestionFilled" link type="primary"></el-button>
-          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。</template>
+          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。<br/>Ctrl+Z（Mac は ⌘+Z）で操作を元に戻せます。やり直すときは Ctrl+Shift+Z（⌘+Shift+Z）を押します。</template>
         </el-tooltip>
         </span>
       </div>
     </template>
-    <draggable :list="ccfoliaLog.rows" :item-key="rowKey" handle=".handle" :animation="200">
+    <draggable :list="ccfoliaLog.rows" :item-key="rowKey" handle=".handle" :animation="200" @start="startEdit" @end="endDrag">
       <template #item="{ element: row, index }">
         <div class="my-1">
           <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="`color:${row.color};background-color:${backgroundColor(row.tab_name)}`" class="draggable handle">
@@ -20,7 +20,7 @@
             <button type="button" :class="['el-button', 'el-button--small', attractButtonClass(index), { 'is-disabled': isAttractDisabled(index) }]" :disabled="isAttractDisabled(index)" @click="attract(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 320V192H704v320a192 192 0 1 1-384 0V192H192v128h128v64H192v128a320 320 0 0 0 640 0V384H704v-64zM640 512V128h256v384a384 384 0 1 1-768 0V128h256v384a128 128 0 1 0 256 0"/></svg></i>
             </button>
-            <button type="button" class="el-button el-button--small" @click="removeRowConfirm(index, `[${row.tab_name}] ${row.name}： ${row.body}`)">
+            <button type="button" class="el-button el-button--small" @click="removeRow(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></svg></i>
             </button>
             [{{row.tab_name}}] {{row.name}}： <span :style="bodyStyle" v-html="row.body" /><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light"><span class="el-tag__content">シークレットダイス</span></span>
@@ -28,8 +28,8 @@
           <div v-if="row.is_divider">
             <el-row :gutter="5">
               <el-col :span="1"><el-button size="small" @click="addRow(index)">+</el-button></el-col>
-              <el-col :span="2"><el-input v-model="row.name" size="small" placeholder="リンク名"></el-input></el-col>
-              <el-col :span="10"><el-input v-model="row.body" size="small" placeholder="表示名"></el-input></el-col>
+              <el-col :span="2"><el-input v-model="row.name" size="small" placeholder="リンク名" @focus="startEdit" @change="endEdit('見出しの編集')"></el-input></el-col>
+              <el-col :span="10"><el-input v-model="row.body" size="small" placeholder="表示名" @focus="startEdit" @change="endEdit('見出しの編集')"></el-input></el-col>
               <el-col :span="1"><el-button size="small" @click="removeRow(index)" icon="Delete" /></el-col>
               <el-col :span="10" class="draggable handle text-white">:</el-col>
             </el-row>
@@ -37,17 +37,6 @@
         </div>
       </template>
     </draggable>
-    <el-dialog
-      v-model="visibleRemoveRow">
-      <div class="mb-3">{{ removeText }}</div>
-      <span>を削除しますか？</span>
-      <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="visibleRemoveRow = false">キャンセル</el-button>
-          <el-button type="danger" @click="removeRow(removeIndex)">削除する</el-button>
-        </span>
-      </template>
-    </el-dialog>
   </el-card>
 </template>
 
@@ -60,6 +49,9 @@
   import common from "../mixins/common";
   import CcfoliaLog from '../classes/ccfolia_log';
   import LogRow from '../classes/log_row';
+  import EditHistory, { snapshotRows, rowsEntry, undoKeyLabel } from '../classes/edit_history';
+  import { ElMessage } from 'element-plus';
+  import 'element-plus/es/components/message/style/css';
 
   // 並べ替えても変わらない行の key（vuedraggable の item-key に使う）
   const rowIds = new WeakMap();
@@ -88,35 +80,72 @@
       dividerRows: {
         type: Array,
         default: () => []
-      }
+      },
+      // 元に戻す・やり直すための履歴（CcfoliaFormatter が持つ）
+      history: {
+        type: EditHistory,
+        default: () => new EditHistory()
+      },
     },
     data() {
       return {
         ccfoliaLog: this.initialCcfoliaLog,
         attractFrom: null,
         dogs: [],
-        visibleRemoveRow: false,
-        removeIndex: null,
-        removeText: null,
       }
     },
     emits: ['changeCcFoliaLog'],
+    created() {
+      // ドラッグ・見出しの入力を始める前の状態（画面に出さないため data に入れない）
+      this.editBefore = null;
+    },
     methods: {
       rowKey,
+      // 行を変更する操作を行い、元に戻せるよう履歴に記録する
+      editRows(label, mutate) {
+        const before = snapshotRows(this.ccfoliaLog);
+        mutate();
+        this.history.record(rowsEntry(label, this.ccfoliaLog, before, snapshotRows(this.ccfoliaLog)));
+      },
+      // ドラッグ・見出しの入力を始める前の状態を覚えておく
+      startEdit() {
+        this.editBefore = snapshotRows(this.ccfoliaLog);
+      },
+      // ドラッグ・見出しの入力が終わったら、始める前の状態と合わせて履歴に記録する
+      endEdit(label) {
+        if (!this.editBefore) return;
+        this.history.record(rowsEntry(label, this.ccfoliaLog, this.editBefore, snapshotRows(this.ccfoliaLog)));
+        this.editBefore = null;
+      },
+      // ドラッグで並べ替えた（同じ位置に戻したときは記録しない）
+      endDrag(event) {
+        if (event.oldIndex === event.newIndex) {
+          this.editBefore = null;
+          return;
+        }
+        this.endEdit('並べ替え');
+      },
+      // 元に戻す・やり直したときに、磁石の選択を取り消す（行の位置が変わるため）
+      resetSelection() {
+        this.attractFrom = null;
+        this.dogs = [];
+      },
       // 行を追加
       addRow(index) {
-        this.ccfoliaLog.rows.splice(index, 0, LogRow.fromObject({ is_divider: true, name: '', body: '', key: this.dividerRows.length }));
+        this.editRows('見出しの追加', () => {
+          this.ccfoliaLog.rows.splice(index, 0, LogRow.fromObject({ is_divider: true, name: '', body: '', key: this.dividerRows.length }));
+        });
       },
-      // 行を削除
+      // 行を削除する。Ctrl+Z で元に戻せるため確認はせず、戻し方をメッセージで知らせる
       removeRow(index) {
-        this.ccfoliaLog.rows.splice(index, 1);
-        this.visibleRemoveRow = false;
-      },
-      // 行削除確認モーダルを表示
-      removeRowConfirm(index, text) {
-        this.removeIndex = index;
-        this.removeText = text;
-        this.visibleRemoveRow = true;
+        const isDivider = this.ccfoliaLog.rows[index].is_divider;
+        this.editRows(isDivider ? '見出しの削除' : '行の削除', () => this.ccfoliaLog.rows.splice(index, 1));
+        ElMessage({
+          type: 'info',
+          message: `${isDivider ? '見出し' : '行'}を削除しました（${undoKeyLabel()} で元に戻せます）`,
+          duration: 2000,
+          grouping: true,
+        });
       },
       // 結合
       attract(attractEnd) {
@@ -137,14 +166,16 @@
           this.dogs.push(attractEnd);
           return;
         }
-        const rows = this.ccfoliaLog.rows;
-        const tabName = rows[this.attractFrom].tab_name;
-        const dogs = this.dogs;
-        for (let i = this.attractFrom + 1; i <= attractEnd; i++) {
-          if (!dogs.includes(i) && rows[i].tab_name !== tabName) continue;
-          rows.splice(this.attractFrom + 1, 0, rows.splice(i, 1)[0]);
-          this.attractFrom++;
-        }
+        this.editRows('タブをまとめる', () => {
+          const rows = this.ccfoliaLog.rows;
+          const tabName = rows[this.attractFrom].tab_name;
+          const dogs = this.dogs;
+          for (let i = this.attractFrom + 1; i <= attractEnd; i++) {
+            if (!dogs.includes(i) && rows[i].tab_name !== tabName) continue;
+            rows.splice(this.attractFrom + 1, 0, rows.splice(i, 1)[0]);
+            this.attractFrom++;
+          }
+        });
         this.attractFrom = null;
         this.dogs = [];
       },

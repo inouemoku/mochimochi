@@ -37,6 +37,8 @@
           @changeDefaultBodyColor="changeDefaultBodyColor"
         />
         <log-editor
+          ref="logEditor"
+          :history="history"
           :initialCcfoliaLog="ccfoliaLog"
           :selectedOutputTabs="selectedOutputTabs"
           :dividerRows="dividerRows"
@@ -89,6 +91,7 @@
 
 <script>
   // テンプレート外で使う Element Plus の API は自動で読み込まれないため、CSS と一緒に読み込む
+  import { markRaw } from 'vue';
   import { ElLoading, ElMessage } from 'element-plus';
   import 'element-plus/es/components/loading/style/css';
   import 'element-plus/es/components/message/style/css';
@@ -102,7 +105,16 @@
   import CcfoliaLog from '../classes/ccfolia_log';
   import analyze from '../mixins/analyze';
   import common from '../mixins/common';
-  
+  import EditHistory, { snapshotRows, restoreRows } from '../classes/edit_history';
+
+  // 文字を入力する欄（ここでの Ctrl+Z はブラウザ標準の文字の取り消しにする）
+  const TEXT_INPUT_TYPES = ['', 'text', 'search', 'number', 'email', 'url', 'tel', 'password'];
+  function isTextInput(el) {
+    if (!(el instanceof HTMLElement)) return false;
+    if (el.isContentEditable || el.tagName === 'TEXTAREA') return true;
+    return el.tagName === 'INPUT' && TEXT_INPUT_TYPES.includes(el.getAttribute('type') ?? '');
+  }
+
   export default {
     name: "CcfoliaFormatter",
     mixins: [analyze, common],
@@ -112,6 +124,8 @@
     },
     data() {
       return {
+        // 元に戻す・やり直すための履歴。行の参照を大量に持つため、リアクティブにしない
+        history: markRaw(new EditHistory()),
         ccfoliaLog: CcfoliaLog.fromObject(),
         ccfoliaLogSecond: CcfoliaLog.fromObject(),
         system: {},
@@ -130,7 +144,29 @@
     },
     props: {
     },
+    mounted() {
+      window.addEventListener('keydown', this.handleHistoryKey);
+    },
+    beforeUnmount() {
+      window.removeEventListener('keydown', this.handleHistoryKey);
+    },
     methods: {
+      // Ctrl+Z / Cmd+Z で元に戻す、Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y でやり直す
+      handleHistoryKey(event) {
+        if (!(event.ctrlKey || event.metaKey) || event.altKey || event.isComposing) return;
+        const key = event.key.toLowerCase();
+        const isUndo = key === 'z' && !event.shiftKey;
+        const isRedo = (key === 'z' && event.shiftKey) || (key === 'y' && event.ctrlKey && !event.shiftKey);
+        if (!isUndo && !isRedo) return;
+        if (this.ccfoliaLog.rows.length == 0 || isTextInput(event.target)) return;
+        event.preventDefault();
+        const label = isUndo ? this.history.undo() : this.history.redo();
+        this.$refs.logEditor?.resetSelection();
+        let message;
+        if (isUndo) message = label ? `「${label}」を元に戻しました` : '元に戻せる操作はありません';
+        else message = label ? `「${label}」をやり直しました` : 'やり直せる操作はありません';
+        ElMessage({ type: 'info', message, duration: 1500, grouping: true });
+      },
       // システムを選択
       selectSystem(val) {
         this.ccfoliaLog.system = val;
@@ -277,6 +313,7 @@
           if (result == null) return;
           const { ccfoliaLog, names, selectedNameTabs, uniqTabs } = result;
           this.ccfoliaLog = ccfoliaLog;
+          this.history = markRaw(new EditHistory());
           if(this.ccfoliaLog.title == '') {
             this.ccfoliaLog.title = this.title;
           }
@@ -312,18 +349,41 @@
       addSelected(indexes) {
         const fromIndex = indexes[0];
         const toIndex = indexes[1];
-        console.log(this.names, this.namesSecond)
-        this.names = this.concatSeconds(this.names, this.namesSecond);
-        this.selectedNameTabs = this.concatSeconds(this.selectedNameTabs, this.selectedNameTabsSecond);
-        this.selectedOutputTabs = this.concatSeconds(this.selectedOutputTabs, this.selectedOutputTabsSecond);
-        const tabsSecond = this.ccfoliaLogSecond.tabs.filter(x => !this.ccfoliaLog.tabs.some(y => y.name == x.name))
-        this.ccfoliaLog.tabs = this.ccfoliaLog.tabs.concat(tabsSecond)
+        const log = this.ccfoliaLog;
+        const before = snapshotRows(log);
+        // 追加で増える名前・タブ（元に戻すときに取り除く）
+        const added = {
+          names: this.newItems(this.names, this.namesSecond),
+          selectedNameTabs: this.newItems(this.selectedNameTabs, this.selectedNameTabsSecond),
+          selectedOutputTabs: this.newItems(this.selectedOutputTabs, this.selectedOutputTabsSecond),
+          tabs: this.ccfoliaLogSecond.tabs.filter(x => !log.tabs.some(y => y.name == x.name)),
+        };
+        const addedTabNames = added.tabs.map(x => x.name);
+        const addItems = () => {
+          this.names = this.names.concat(added.names);
+          this.selectedNameTabs = this.selectedNameTabs.concat(added.selectedNameTabs);
+          this.selectedOutputTabs = this.selectedOutputTabs.concat(added.selectedOutputTabs);
+          log.tabs = log.tabs.concat(added.tabs);
+        };
+        const removeItems = () => {
+          this.names = this.names.filter(x => !added.names.includes(x));
+          this.selectedNameTabs = this.selectedNameTabs.filter(x => !added.selectedNameTabs.includes(x));
+          this.selectedOutputTabs = this.selectedOutputTabs.filter(x => !added.selectedOutputTabs.includes(x));
+          log.tabs = log.tabs.filter(x => !addedTabNames.includes(x.name));
+        };
+        addItems();
         const filteredRows = this.ccfoliaLogSecond.rows.filter((_x, i) => fromIndex <= i && i <= toIndex);
-        this.ccfoliaLog.rows = this.ccfoliaLog.rows.concat(filteredRows);
+        log.rows = log.rows.concat(filteredRows);
+        const after = snapshotRows(log);
+        this.history.record({
+          label: 'ログの追加',
+          undo: () => { restoreRows(log, before); removeItems(); },
+          redo: () => { restoreRows(log, after); addItems(); },
+        });
       },
-      concatSeconds(originalArray, secondArray) {
-        const second = secondArray.filter(x => !originalArray.some(y => y == x))
-        return originalArray.concat(second);
+      // secondArray のうち、originalArray に無いもの
+      newItems(originalArray, secondArray) {
+        return secondArray.filter(x => !originalArray.some(y => y == x));
       }
     },
     computed: {

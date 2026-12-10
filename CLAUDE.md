@@ -82,6 +82,7 @@ yarn test:update                # スナップショットを更新
 - Element Plus のコンポーネントは、テンプレートに書けば自動で読み込まれる（import 不要）。テンプレート外で使う API（`ElMessage` など）は自動で読み込まれないため、`import { ElMessage } from 'element-plus'` と CSS（`element-plus/es/components/message/style/css`）を明示して読み込む。`this.$message` などのグローバル API は使えない。
 - Element Plus のアイコンは `icon="Delete"` のように名前で指定している。新しいアイコンを使うときは `src/main.js` の登録に追加する（全アイコンを登録するとバンドルが大きくなる）。
 - ログの 1 行ごとに描く部分（`LogEditor.vue`・`LogSeconds.vue` の行）には Element Plus のコンポーネントを置かない。ログは 1 万行近くになることがあり、コンポーネントの数だけ表示が重くなる。el-button などと同じクラスを付けた普通の要素で描く（アイコンは SVG を直接書く）。
+- ログ全文の行を変更する操作は、Ctrl+Z で元に戻せるよう履歴（`src/classes/edit_history.js`）に記録する。`LogEditor.vue` では `editRows(操作名, 変更処理)` で囲む。履歴は行の参照を持つだけなので、見出し以外の行の中身を画面で書き換える機能を足すときは、記録する内容も見直す。
 - `v-for` やドラッグで並べ替える行の key に配列の位置（index）を使わない。行を挿入・並べ替えたときに表示がずれる（`LogEditor.vue` の `rowKey` を参照）。
 - 対応 TRPG システム（現在は coc6 / coc7 / emoklore / insane / shinobigami / other）を追加・変更するときは、`src/mixins/common.js` の `systems` と `src/mixins/analyze.js` のダイス判定を合わせて更新する。
 - ココフォリアのログ形式は、旧形式と新形式（タブ名の表記など）の両方に対応している。解析処理を変更するときは、どちらの形式も壊さないようにする。
