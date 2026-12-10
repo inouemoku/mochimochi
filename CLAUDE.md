@@ -15,19 +15,39 @@ MochiMochi は、ココフォリア（TRPG オンラインセッションツー�
 - Vue 2（Options API）＋ Vue CLI 4（webpack 4）
 - UI: Element UI（日本語ロケール）、Bootstrap 4 / BootstrapVue、vuedraggable
 - Lint: ESLint（`plugin:vue/essential` + `eslint:recommended`）
+- テスト: Vitest + happy-dom（アプリのビルドとは独立して動く）
 - Vue 3 / Vite / TypeScript への移行や、新しいライブラリの追加は、指示がない限り行わない。
+
+## パッケージ管理
+
+- **yarn v1（`yarn.lock`）** で管理する。npm は使わない（`package-lock.json` は置かない）。
+  - npm で入れると依存のバージョンが変わり、`browserslist` が上がって `??` などが変換されなくなり、webpack 4 のビルドが壊れる。
+- yarn が入っていない環境では `npx yarn@1 <コマンド>` で実行する。
+- yarn v1 は peer dependency を自動で入れないため、Vitest が必要とする `vite` は devDependencies に明示している。
 
 ## コマンド
 
 ```
-npm install       # 依存関係のインストール
-npm run serve     # 開発サーバー起動
-npm run build     # 本番ビルド（出力先は docs/）
-npm run lint      # Lint
+yarn install --frozen-lockfile  # 依存関係のインストール
+yarn serve                      # 開発サーバー起動
+yarn build                      # 本番ビルド（出力先は docs/）
+yarn lint --no-fix              # Lint（--no-fix を付けないと自動修正される）
+yarn test                       # テスト
+yarn test:update                # スナップショットを更新
 ```
 
-- Node 17 以上で webpack 4 のビルドが `ERR_OSSL_EVP_UNSUPPORTED` で失敗する場合は、`NODE_OPTIONS=--openssl-legacy-provider` を付けて実行する。
-- テストはない。変更後は `npm run lint` と `npm run build` が通ることを確認する。
+- Node 17 以上では webpack 4 のビルドが `ERR_OSSL_EVP_UNSUPPORTED` で失敗するため、`NODE_OPTIONS=--openssl-legacy-provider` を付けて実行する。
+- 変更後は `yarn test`・`yarn lint --no-fix`・`yarn build` が通ることを確認する。
+- 動作確認のためだけにビルドするときは、`docs/` を上書きしないよう `npx vue-cli-service build --dest <一時フォルダ>` で出力先を変える。
+
+## テスト
+
+- `tests/format.test.js` — `tests/fixtures/` のログを、画面でファイルを読み込んだときと同じ流れで解析・出力し、結果をスナップショットと比べる。
+  - 解析結果は `tests/__snapshots__/format.test.js.snap`、出力 HTML は `tests/__snapshots__/<形式>/<名前>.*.html` に保存される。
+- `tests/fixtures/` — テスト用のログ（`old/` 旧形式、`new/` 新形式、`mochimochi/` 整形済み）。詳細は `tests/fixtures/README.md`。
+  - 実際のセッションのログは置かない。名前と本文を書き換えた短いログだけを置く。
+- `tests/setup.js` — happy-dom とブラウザの違い（`Attr.nodeValue`、`style.color` の形式）を補正している。
+- スナップショットの差分は、意図した変更かどうかを確認してから `yarn test:update` で更新する。リファクタリングや移行では差分が出てはいけない。
 
 ## ディレクトリ構成
 
@@ -45,7 +65,7 @@ npm run lint      # Lint
 ## GitHub Pages での公開
 
 - `vue.config.js` で `outputDir: 'docs'`、`publicPath: './'` を指定している。GitHub Pages は main ブランチの `docs/` を配信する。
-- 公開には `npm run build` を実行し、`src/` の変更と `docs/` の成果物を **同じコミット** に含める。
+- 公開には `yarn build` を実行し、`src/` の変更と `docs/` の成果物を **同じコミット** に含める。
 - ファイル名にハッシュが付くため、ビルドのたびに `docs/js/app.*.js` などが入れ替わる。古い成果物が削除されるのは正常。
 - `docs/` 内のファイルを直接編集しない。必ず `src/` を変更してビルドし直す。
 - 相対パス（`publicPath: './'`）で配信しているため、アセットを絶対パス（`/xxx`）で参照しない。
@@ -57,7 +77,6 @@ npm run lint      # Lint
 - 対応 TRPG システム（現在は coc6 / coc7 / emoklore / insane / shinobigami / other）を追加・変更するときは、`src/mixins/common.js` の `systems` と `src/mixins/analyze.js` のダイス判定を合わせて更新する。
 - ココフォリアのログ形式は、旧形式と新形式（タブ名の表記など）の両方に対応している。解析処理を変更するときは、どちらの形式も壊さないようにする。
 - ユーザーから見える機能追加や不具合修正をしたら、`src/components/Histories.vue` の `histories` の **先頭** に `{ date: 'YYYY-MM-DD', text: '変更内容' }` を追加する（先頭の日付が「最終更新」として表示される）。
-- 依存パッケージは npm で管理する（`package-lock.json`）。
 
 ## コミット
 
