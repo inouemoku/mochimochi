@@ -1,0 +1,3 @@
+# テスト用ログとスナップショットは改行・空白まで比較するため、常に LF でチェックアウトする
+tests/fixtures/** text eol=lf
+tests/__snapshots__/** text eol=lf
