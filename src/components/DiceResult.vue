@@ -1,29 +1,21 @@
 <template>
-  <el-card shadow="never" class="mb-3" v-if="visible">
-    <template #header>
-      <div class="dice-result__header">
-        <span>ダイス結果  <el-tooltip
-          effect="dark"  placement="top-start">
-          <template #content>判定の付いたダイスを、発言者ごと・結果ごとに数えます。<br/>表の数字を押すと、そのロールの一覧が表の下に出ます。<br/>発言者の名前を押すとその人のすべてのロール、列の見出しを押すと全員分のその結果が出ます。<br/>成功率は、判定の付いたロールのうち成功（決定的成功などを含む）の割合です。</template>
+  <div class="setting-pane">
+    <div class="setting-pane__help">判定の付いたダイスを、発言者ごと・結果ごとに数えます。<el-tooltip
+          effect="dark"  placement="top-start" popper-class="setting-help-tooltip">
+          <template #content><ul class="setting-help-list"><li>判定の付いたダイスを、発言者ごと・結果ごとに数えます。</li><li>表の数字を押すと、そのロールの一覧が表の下に出ます。</li><li>発言者の名前を押すとその人のすべてのロール、列の見出しを押すと全員分のその結果が出ます。</li><li>成功率は、判定の付いたロールのうち成功（決定的成功などを含む）の割合です。</li></ul></template>
           <el-button icon="QuestionFilled" link type="primary"></el-button>
-        </el-tooltip></span>
-        <el-button size="small" :disabled="summary.speakers.length == 0" @click="copySummary">結果をコピー</el-button>
-      </div>
-    </template>
-    <div class="dice-result__tabs">
-      <small class="mr-3">対象のタブ</small>
-      <el-checkbox
-        class="mr-3"
-        :model-value="isAllTabsSelected"
-        :indeterminate="selectedDiceTabs.length > 0 && !isAllTabsSelected"
-        @change="selectAllTabs"
-      >すべて</el-checkbox>
-      <el-checkbox-group v-model="selectedDiceTabs">
-        <el-checkbox v-for="tab in ccfoliaLog.tabs" :key="tab.name" :value="tab.name" :label="tab.name"></el-checkbox>
-      </el-checkbox-group>
+        </el-tooltip>
+      <el-button size="small" class="ml-auto" :disabled="summary.speakers.length == 0" @click="copySummary">結果をコピー</el-button>
     </div>
-    <div v-if="summary.speakers.length == 0" class="small text-muted my-2">対象のタブに、判定の付いたダイスはありません。</div>
-    <template v-else>
+    <div class="setting-section">
+      <div class="setting-section__label">対象のタブ</div>
+      <div class="setting-section__body">
+        <tab-checkbox-group v-model="selectedDiceTabs" :tabs="ccfoliaLog.tabs" />
+      </div>
+    </div>
+    <div v-if="summary.speakers.length == 0" class="small text-muted">対象のタブに、判定の付いたダイスはありません。</div>
+    <!-- 表とロールの一覧はひとまとまり（setting-pane の間隔を空けない） -->
+    <div v-else>
       <div class="dice-result__table-wrap">
         <table class="dice-result__table">
           <thead>
@@ -70,8 +62,8 @@
       <div v-for="(roll, index) in selectedRolls" :key="index" :style="`color:${roll.row.color}`">
         [{{ roll.row.tab_name }}] {{ roll.name }}： <span v-html="roll.body" />
       </div>
-    </template>
-  </el-card>
+    </div>
+  </div>
 </template>
 
 <script>
@@ -79,6 +71,7 @@
   import { ElMessage } from 'element-plus';
   import 'element-plus/es/components/message/style/css';
   import CcfoliaLog from '../classes/ccfolia_log';
+  import TabCheckboxGroup from './TabCheckboxGroup.vue';
   import { diceRolls, summarizeDice, successRate, diceSummaryText, skillNames } from '../classes/dice_summary';
 
   // 目立たせる結果の列（決定的成功・クリティカルなどは青、ファンブルは赤）
@@ -92,11 +85,8 @@
 
   export default {
     name: "DiceResult",
+    components: { TabCheckboxGroup },
     props: {
-      visible: {
-        type: Boolean,
-        default: false
-      },
       system: {
         type: Object,
         default: () => ({})
@@ -116,11 +106,6 @@
     computed: {
       diceResults() {
         return this.system.diceResults ?? [];
-      },
-      // 対象のタブをすべて選んでいるか
-      isAllTabsSelected() {
-        const tabs = this.ccfoliaLog.tabs;
-        return tabs.length > 0 && tabs.every(tab => this.selectedDiceTabs.includes(tab.name));
       },
       rolls() {
         return diceRolls(this.ccfoliaLog.rows, this.selectedDiceTabs);
@@ -151,10 +136,6 @@
       },
     },
     methods: {
-      // 「すべて」で対象のタブをまとめて選ぶ・外す
-      selectAllTabs(checked) {
-        this.selectedDiceTabs = checked ? this.ccfoliaLog.tabs.map(tab => tab.name) : [];
-      },
       select(name, resultKey) {
         this.selected = { name, resultKey };
       },
@@ -196,11 +177,6 @@
 </script>
 
 <style>
-.dice-result__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
 .dice-result__rate {
   padding: 6px 10px !important;
   color: #606266;
@@ -208,11 +184,6 @@
 .dice-result__list-header {
   display: flex;
   align-items: center;
-}
-.dice-result__tabs {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
 }
 .dice-result__table-wrap {
   overflow-x: auto;

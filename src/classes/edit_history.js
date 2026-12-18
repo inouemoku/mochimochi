@@ -85,15 +85,33 @@ export function restoreRows(ccfoliaLog, snapshot) {
  * @returns {{label: string, undo: Function, redo: Function}|null} 色が変わる行が無ければ null
  */
 export function changeRowsColor(label, rows, color) {
-  const targets = rows.filter(row => row.color !== color);
+  const entry = rowsColorEntry(label, rows, rows.map(row => row.color), color);
+  entry?.redo();
+  return entry;
+}
+
+/**
+ * 行の文字色を変えた操作の履歴を作る（色は変えない）。
+ * 色を選びながらプレビューに反映したあと確定したときのように、行の色をすでに変えてあるときに使う
+ * @param {string} label 操作の名前
+ * @param {LogRow[]} rows 色を変える行
+ * @param {string[]} beforeColors 変える前の色（rows と同じ順）
+ * @param {string} color 新しい色
+ * @returns {{label: string, undo: Function, redo: Function}|null} 色が変わる行が無ければ null
+ */
+export function rowsColorEntry(label, rows, beforeColors, color) {
+  const targets = [];
+  const before = [];
+  rows.forEach((row, i) => {
+    if (beforeColors[i] === color) return;
+    targets.push(row);
+    before.push(beforeColors[i]);
+  });
   if (targets.length == 0) return null;
-  const before = targets.map(row => row.color);
-  const apply = () => targets.forEach(row => { row.color = color; });
-  apply();
   return {
     label,
     undo: () => targets.forEach((row, i) => { row.color = before[i]; }),
-    redo: apply,
+    redo: () => targets.forEach(row => { row.color = color; }),
   };
 }
 

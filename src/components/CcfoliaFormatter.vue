@@ -1,43 +1,111 @@
 <template>
   <div>
     <el-form ref="ccfoliaLog" :model="ccfoliaLog" class="mb-5">
-      <system-form
-        @select="selectSystem"
-      />
+      <!-- システム・ファイル・ダウンロードの操作。スクロールしても画面の上に残す -->
+      <div class="mochi-toolbar">
+        <system-form
+          @select="selectSystem"
+        />
+        <span v-if="filename" class="mochi-toolbar__filename" :title="filename">{{ filename }}</span>
+        <div class="mochi-toolbar__actions">
+          <el-upload
+            v-if="ccfoliaLog.rows.length > 0"
+            action=""
+            accept=".html,.htm"
+            :auto-upload="false"
+            :show-file-list="false"
+            :on-change="handleChangeFile"
+            :file-list="fileList"
+          >
+            <el-tooltip placement="bottom">
+              <template #content>別のログファイルを読み込み、選んだ範囲をログの末尾に追加します。</template>
+              <el-button>ログを追加</el-button>
+            </el-tooltip>
+          </el-upload>
+          <el-tooltip placement="bottom">
+            <template #content>タブとシークレットダイスの設定だけ反映されます。</template>
+            <el-dropdown @click="postOriginalCcfoliaLog" @command="postOriginalCcfoliaLogConvert" split-button type="warning" :disabled="ccfoliaLog.rows.length <= 0">
+              整形しないでダウンロード
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item command="japanese">タブ名を [メイン] [情報] [雑談] に統一する</el-dropdown-item>
+                  <el-dropdown-item command="english">タブ名を [main] [info] [other] に統一する</el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </el-tooltip>
+          <el-tooltip placement="bottom">
+            <template #content>ヘッダーやタブなど全ての設定が反映されます。</template>
+            <el-button class="px-5" @click="postCcfoliaLog" type="primary" :disabled="ccfoliaLog.rows.length <= 0">整形！</el-button>
+          </el-tooltip>
+        </div>
+      </div>
+      <!-- 最初のファイルは大きな欄で読み込む（読み込んだ後は上の「ログを追加」を使う） -->
+      <el-form-item v-if="ccfoliaLog.rows.length == 0" prop="file">
+        <el-upload
+          style="width:360px"
+          drag
+          action=""
+          accept=".html,.htm"
+          :auto-upload="false"
+          :on-change="handleChangeFile"
+          :file-list="fileList"
+          >
+          <el-icon class="el-icon--upload"><upload-filled /></el-icon>
+          <div class="el-upload__text">Drop file here or <em>click to upload</em></div>
+        </el-upload>
+      </el-form-item>
       <div v-show="ccfoliaLog.rows.length > 0">
-        <dice-result
-          :visible="ccfoliaLog.system != 'other'"
-          :system="system"
-          :ccfoliaLog="ccfoliaLog"
-        />
-        <header-setting
-          ref="headerSetting"
-          :initialHeaderColor1="ccfoliaLog.header_color1"
-          :initialHeaderColor2="ccfoliaLog.header_color2"
-          :initialLinkColor="ccfoliaLog.link_color"
-          :initialDividerColor="ccfoliaLog.divider_color"
-          :dividerRows="dividerRows"
-          @changeHeaderColor1="changeHeaderColor1"
-          @changeHeaderColor2="changeHeaderColor2"
-          @changeLinkColor="changeLinkColor"
-          @changeDividerColor="changeDividerColor"
-          @changeTitle="changeTitle"
-        />
-        <tab-setting
-          :ccfoliaLog="ccfoliaLog"
-          :initialSelectedOutputTabs="selectedOutputTabs"
-          :inisitalIsHideSecretDice="isHideSecretDice"
-          :isChangeDefaultBodyColor="ccfoliaLog.is_change_default_body_color"
-          :defaultBodyColor="ccfoliaLog.default_body_color"
-          @changeIsHideSecretDice="changeIsHideSecretDice"
-          @changeSelectedOutputTabs="changeSelectedOutputTabs"
-          @changeIsChangeDefaultBodyColor="changeIsChangeDefaultBodyColor"
-          @changeDefaultBodyColor="changeDefaultBodyColor"
-        />
-        <speaker-color-setting
-          :ccfoliaLog="ccfoliaLog"
-          :history="history"
-        />
+        <!-- 設定は 1 つずつタブで切り替えて、画面が縦に長くならないようにする -->
+        <el-tabs v-model="settingTab" type="border-card" class="mb-3">
+          <el-tab-pane label="設定" name="setting">
+            <div class="setting-pane">
+              <div class="setting-pane__help">出力するタブと、ログの見た目を設定します。タイトルはヘッダーの見本の中で書き換えられます。<el-tooltip
+                effect="dark" placement="top-start" popper-class="setting-help-tooltip">
+                <template #content><ul class="setting-help-list"><li>チェックを外したタブは、出力にもログ全文にも出なくなります。シークレットダイスを隠すと、結果の代わりに「シークレットダイス」と出力します。</li><li>ヘッダーの背景は、上の色から下の色へのグラデーションになります。文字の色は、タイトルと見出しへのリンクに使われます。</li><li>タブの色は、見本の下でラインの色と背景色を選べます（メインは背景色のみ）。出力しないタブは出ません。</li><li>発言者の色を変えると、その発言者のすべての行の色が変わります。1行だけ変えたいときは、ログ全文で名前をクリックしてください。「本文の文字色」を設定しているときは、名前の色だけが変わります。</li><li>色の変更は Ctrl+Z（Mac は ⌘+Z）で元に戻せます。</li></ul></template>
+                <el-button icon="QuestionFilled" link type="primary"></el-button>
+              </el-tooltip></div>
+              <output-setting
+                :ccfoliaLog="ccfoliaLog"
+                :initialSelectedOutputTabs="selectedOutputTabs"
+                :initialIsHideSecretDice="isHideSecretDice"
+                @changeIsHideSecretDice="changeIsHideSecretDice"
+                @changeSelectedOutputTabs="changeSelectedOutputTabs"
+              />
+              <header-setting
+                ref="headerSetting"
+                :initialHeaderColor1="ccfoliaLog.header_color1"
+                :initialHeaderColor2="ccfoliaLog.header_color2"
+                :initialLinkColor="ccfoliaLog.link_color"
+                :initialDividerColor="ccfoliaLog.divider_color"
+                :dividerRows="dividerRows"
+                @changeHeaderColor1="changeHeaderColor1"
+                @changeHeaderColor2="changeHeaderColor2"
+                @changeLinkColor="changeLinkColor"
+                @changeDividerColor="changeDividerColor"
+                @changeTitle="changeTitle"
+              />
+              <tab-setting
+                :ccfoliaLog="ccfoliaLog"
+                :selectedOutputTabs="selectedOutputTabs"
+                :isChangeDefaultBodyColor="ccfoliaLog.is_change_default_body_color"
+                :defaultBodyColor="ccfoliaLog.default_body_color"
+                @changeIsChangeDefaultBodyColor="changeIsChangeDefaultBodyColor"
+                @changeDefaultBodyColor="changeDefaultBodyColor"
+              />
+              <speaker-color-setting
+                :ccfoliaLog="ccfoliaLog"
+                :history="history"
+              />
+            </div>
+          </el-tab-pane>
+          <el-tab-pane v-if="hasDiceResult" label="ダイス結果" name="dice">
+            <dice-result
+              :system="system"
+              :ccfoliaLog="ccfoliaLog"
+            />
+          </el-tab-pane>
+        </el-tabs>
         <log-editor
           ref="logEditor"
           :history="history"
@@ -52,39 +120,6 @@
           @addSelected="addSelected"
         ></log-seconds>
       </div>
-      <el-form-item prop="file">
-        <!-- Element Plus のフォーム項目は中身を横並びにするため、旧版と同じく縦に並べる -->
-        <div class="w-100">
-        <el-upload
-          style="width:360px"
-          drag
-          action=""
-          :auto-upload="false"
-          :on-change="handleChangeFile"
-          :file-list="fileList"
-          >
-          <el-icon class="el-icon--upload"><upload-filled /></el-icon>
-          <div class="el-upload__text">Drop file here or <em>click to upload</em></div>
-        </el-upload>
-        <div v-show="ccfoliaLog.rows.length > 0">もう一度ファイルを読み込むとログを追加できます。</div>
-        </div>
-      </el-form-item>
-      <el-tooltip placement="top-start">
-        <template #content>ヘッダーやタブなど全ての設定が反映されます。</template>
-        <el-button class="px-5" @click="postCcfoliaLog" type="primary" :disabled="ccfoliaLog.rows.length <= 0">整形！</el-button>
-      </el-tooltip>
-      <el-tooltip placement="top-start">
-        <template #content>タブとシークレットダイスの設定だけ反映されます。</template>
-        <el-dropdown class="px-3" @click="postOriginalCcfoliaLog" @command="postOriginalCcfoliaLogConvert" split-button type="warning" :disabled="ccfoliaLog.rows.length <= 0">
-          整形しないでダウンロード
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item command="japanese">タブ名を [メイン] [情報] [雑談] に統一する</el-dropdown-item>
-              <el-dropdown-item command="english">タブ名を [main] [info] [other] に統一する</el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-      </el-tooltip>
     </el-form>
     <el-divider></el-divider>
     <histories></histories>
@@ -108,6 +143,7 @@
   import DiceResult from './DiceResult.vue';
   import HeaderSetting from './HeaderSetting.vue';
   import TabSetting from './TabSetting.vue';
+  import OutputSetting from './OutputSetting.vue';
   import SpeakerColorSetting from './SpeakerColorSetting.vue';
   import LogEditor from './LogEditor.vue';
   import LogSeconds from './LogSeconds.vue';
@@ -130,7 +166,7 @@
     name: "CcfoliaFormatter",
     mixins: [analyze, common],
     components: {
-      SystemForm, DiceResult, HeaderSetting, TabSetting, SpeakerColorSetting, LogEditor, LogSeconds, Histories, LogPreview,
+      SystemForm, DiceResult, HeaderSetting, TabSetting, OutputSetting, SpeakerColorSetting, LogEditor, LogSeconds, Histories, LogPreview,
         
     },
     data() {
@@ -149,6 +185,8 @@
         title: '',
         // 整形結果のプレビューを開いているか
         previewVisible: false,
+        // 開いている設定のタブ
+        settingTab: 'setting',
       }
     },
     props: {
@@ -384,14 +422,117 @@
       }
     },
     computed: {
+      // ダイス結果のタブを出すか（システムが「その他」のときはダイスの判定が無い）
+      hasDiceResult() {
+        return this.ccfoliaLog.system != 'other';
+      },
       dividerRows: function() {
         return this.ccfoliaLog.rows.filter(x => x.is_divider);
       },
-    }
+    },
+    watch: {
+      // ダイス結果のタブを開いたままシステムを「その他」にしたら、設定のタブに戻す
+      hasDiceResult(val) {
+        if (!val && this.settingTab == 'dice') this.settingTab = 'setting';
+      },
+    },
   };
 </script>
 
 <style>
+/* 画面の上に残す操作のバー */
+.mochi-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  padding: 10px 0;
+  background-color: #fff;
+  border-bottom: 1px solid #ebeef5;
+}
+.mochi-toolbar .el-form-item {
+  margin-bottom: 0;
+}
+.mochi-toolbar__filename {
+  min-width: 0;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #606266;
+}
+.mochi-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-left: auto;
+}
+/* 設定のタブの中身。まとまりの間はすべて 16px 空ける（部品の境目をまたいでも同じになるよう gap で空ける） */
+.setting-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* el-checkbox は <label> で、Bootstrap が label に下余白を付けるため、行の高さがそろうよう消す */
+.setting-pane .el-checkbox {
+  margin-bottom: 0;
+}
+/* 設定のタブの「?」の説明。長い行が画面の横いっぱいに広がらないよう、幅に上限を付けて折り返す */
+.setting-help-tooltip {
+  max-width: 400px;
+  line-height: 1.6;
+}
+.setting-help-list {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.setting-help-list li + li {
+  margin-top: 4px;
+}
+/* 設定のタブの最初の説明の行 */
+.setting-pane__help {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #909399;
+}
+/* 設定のまとまり。左に同じ幅の見出しを置き、右に中身を置く */
+.setting-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.setting-section__label {
+  flex: 0 0 120px;
+  font-size: 13px;
+  line-height: 32px;
+  color: #606266;
+}
+.setting-section__body {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+}
+/* スマホなど狭い画面では、見出しを中身の上に置く */
+@media (max-width: 575.98px) {
+  .setting-section {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .setting-section__label {
+    flex: none;
+    line-height: 1.5;
+  }
+  .setting-section__body {
+    width: 100%;
+  }
+}
 .draggable:hover {
   cursor:-moz-grab;
   cursor:-webkit-grab;

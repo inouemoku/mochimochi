@@ -1,47 +1,47 @@
 <template>
-  <el-card shadow="never" class="mb-3">
-    <template #header>
-      <div class="clearfix">
-        <span>発言者の色  <el-tooltip
-          effect="dark"  placement="top-start">
-          <template #content>発言者ごとに文字色を変えられます。その発言者のすべての行の色が変わります。<br/>1行だけ変えたいときは、ログ全文で名前をクリックしてください。<br/>「本文の文字色を設定する」がオンのときは、名前の色だけが変わります。<br/>Ctrl+Z（Mac は ⌘+Z）で元に戻せます。</template>
-          <el-button icon="QuestionFilled" link type="primary"></el-button>
-        </el-tooltip></span>
-      </div>
-    </template>
-    <div class="speaker-color-list">
-      <div v-for="speaker in speakers" :key="speaker.name" class="inline-row">
-        <el-color-picker
-          class="mr-2"
-          size="small"
-          :model-value="speaker.color"
-          :predefine="predefineColors"
-          :clearable="false"
-          @change="changeColor(speaker.name, $event)">
-        </el-color-picker>
-        <span class="small" :style="{ color: speaker.color }">{{ speaker.name || '（名前なし）' }}</span>
-        <!-- ログの途中で色を変えていたときは、ほかの色も小さく出す -->
-        <span v-if="speaker.colors.length > 1" class="ml-1 inline-row">
-          <span
-            v-for="other in speaker.colors.slice(1)"
-            :key="other.color"
-            class="speaker-color-swatch"
-            :style="{ backgroundColor: other.color }"
-            :title="`${other.color}（${other.count}行）`"
-          ></span>
-        </span>
+  <div class="setting-pane">
+    <div class="setting-section">
+      <div class="setting-section__label">発言者の色</div>
+      <div class="setting-section__body">
+        <div class="speaker-color-list">
+          <div v-for="speaker in speakers" :key="speaker.name" class="inline-row">
+            <!-- 選んでいる途中の色はその発言者の行にすぐ反映し、OK で履歴に記録、キャンセルで元の色に戻す -->
+            <color-field
+              class="mr-2"
+              :label="`${speaker.name}の色`"
+              :model-value="speaker.color"
+              @open="startEdit(speaker.name)"
+              @update:model-value="previewColor"
+              @change="commitColor"
+              @cancel="cancelEdit"
+            />
+            <span class="small" :style="{ color: speaker.color }">{{ speaker.name || '（名前なし）' }}</span>
+            <!-- ログの途中で色を変えていたときは、ほかの色も小さく出す -->
+            <span v-if="speaker.colors.length > 1" class="ml-1 inline-row">
+              <span
+                v-for="other in speaker.colors.slice(1)"
+                :key="other.color"
+                class="speaker-color-swatch"
+                :style="{ backgroundColor: other.color }"
+                :title="`${other.color}（${other.count}行）`"
+              ></span>
+            </span>
+          </div>
+        </div>
       </div>
     </div>
-  </el-card>
+  </div>
 </template>
 
 <script>
+  import ColorField from './ColorField.vue';
   import common from "../mixins/common";
   import CcfoliaLog from '../classes/ccfolia_log';
-  import EditHistory, { changeRowsColor } from '../classes/edit_history';
+  import EditHistory, { rowsColorEntry } from '../classes/edit_history';
 
   export default {
     name: "SpeakerColorSetting",
+    components: { ColorField },
     mixins: [common],
     props: {
       ccfoliaLog: {
@@ -59,12 +59,34 @@
         return this.ccfoliaLog.speakers();
       },
     },
+    created() {
+      // 色を選んでいる発言者の行と、変える前の色（画面に出さないため data に入れない）
+      this.editing = null;
+    },
     methods: {
-      // 発言者のすべての行の色を変える
-      changeColor(name, color) {
-        if (!color) return;
-        const entry = changeRowsColor('発言者の色の変更', this.ccfoliaLog.rowsOfSpeaker(name), color.toLowerCase());
+      startEdit(name) {
+        const rows = this.ccfoliaLog.rowsOfSpeaker(name);
+        this.editing = { rows, before: rows.map(row => row.color), changed: false };
+      },
+      // 選んでいる途中の色を、その発言者のすべての行にすぐ反映する（履歴にはまだ記録しない）
+      previewColor(color) {
+        if (!this.editing || !color) return;
+        this.editing.rows.forEach(row => { row.color = color; });
+        this.editing.changed = true;
+      },
+      // OK で確定したら、変える前の色から確定した色への変更として履歴に記録する
+      commitColor(color) {
+        const editing = this.editing;
+        this.editing = null;
+        if (!editing?.changed) return;
+        const entry = rowsColorEntry('発言者の色の変更', editing.rows, editing.before, color);
         if (entry) this.history.record(entry);
+      },
+      // 確定せずに閉じたら、行ごとに変える前の色に戻す
+      cancelEdit() {
+        const editing = this.editing;
+        this.editing = null;
+        editing?.rows.forEach((row, i) => { row.color = editing.before[i]; });
       },
     },
   }

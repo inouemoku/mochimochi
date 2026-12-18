@@ -1,76 +1,64 @@
 <template>
-  <el-card shadow="never" class="mb-3">
-    <template #header>
-      <div class="clearfix">
-        <span>タブ設定  <el-tooltip
-          effect="dark"  placement="top-start">
-          <template #content>出力するタブを設定できます。<br/>雑談、情報以外のタブの色の設定ができます。<br/>左側がラインの色、右側が背景色です。</template>
-          <el-button icon="QuestionFilled" link type="primary"></el-button>
-        </el-tooltip></span>
-      </div>
-    </template>
-    <small>チェックの入っているタブが出力されます。</small>
-    <el-checkbox-group v-model="selectedOutputTabs">
-      <el-checkbox v-for="(tab, index) in ccfoliaLog.tabs" :key="index" :value="tab.name" :label="tab.name"></el-checkbox>
-    </el-checkbox-group>
-    <div style="display: flex;">
-      <el-checkbox v-model="isHideSecretDice" label="シークレットダイスを隠す" border size="small"></el-checkbox>
-      <el-checkbox
-        :model-value="isChangeDefaultBodyColor"
-        @update:model-value="$emit('changeIsChangeDefaultBodyColor', $event)"
-        label="本文の文字色を設定する" border size="small" class="mr-2"
-      />
-      <el-color-picker
-        v-show="isChangeDefaultBodyColor"
-        size="small"
-        :model-value="defaultBodyColor"
-        @update:model-value="$emit('changeDefaultBodyColor', $event)"
-        :predefine="predefineColors">
-      </el-color-picker>
-    </div>
-    <el-divider v-if="ccfoliaLog.tabs.length > 0"></el-divider>
-    <div class="mb-2" v-if="ccfoliaLog.tabs.length > 0">色設定</div>
-    <div v-for="tab in ccfoliaLog.tabs" :key="tab.name" v-show="selectedOutputTabs.includes(tab.name)">
-      <div class="inline-row">
-      <el-color-picker
-        v-if="tab.name != 'メイン'"
-        v-model="tab.line_color"
-        :predefine="predefineColors">
-      </el-color-picker>
-      <el-color-picker
-        class="mr-2"
-        v-model="tab.background_color"
-        :predefine="predefineColors">
-      </el-color-picker>
-      <div class="small">
-        {{tab.name}} <span v-if="tab.name=='メイン'">（背景色のみ）</span>
-      </div>
-      </div>
-      <div class="mt-1 mb-3" :style="`font-size:13px;background-color:${tab.background_color};border-left:solid 2px ${tab.line_color};`">
-        <div class="p-2" :style="bodyStyle">{{tab.name}}</div>
+  <!-- 「見た目」のタブの中で、本文の文字色とタブの色を設定する（出力するタブの選択は OutputSetting） -->
+  <div class="setting-pane">
+    <div class="setting-section">
+      <div class="setting-section__label">本文の文字色</div>
+      <div class="setting-section__body inline-row">
+        <el-checkbox
+          class="mr-2"
+          :model-value="isChangeDefaultBodyColor"
+          @update:model-value="$emit('changeIsChangeDefaultBodyColor', $event)"
+          label="設定する"
+        />
+        <color-field
+          v-if="isChangeDefaultBodyColor"
+          label="本文の文字"
+          :model-value="defaultBodyColor"
+          @update:model-value="$emit('changeDefaultBodyColor', $event)"
+        />
       </div>
     </div>
-  </el-card>
+    <div v-if="ccfoliaLog.tabs.length > 0" class="setting-section">
+      <div class="setting-section__label">タブの色</div>
+      <div class="setting-section__body">
+        <!-- タブの色の見本を横に並べる（見本の下に、ラインの色と背景色を選ぶ）。出力しないタブは出さない -->
+        <div class="tab-color-list">
+          <div v-for="tab in ccfoliaLog.tabs" :key="tab.name" v-show="selectedOutputTabs.includes(tab.name)">
+            <div class="tab-color-sample" :style="{ backgroundColor: tab.background_color, borderLeftColor: tab.line_color }">
+              <span :style="bodyStyle">{{ tab.name }}</span>
+            </div>
+            <div class="inline-row mt-1">
+              <template v-if="tab.name != 'メイン'">
+                <color-field v-model="tab.line_color" :label="`${tab.name}のライン`" />
+                <span class="tab-color-label mr-2">ライン</span>
+              </template>
+              <color-field v-model="tab.background_color" :label="`${tab.name}の背景`" />
+              <span class="tab-color-label">背景</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
+  import ColorField from './ColorField.vue';
   import common from "../mixins/common";
   import CcfoliaLog from '../classes/ccfolia_log';
   export default {
     name: "TabSetting",
+    components: { ColorField },
     mixins: [common],
     props: {
       ccfoliaLog: {
         type: CcfoliaLog,
         default: CcfoliaLog.fromObject()
       },
-      initialSelectedOutputTabs: {
+      // 出力するタブ（出力しないタブの色は出さない）
+      selectedOutputTabs: {
         type: Array,
         default: () => []
-      },
-      inisitalIsHideSecretDice: {
-        type: Boolean,
-        default: false
       },
       isChangeDefaultBodyColor: {
         type: Boolean,
@@ -81,13 +69,7 @@
         default: ''
       }
     },
-    emits: ['changeSelectedOutputTabs', 'changeIsHideSecretDice', 'changeIsChangeDefaultBodyColor', 'changeDefaultBodyColor'],
-    data() {
-      return {
-        selectedOutputTabs: this.initialSelectedOutputTabs,
-        isHideSecretDice: this.inisitalIsHideSecretDice,
-      }
-    },
+    emits: ['changeIsChangeDefaultBodyColor', 'changeDefaultBodyColor'],
     computed: {
       bodyStyle() {
         return this.ccfoliaLog.is_change_default_body_color
@@ -95,16 +77,28 @@
           : {}
       }
     },
-    watch: {
-      initialSelectedOutputTabs: function(val) {
-        this.selectedOutputTabs = val;
-      },
-      selectedOutputTabs: function(val) {
-        this.$emit('changeSelectedOutputTabs', val);
-      },
-      isHideSecretDice: function(val) {
-        this.$emit('changeIsHideSecretDice', val);
-      }
-    }
   }
 </script>
+
+<style>
+.tab-color-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px 16px;
+}
+.tab-color-sample {
+  padding: 8px;
+  font-size: 13px;
+  border-left: 2px solid transparent;
+  /* 背景が白いタブ（メインなど）も見本の範囲がわかるよう、薄い枠を付ける */
+  box-shadow: 0 0 0 1px #ebeef5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-color-label {
+  margin-left: 2px;
+  font-size: 12px;
+  color: #909399;
+}
+</style>

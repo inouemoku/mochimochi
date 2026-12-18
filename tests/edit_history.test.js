@@ -1,5 +1,5 @@
 // 元に戻す・やり直すための履歴のテスト
-import EditHistory, { snapshotRows, rowsEntry, changeRowsColor } from '../src/classes/edit_history';
+import EditHistory, { snapshotRows, rowsEntry, changeRowsColor, rowsColorEntry } from '../src/classes/edit_history';
 import CcfoliaLog from '../src/classes/ccfolia_log';
 import LogRow from '../src/classes/log_row';
 
@@ -122,5 +122,25 @@ describe('文字色の変更', () => {
   it('色が変わる行が無ければ記録しない', () => {
     const log = createColorLog();
     expect(changeRowsColor('文字色の変更', log.rowsOfSpeaker('B'), '#222222')).toBeNull();
+  });
+});
+
+describe('色を選びながら反映したあとの履歴', () => {
+  it('変える前の色を渡して履歴を作り、元に戻せる', () => {
+    const rows = [LogRow.fromObject({ name: 'A', color: '#111111' }), LogRow.fromObject({ name: 'A', color: '#333333' })];
+    const before = rows.map(x => x.color);
+    // プレビューのため、先に色を変えてある
+    rows.forEach(x => { x.color = '#ff0000'; });
+    const history = new EditHistory();
+    history.record(rowsColorEntry('発言者の色の変更', rows, before, '#ff0000'));
+    history.undo();
+    expect(rows.map(x => x.color)).toEqual(['#111111', '#333333']);
+    history.redo();
+    expect(rows.map(x => x.color)).toEqual(['#ff0000', '#ff0000']);
+  });
+
+  it('色が変わっていなければ null', () => {
+    const rows = [LogRow.fromObject({ name: 'A', color: '#111111' })];
+    expect(rowsColorEntry('発言者の色の変更', rows, ['#111111'], '#111111')).toBeNull();
   });
 });

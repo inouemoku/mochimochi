@@ -1,0 +1,161 @@
+<template>
+  <!-- 色の選択。選んでいる途中の色もすぐ反映し（プレビューで確かめられる）、
+       「OK」で確定、「キャンセル」・外のクリック・Esc で開く前の色に戻す -->
+  <el-popover
+    v-model:visible="visible"
+    trigger="click"
+    placement="bottom-start"
+    :width="340"
+    popper-class="color-field__popper"
+  >
+    <template #reference>
+      <button type="button" :class="['color-field', `color-field--${size}`]" :aria-label="label" :title="label">
+        <span class="color-field__color" :style="{ backgroundColor: modelValue || 'transparent' }"></span>
+      </button>
+    </template>
+    <!-- 色コードの入力欄は Enter を押すまで色を変えないため、入力のたびに色コードとして読めるか調べて反映する -->
+    <div @input="handleInput">
+      <el-color-picker-panel v-if="visible" v-model="draft" :predefine="predefineColors" :border="false" />
+      <div class="color-field__footer">
+        <el-button size="small" @click="cancel">キャンセル</el-button>
+        <el-button size="small" type="primary" @click="confirm">OK</el-button>
+      </div>
+    </div>
+  </el-popover>
+</template>
+
+<script>
+  import common from "../mixins/common";
+  import { normalizeColorCode } from '../classes/color_code';
+
+  export default {
+    name: "ColorField",
+    mixins: [common],
+    props: {
+      modelValue: {
+        type: String,
+        default: ''
+      },
+      // ボタンの大きさ（small: 24px、default: 32px）
+      size: {
+        type: String,
+        default: 'small'
+      },
+      // 読み上げ・ツールチップに使う名前（「背景（上）」など）
+      label: {
+        type: String,
+        default: '色を選ぶ'
+      },
+    },
+    // open: 開いた / update:modelValue: 選んでいる途中の色・キャンセルで戻した色 /
+    // change: OK で確定した / cancel: 確定せずに閉じた
+    emits: ['open', 'update:modelValue', 'change', 'cancel'],
+    data() {
+      return {
+        visible: false,
+        // 色選択パネルで選んでいる色
+        draft: '',
+      }
+    },
+    created() {
+      // 開く前の色、いま反映している色、OK を押したか（画面に出さないため data に入れない）
+      this.original = null;
+      this.current = null;
+      this.confirmed = false;
+      // 見本の色を押すとフォーカスが外れるため、Esc は開いている間だけページ全体で受ける
+      this.handleKeydown = (event) => {
+        if (event.key === 'Escape') this.cancel();
+      };
+    },
+    beforeUnmount() {
+      document.removeEventListener('keydown', this.handleKeydown);
+    },
+    watch: {
+      visible(val) {
+        if (val) this.start();
+        else this.finish();
+      },
+      draft(val) {
+        if (this.visible) this.preview(val);
+      },
+    },
+    methods: {
+      start() {
+        this.original = this.modelValue;
+        this.current = this.modelValue;
+        this.confirmed = false;
+        this.draft = this.modelValue;
+        document.addEventListener('keydown', this.handleKeydown);
+        this.$emit('open');
+      },
+      // 色コードとして読めれば、確定する前でも反映する
+      preview(value) {
+        const color = normalizeColorCode(value);
+        if (!color || color === normalizeColorCode(this.current)) return;
+        this.current = color;
+        this.$emit('update:modelValue', color);
+      },
+      handleInput(event) {
+        if (event.target instanceof HTMLInputElement) this.preview(event.target.value);
+      },
+      confirm() {
+        this.confirmed = true;
+        this.visible = false;
+        this.$emit('change', this.current);
+      },
+      cancel() {
+        this.visible = false;
+      },
+      // OK を押さずに閉じたら、開く前の色に戻す
+      finish() {
+        document.removeEventListener('keydown', this.handleKeydown);
+        if (this.confirmed) return;
+        if (this.current !== this.original) this.$emit('update:modelValue', this.original);
+        this.current = this.original;
+        this.$emit('cancel');
+      },
+    },
+  }
+</script>
+
+<style>
+/* Element Plus の色選択のボタンと同じ見た目にする */
+.color-field {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background-color: #fff;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.color-field:hover {
+  border-color: #c0c4cc;
+}
+.color-field--small {
+  width: 24px;
+  height: 24px;
+}
+.color-field--default {
+  width: 32px;
+  height: 32px;
+}
+.color-field__color {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #909399;
+  border-radius: 2px;
+}
+.color-field__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.color-field__footer .el-button + .el-button {
+  margin-left: 0;
+}
+</style>
