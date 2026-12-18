@@ -24,6 +24,7 @@ function analyzeHtml(html, context, title) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const isMochiMochi = doc.getElementsByClassName('main').length > 0;
   const result = isMochiMochi ? context.analyzeHtmlMochiMochi(doc) : context.analyzeHtmlCcfolia(doc);
+  result.ccfoliaLog.system = context.system.key;
   if (result.ccfoliaLog.title === '') result.ccfoliaLog.title = title;
   return result;
 }
@@ -117,6 +118,21 @@ describe.each(fixtures)('$format/$file', ({ format, file, name }) => {
     const { result } = parse();
     const output = result.ccfoliaLog.notFormat(result.uniqTabs, false, 'english');
     await expect(output).toMatchFileSnapshot(`${snapshotBase}.not-format-english.html`);
+  });
+
+  // CcfoliaFormatter.vue の selectSystem と同じく、読み込んだあとにシステムを変えて判定し直す
+  it.each(['other', 'emoklore'])('%s で読み込んでからシステムを変えると、そのシステムで読み込んだときと同じになる', (otherKey) => {
+    // names・selectedNameTabs は読み込んだときの一覧で、画面では使っていないため比べない
+    const plain = (r) => {
+      const { names, selectedNameTabs, ...rest } = toPlain(r); // eslint-disable-line no-unused-vars
+      return rest;
+    };
+    const expected = plain(parse().result);
+    const result = analyzeHtml(html, createContext(otherKey), `${createContext(systemKey).system.prefix}${name}`);
+    const context = createContext(systemKey);
+    context.judgeDiceRows(result.ccfoliaLog.rows);
+    result.ccfoliaLog.system = systemKey;
+    expect(plain(result)).toEqual(expected);
   });
 
   it('整形したログを再度読み込んだ解析結果', () => {

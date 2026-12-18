@@ -1,5 +1,5 @@
 <template>
-  <el-card shadow="never" class="mb-4" :body-style="{height:'95vh', 'overflow-y':'scroll'}">
+  <el-card shadow="never" class="mb-4 log-editor">
     <template #header>
       <div class="clearfix">
         <span>ログ全文  <el-tooltip
@@ -46,10 +46,12 @@
       :width="340"
       popper-class="speaker-color-popover"
     >
-      <div v-if="colorPopover.row">
+      <!-- 選んでいる途中の色はクリックした行にすぐ反映する（色コードの入力欄は Enter を待たずに反映する） -->
+      <div v-if="colorPopover.row" @input="handleColorInput">
         <div class="small mb-2">「{{ colorPopover.row.name }}」の文字色</div>
         <el-color-picker-panel v-model="colorPopover.color" :predefine="predefineColors" :border="false" />
         <div class="mt-2 speaker-color-popover-buttons">
+          <el-button size="small" @click="closeColorPopover">キャンセル</el-button>
           <el-button size="small" @click="applyColor(false)">この行だけ</el-button>
           <el-button size="small" type="primary" @click="applyColor(true)">この発言者のすべての行（{{ speakerRowCount }}行）</el-button>
         </div>
@@ -68,6 +70,7 @@
   import CcfoliaLog from '../classes/ccfolia_log';
   import LogRow from '../classes/log_row';
   import EditHistory, { snapshotRows, rowsEntry, changeRowsColor, undoKeyLabel } from '../classes/edit_history';
+  import { normalizeColorCode } from '../classes/color_code';
   import { ElMessage } from 'element-plus';
   import 'element-plus/es/components/message/style/css';
 
@@ -118,14 +121,16 @@
     created() {
       // ドラッグ・見出しの入力を始める前の状態（画面に出さないため data に入れない）
       this.editBefore = null;
+      // 文字色の設定を開く前の、クリックした行の色
+      this.colorBefore = null;
     },
     mounted() {
       document.addEventListener('mousedown', this.closeColorPopoverOutside, true);
-      document.addEventListener('keydown', this.closeColorPopoverByEscape);
+      document.addEventListener('keydown', this.closeColorPopoverByKey);
     },
     beforeUnmount() {
       document.removeEventListener('mousedown', this.closeColorPopoverOutside, true);
-      document.removeEventListener('keydown', this.closeColorPopoverByEscape);
+      document.removeEventListener('keydown', this.closeColorPopoverByKey);
     },
     methods: {
       rowKey,
@@ -161,14 +166,27 @@
       },
       // 名前をクリックしたら文字色の設定を出す（同じ名前をもう一度クリックしたら閉じる）
       openColorPopover(event, row) {
-        if (this.colorPopover.visible && this.colorPopover.target === event.currentTarget) {
-          this.closeColorPopover();
-          return;
-        }
+        const isSameName = this.colorPopover.visible && this.colorPopover.target === event.currentTarget;
+        this.closeColorPopover();
+        if (isSameName) return;
+        this.colorBefore = row.color;
         this.colorPopover = { visible: true, target: event.currentTarget, row, color: row.color };
       },
+      // 選んでいる途中の色を、色コードとして読めればクリックした行に反映する（履歴には記録しない）
+      previewColor(value) {
+        const { visible, row } = this.colorPopover;
+        const color = normalizeColorCode(value);
+        if (!visible || !row || !color || color === normalizeColorCode(row.color)) return;
+        row.color = color;
+      },
+      handleColorInput(event) {
+        if (event.target instanceof HTMLInputElement) this.previewColor(event.target.value);
+      },
+      // 閉じる。「この行だけ」などを押さずに閉じたら、クリックした行を開く前の色に戻す
       closeColorPopover() {
         if (!this.colorPopover.visible) return;
+        const row = this.colorPopover.row;
+        if (row && row.color !== this.colorBefore) row.color = this.colorBefore;
         this.colorPopover = { ...this.colorPopover, visible: false };
       },
       // 文字色の設定と名前以外の場所を押したら閉じる
@@ -177,16 +195,23 @@
         if (event.target.closest?.('.speaker-color-popover, .speaker-name')) return;
         this.closeColorPopover();
       },
-      closeColorPopoverByEscape(event) {
-        if (event.key === 'Escape') this.closeColorPopover();
+      // Esc で閉じる。元に戻す・やり直す（Ctrl+Z など。window で受けているためこちらが先に動く）の前にも、
+      // 選んでいる途中の色を戻して閉じる（戻さないと、元に戻したあとで閉じたときに上書きしてしまう）
+      closeColorPopoverByKey(event) {
+        const key = event.key.toLowerCase();
+        if (event.key === 'Escape' || ((event.ctrlKey || event.metaKey) && (key === 'z' || key === 'y'))) this.closeColorPopover();
       },
       // 選んだ色をクリックした行だけ、またはその発言者のすべての行に付ける
       applyColor(isAllRows) {
-        const { row, color } = this.colorPopover;
+        const { row } = this.colorPopover;
+        const color = normalizeColorCode(this.colorPopover.color);
         if (!row || !color) return;
+        // 途中で反映した色をいったん戻してから付け直し、開く前の色を履歴に残す
+        row.color = this.colorBefore;
         const rows = isAllRows ? this.ccfoliaLog.rowsOfSpeaker(row.name) : [row];
-        const entry = changeRowsColor(isAllRows ? '発言者の色の変更' : '文字色の変更', rows, color.toLowerCase());
+        const entry = changeRowsColor(isAllRows ? '発言者の色の変更' : '文字色の変更', rows, color);
         if (entry) this.history.record(entry);
+        this.colorBefore = row.color;
         this.closeColorPopover();
       },
       // 行を追加
@@ -281,10 +306,25 @@
       ccfoliaLog: function(val) {
         this.$emit('changeCcFoliaLog', val);
       },
+      'colorPopover.color'(value) {
+        this.previewColor(value);
+      },
     },
   }
 </script>
 <style>
+/* 上に固定したバーの下に、見出しごと収まる高さにして、行は枠の中でスクロールする */
+.log-editor {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--mochi-toolbar-height, 0px));
+  min-height: 320px;
+}
+.log-editor > .el-card__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+}
 /* 名前をクリックすると文字色を変えられる（行はドラッグ用の手のカーソルのため、名前だけ指のカーソルにする） */
 .speaker-name {
   cursor: pointer;

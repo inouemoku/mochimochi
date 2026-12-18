@@ -2,7 +2,7 @@
   <div>
     <el-form ref="ccfoliaLog" :model="ccfoliaLog" class="mb-5">
       <!-- システム・ファイル・ダウンロードの操作。スクロールしても画面の上に残す -->
-      <div class="mochi-toolbar">
+      <div ref="toolbar" class="mochi-toolbar">
         <system-form
           @select="selectSystem"
         />
@@ -22,6 +22,14 @@
               <el-button>ログを追加</el-button>
             </el-tooltip>
           </el-upload>
+          <!-- 開いている間は色を付け、もう一度押すと閉じる -->
+          <el-button
+            v-if="ccfoliaLog.rows.length > 0"
+            :type="previewVisible ? 'primary' : ''"
+            plain
+            :aria-pressed="previewVisible"
+            @click="previewVisible = !previewVisible"
+          >プレビュー</el-button>
           <el-tooltip placement="bottom">
             <template #content>タブとシークレットダイスの設定だけ反映されます。</template>
             <el-dropdown @click="postOriginalCcfoliaLog" @command="postOriginalCcfoliaLogConvert" split-button type="warning" :disabled="ccfoliaLog.rows.length <= 0">
@@ -125,7 +133,6 @@
     <histories></histories>
     <log-preview
       v-model:visible="previewVisible"
-      :available="ccfoliaLog.rows.length > 0"
       :ccfoliaLog="ccfoliaLog"
       :selectedOutputTabs="selectedOutputTabs"
       :isHideSecretDice="isHideSecretDice"
@@ -169,6 +176,10 @@
       SystemForm, DiceResult, HeaderSetting, TabSetting, OutputSetting, SpeakerColorSetting, LogEditor, LogSeconds, Histories, LogPreview,
         
     },
+    created() {
+      // 読み込んだあとにシステムを変えて、ダイスの判定をやり直したか（画面に出さないため data に入れない）
+      this.isDiceJudgeChanged = false;
+    },
     data() {
       return {
         // 元に戻す・やり直すための履歴。行の参照を大量に持つため、リアクティブにしない
@@ -193,9 +204,15 @@
     },
     mounted() {
       window.addEventListener('keydown', this.handleHistoryKey);
+      // 上に固定したバーの高さを CSS 変数にする（ログ全文の枠をバーの下に収めるため。ボタンが折り返すと高さが変わる）
+      this.toolbarObserver = new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--mochi-toolbar-height', `${this.$refs.toolbar.offsetHeight}px`);
+      });
+      this.toolbarObserver.observe(this.$refs.toolbar);
     },
     beforeUnmount() {
       window.removeEventListener('keydown', this.handleHistoryKey);
+      this.toolbarObserver.disconnect();
     },
     methods: {
       // Ctrl+Z / Cmd+Z で元に戻す、Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y でやり直す
@@ -208,6 +225,8 @@
         if (this.ccfoliaLog.rows.length == 0 || isTextInput(event.target)) return;
         event.preventDefault();
         const label = isUndo ? this.history.undo() : this.history.redo();
+        // 消した行などを戻すと、その行は消したときのシステムで判定したままのため、判定し直す
+        if (this.isDiceJudgeChanged) this.judgeDiceRows(this.ccfoliaLog.rows);
         this.$refs.logEditor?.resetSelection();
         let message;
         if (isUndo) message = label ? `「${label}」を元に戻しました` : '元に戻せる操作はありません';
@@ -216,7 +235,25 @@
       },
       // システムを選択
       selectSystem(val) {
+        const before = this.systems.find(x => x.key == this.ccfoliaLog.system);
         this.ccfoliaLog.system = val;
+        this.system = this.systems.find(x => x.key == val);
+        if (this.ccfoliaLog.rows.length == 0) return;
+        // ログを読み込んだあとに変えたら、ダイスの成功・失敗の判定とタイトルの先頭（【CoC】など）を新しいシステムに合わせる
+        this.judgeDiceRows(this.ccfoliaLog.rows);
+        this.isDiceJudgeChanged = true;
+        const isTitleChanged = this.replaceTitlePrefix(before.prefix, this.system.prefix);
+        const changed = this.system.key == 'other' ? 'ダイスの成功・失敗の判定を外しました' : 'ダイスの成功・失敗を判定し直しました';
+        ElMessage({ type: 'info', message: `「${this.system.name}」に合わせて${changed}${isTitleChanged ? '（タイトルの先頭も変えました）' : ''}`, grouping: true });
+      },
+      // タイトルの先頭のシステム名（【CoC】など）を付け替える。前のシステム名で始まっていなければ（書き換えていれば）変えない
+      replaceTitlePrefix(beforePrefix, afterPrefix) {
+        const title = this.ccfoliaLog.title;
+        if (beforePrefix == afterPrefix || !title.startsWith(beforePrefix)) return false;
+        if (beforePrefix == '' && title.startsWith(afterPrefix)) return false;
+        this.ccfoliaLog.title = afterPrefix + title.slice(beforePrefix.length);
+        this.$refs.headerSetting?.reset(this.ccfoliaLog);
+        return true;
       },
       // ヘッダー色1を変更
       changeHeaderColor1(val) {
@@ -357,8 +394,11 @@
           const result = await this.readAndAnalyzeHtml(this.ccfoliaLog.file.raw);
           if (result == null) return;
           const { ccfoliaLog, uniqTabs } = result;
+          // 解析結果のシステムは既定値（coc6）のため、選んでいるシステムに合わせる
+          ccfoliaLog.system = this.system.key;
           this.ccfoliaLog = ccfoliaLog;
           this.history = markRaw(new EditHistory());
+          this.isDiceJudgeChanged = false;
           if(this.ccfoliaLog.title == '') {
             this.ccfoliaLog.title = this.title;
           }

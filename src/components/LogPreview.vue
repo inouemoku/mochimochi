@@ -1,6 +1,5 @@
 <template>
-  <!-- 閉じているときは画面の右端にプレビューを開くつまみを出す -->
-  <button v-if="!visible && available" type="button" class="log-preview-tab" @click="$emit('update:visible', true)">プレビュー</button>
+  <!-- 開閉は画面の上のバーの「プレビュー」ボタンで行う（画面の端に置くとログ全文のスクロールバーに重なるため） -->
   <div v-if="visible" class="log-preview" :style="{ width: isNarrow ? '100vw' : `${width}px` }">
     <div v-if="!isNarrow" class="log-preview__resizer" title="ドラッグで幅を変更" @mousedown.prevent="startResize"></div>
     <div class="log-preview__header">
@@ -38,11 +37,6 @@
     name: "LogPreview",
     props: {
       visible: {
-        type: Boolean,
-        default: false
-      },
-      // ログを読み込んでいるか（読み込む前は開くつまみを出さない）
-      available: {
         type: Boolean,
         default: false
       },
@@ -216,24 +210,5 @@
 /* ドラッグ中に iframe がマウスの動きを受け取らないようにする */
 .log-preview__frame.is-resizing {
   pointer-events: none;
-}
-.log-preview-tab {
-  position: fixed;
-  top: 50%;
-  right: 0;
-  z-index: 1000;
-  transform: translateY(-50%);
-  writing-mode: vertical-rl;
-  padding: 12px 6px;
-  font-size: 13px;
-  color: #fff;
-  background-color: #409eff;
-  border: none;
-  border-radius: 4px 0 0 4px;
-  box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-}
-.log-preview-tab:hover {
-  background-color: #79bbff;
 }
 </style>

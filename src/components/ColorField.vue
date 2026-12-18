@@ -62,9 +62,13 @@
       this.original = null;
       this.current = null;
       this.confirmed = false;
-      // 見本の色を押すとフォーカスが外れるため、Esc は開いている間だけページ全体で受ける
+      this.active = false;
+      // 見本の色を押すとフォーカスが外れるため、キー操作は開いている間だけページ全体で受ける。
+      // Esc で閉じる。元に戻す・やり直す（Ctrl+Z など。window で受けているためこちらが先に動く）の前にも、
+      // 選んでいる途中の色を戻して閉じる（戻さないと、元に戻したあとで閉じたときに上書きしてしまう）
       this.handleKeydown = (event) => {
-        if (event.key === 'Escape') this.cancel();
+        const key = event.key.toLowerCase();
+        if (event.key === 'Escape' || ((event.ctrlKey || event.metaKey) && (key === 'z' || key === 'y'))) this.cancel();
       };
     },
     beforeUnmount() {
@@ -85,6 +89,7 @@
         this.current = this.modelValue;
         this.confirmed = false;
         this.draft = this.modelValue;
+        this.active = true;
         document.addEventListener('keydown', this.handleKeydown);
         this.$emit('open');
       },
@@ -100,14 +105,18 @@
       },
       confirm() {
         this.confirmed = true;
-        this.visible = false;
         this.$emit('change', this.current);
+        this.finish();
+        this.visible = false;
       },
       cancel() {
+        this.finish();
         this.visible = false;
       },
-      // OK を押さずに閉じたら、開く前の色に戻す
+      // 閉じる。OK を押さずに閉じたら、開く前の色に戻す（その場で戻すため、visible の監視を待たない）
       finish() {
+        if (!this.active) return;
+        this.active = false;
         document.removeEventListener('keydown', this.handleKeydown);
         if (this.confirmed) return;
         if (this.current !== this.original) this.$emit('update:modelValue', this.original);

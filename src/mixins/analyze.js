@@ -265,6 +265,18 @@ export default {
       });
       return { ccfoliaLog, names, selectedNameTabs: [...names], uniqTabs };
     },
+    // 行のダイスの判定を、いまのシステム（this.system）でやり直す。
+    // 本文はシステムによらないため、読み込んだあとにシステムを変えても、読み込み直したときと同じ判定になる
+    judgeDiceRows(rows) {
+      rows.forEach((row) => {
+        if (row.is_divider) return;
+        const { isOneline, diceType, isSecret, diceRolls } = this.diceType(row.body);
+        row.dice_type = diceType ?? null;
+        row.is_oneline = isOneline;
+        row.is_secret = isSecret;
+        row.dice_rolls = diceRolls ?? null;
+      });
+    },
     // 本文から、1 行のダイスか・ダイスの種類・シークレットダイスかを判定する
     diceType(body) {
       const { system } = this;
