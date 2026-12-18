@@ -19,6 +19,28 @@
 .log-row__actions .el-button + .el-button {
   margin-left: 0;
 }
+/* ログ全文の行のボタン。本文より目立たないよう、普段は枠も背景もない灰色のアイコンにし、触れたときだけ枠を出す。
+   まとめる操作の途中で色が付いたボタン（el-button--primary など）はそのままにする */
+.log-row__btn,
+.log-row__btn-space {
+  flex-shrink: 0;
+  width: 26px;
+  padding: 0;
+}
+.log-row__btn:not(.el-button--primary):not(.el-button--warning):not(.el-button--info) {
+  color: var(--el-text-color-secondary);
+  background-color: transparent;
+  border-color: transparent;
+}
+.log-row__btn:not(.el-button--primary):not(.el-button--warning):not(.el-button--info):hover,
+.log-row__btn:not(.el-button--primary):not(.el-button--warning):not(.el-button--info):focus-visible {
+  color: var(--el-color-primary);
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: var(--el-color-primary-light-5);
+}
+.log-row__btn.is-disabled {
+  opacity: 0.4;
+}
 .log-row__content {
   display: flex;
   flex: 1;
@@ -66,9 +88,72 @@
   margin-left: 8px;
   vertical-align: 1px;
 }
-/* 見出しの行も、ボタンの位置をほかの行（左端の線と余白の分）にそろえる */
+/* 見出しの行。ほかの行と同じ並び（ボタン・本文）にする。タブの行と紛らわしくないよう、背景色と左の線は付けず、
+   下に線を引いて区切りの見出しとわかるようにする */
 .log-divider {
-  padding-left: 12px;
+  align-items: center;
+  margin-top: 10px;
+  border-bottom: 2px solid var(--el-color-primary-light-5);
+  border-radius: 0;
+}
+.log-divider .log-row__content {
+  align-items: center;
+  gap: 4px 10px;
+}
+.log-divider__badge {
+  flex-shrink: 0;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 18px;
+  color: #fff;
+  background-color: var(--el-color-primary);
+  border-radius: 9px;
+}
+/* 見出しの入力欄。普段は文字だけに見せ、触れたときに枠を出す */
+.log-divider__input {
+  min-width: 0;
+  padding: 0 6px;
+  font: inherit;
+  line-height: 26px;
+  color: var(--el-text-color-regular);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  outline: none;
+}
+.log-divider__input:hover {
+  border-color: var(--el-color-primary-light-5);
+}
+.log-divider__input:focus {
+  background-color: #fff;
+  border-color: var(--el-color-primary);
+}
+.log-divider__input::placeholder {
+  font-weight: 400;
+  color: var(--el-text-color-placeholder);
+}
+/* 見出しの文字は太字で大きめにする（色は整形したログの見出しと同じ） */
+.log-divider__title {
+  flex: 1 1 9em;
+  font-size: 15px;
+  font-weight: 700;
+}
+/* ヘッダーに並ぶリンクの文字。小さな名前を添えて右に置く */
+.log-divider__link {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--el-text-color-secondary);
+  white-space: nowrap;
+}
+.log-divider__link .log-divider__input {
+  width: 8em;
+  font-size: 13px;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-color: var(--el-border-color-lighter);
 }
 /* ダイス結果の一覧から移ってきた行に、一瞬枠を付ける */
 @keyframes log-row-flash {
@@ -81,21 +166,4 @@
 }
 .log-row.is-flash {
   animation: log-row-flash 2s ease-out;
-}
-/* 見出しの行は入力欄が端まであり、内側の枠が隠れるため、行の外側に線を引く */
-@keyframes log-divider-flash {
-  0%, 40% {
-    outline-color: var(--el-color-primary);
-  }
-  100% {
-    outline-color: transparent;
-  }
-}
-.log-divider {
-  border-radius: 4px;
-}
-.log-divider.is-flash {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  animation: log-divider-flash 2s ease-out;
 }

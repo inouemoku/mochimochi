@@ -10,7 +10,8 @@
         </span>
       </div>
     </template>
-    <draggable :list="ccfoliaLog.rows" :item-key="rowKey" handle=".handle" :animation="200" @start="startEdit" @end="endDrag">
+    <!-- 行は掴んで並べ替える。見出しの入力欄は、文字を選べるよう掴む対象から外す -->
+    <draggable :list="ccfoliaLog.rows" :item-key="rowKey" handle=".handle" filter=".log-divider__input" :prevent-on-filter="false" :animation="200" @start="startEdit" @end="endDrag">
       <template #item="{ element: row, index }">
         <div class="my-1">
           <!-- 整形したログと同じく、タブの背景色と左端のライン色を付ける。タブ名・名前・本文は 1 行に並べる -->
@@ -18,11 +19,11 @@
             <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
                  el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
             <div class="log-row__actions">
-            <button type="button" class="el-button el-button--small" @click="addRow(index)"><span>+</span></button>
-            <button type="button" :class="['el-button', 'el-button--small', attractButtonClass(index), { 'is-disabled': isAttractDisabled(index) }]" :disabled="isAttractDisabled(index)" @click="attract(index)">
+            <button type="button" class="el-button el-button--small log-row__btn" title="この行の前に見出しを追加" @click="addRow(index)"><span>+</span></button>
+            <button type="button" :class="['el-button', 'el-button--small', 'log-row__btn', attractButtonClass(index), { 'is-disabled': isAttractDisabled(index) }]" :disabled="isAttractDisabled(index)" :title="attractFrom == null ? '同じタブの行をまとめる（2回目に押した行までの間から集める）' : 'ここまでの間から集める'" @click="attract(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 320V192H704v320a192 192 0 1 1-384 0V192H192v128h128v64H192v128a320 320 0 0 0 640 0V384H704v-64zM640 512V128h256v384a384 384 0 1 1-768 0V128h256v384a128 128 0 1 0 256 0"/></svg></i>
             </button>
-            <button type="button" class="el-button el-button--small" @click="removeRow(index)">
+            <button type="button" class="el-button el-button--small log-row__btn" title="この行を削除" @click="removeRow(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></svg></i>
             </button>
             </div>
@@ -34,14 +35,22 @@
               <div class="log-row__body"><span :style="bodyStyle" v-html="row.body"></span><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light log-row__secret"><span class="el-tag__content">シークレットダイス</span></span></div>
             </div>
           </div>
-          <div v-if="row.is_divider" :data-row-key="rowKey(row)" class="log-divider">
-            <el-row :gutter="5">
-              <el-col :span="1"><el-button size="small" @click="addRow(index)">+</el-button></el-col>
-              <el-col :span="2"><el-input v-model="row.name" size="small" placeholder="リンク名" @focus="startEdit" @change="endEdit('見出しの編集')"></el-input></el-col>
-              <el-col :span="10"><el-input v-model="row.body" size="small" placeholder="表示名" @focus="startEdit" @change="endEdit('見出しの編集')"></el-input></el-col>
-              <el-col :span="1"><el-button size="small" @click="removeRow(index)" icon="Delete" /></el-col>
-              <el-col :span="10" class="draggable handle text-white">:</el-col>
-            </el-row>
+          <!-- 見出しの行。ボタンの位置はほかの行にそろえ、見出しは出力と同じ色の太字で、触れたときだけ入力欄の枠を出す -->
+          <div v-if="row.is_divider" :data-row-key="rowKey(row)" class="draggable handle log-row log-divider">
+            <div class="log-row__actions">
+              <button type="button" class="el-button el-button--small log-row__btn" title="この見出しの前に見出しを追加" @click="addRow(index)"><span>+</span></button>
+              <span class="log-row__btn-space"></span>
+              <button type="button" class="el-button el-button--small log-row__btn" title="この見出しを削除" @click="removeRow(index)">
+                <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></svg></i>
+              </button>
+            </div>
+            <div class="log-row__content">
+              <span class="log-divider__badge">見出し</span>
+              <input v-model="row.body" class="log-divider__input log-divider__title" :style="{ color: ccfoliaLog.divider_color }" placeholder="見出しの文字（例: 1日目）" aria-label="見出しの文字" @focus="startEdit" @change="endEdit('見出しの編集')" />
+              <label class="log-divider__link">リンク名
+                <input v-model="row.name" class="log-divider__input" placeholder="例: 1日目" title="ヘッダーに並ぶリンクの文字" @focus="startEdit" @change="endEdit('見出しの編集')" />
+              </label>
+            </div>
           </div>
         </div>
       </template>
