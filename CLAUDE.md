@@ -61,6 +61,7 @@ yarn test:update                # スナップショットを更新
   - `SystemForm` / `HeaderSetting` / `TabSetting` / `SpeakerColorSetting` / `LogEditor` / `LogSeconds` / `DiceResult` / `Histories` / `LogPreview`（整形結果を iframe で表示する）
 - `src/classes/ccfolia_log.js` — ログ全体を表すクラス（設定値と出力 HTML の生成）
 - `src/classes/log_row.js` — ログ 1 行を表すクラス
+- `src/classes/dice_summary.js` — ダイス結果の集計（発言者ごと・結果ごとの回数、成功率、コピー用のテキスト、ロールの本文からの技能名の取り出し）
 - `src/mixins/analyze.js` — ココフォリアのログ HTML の解析、ダイス結果の判定
 - `src/mixins/common.js` — 共通定数（色のプリセット、対応 TRPG システムとダイス判定の定義）
 - `public/` — そのまま docs/ にコピーされる静的ファイル（favicon、OGP 画像）

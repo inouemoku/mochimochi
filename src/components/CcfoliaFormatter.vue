@@ -8,8 +8,6 @@
         <dice-result
           :visible="ccfoliaLog.system != 'other'"
           :system="system"
-          :names="names"
-          :initialSelectedNameTabs="selectedNameTabs"
           :ccfoliaLog="ccfoliaLog"
         />
         <header-setting
@@ -142,12 +140,8 @@
         ccfoliaLog: CcfoliaLog.fromObject(),
         ccfoliaLogSecond: CcfoliaLog.fromObject(),
         system: {},
-        selectedNameTabs: [],
-        selectedNameTabsSecond: [],
         selectedOutputTabs: [],
         selectedOutputTabsSecond: [],
-        names: [],
-        namesSecond: [],
         isHideSecretDice: false,
         filename: '',
         visibleSecondsDialog: false,
@@ -266,9 +260,7 @@
       // おかわり用変数のリセット
       resetSeconds() {
         this.ccfoliaLogSecond = CcfoliaLog.fromObject();
-        this.selectedNameTabsSecond = [];
         this.selectedOutputTabsSecond = [];
-        this.namesSecond = [];
       },
       // ダウンロードリンクを作成しファイルをダウンロードする
       downloadBlob(blob, fileName, fileType) {
@@ -326,15 +318,13 @@
         try {
           const result = await this.readAndAnalyzeHtml(this.ccfoliaLog.file.raw);
           if (result == null) return;
-          const { ccfoliaLog, names, selectedNameTabs, uniqTabs } = result;
+          const { ccfoliaLog, uniqTabs } = result;
           this.ccfoliaLog = ccfoliaLog;
           this.history = markRaw(new EditHistory());
           if(this.ccfoliaLog.title == '') {
             this.ccfoliaLog.title = this.title;
           }
           this.$refs.headerSetting.reset(this.ccfoliaLog);
-          this.names = names;
-          this.selectedNameTabs = selectedNameTabs;
           this.selectedOutputTabs = uniqTabs;
           // ログ全文の表示が終わるまで読み込み中の表示を残す
           await this.$nextTick();
@@ -348,10 +338,8 @@
         try {
           const result = await this.readAndAnalyzeHtml(this.ccfoliaLogSecond.file.raw);
           if (result == null) return;
-          const { ccfoliaLog, names, selectedNameTabs, uniqTabs } = result;
+          const { ccfoliaLog, uniqTabs } = result;
           this.ccfoliaLogSecond = ccfoliaLog;
-          this.namesSecond = names;
-          this.selectedNameTabsSecond = selectedNameTabs;
           this.selectedOutputTabsSecond = uniqTabs;
           this.$refs.logSeconds.visible = true;
           // ログの追加ダイアログの表示が終わるまで読み込み中の表示を残す
@@ -366,23 +354,17 @@
         const toIndex = indexes[1];
         const log = this.ccfoliaLog;
         const before = snapshotRows(log);
-        // 追加で増える名前・タブ（元に戻すときに取り除く）
+        // 追加で増えるタブ（元に戻すときに取り除く）
         const added = {
-          names: this.newItems(this.names, this.namesSecond),
-          selectedNameTabs: this.newItems(this.selectedNameTabs, this.selectedNameTabsSecond),
           selectedOutputTabs: this.newItems(this.selectedOutputTabs, this.selectedOutputTabsSecond),
           tabs: this.ccfoliaLogSecond.tabs.filter(x => !log.tabs.some(y => y.name == x.name)),
         };
         const addedTabNames = added.tabs.map(x => x.name);
         const addItems = () => {
-          this.names = this.names.concat(added.names);
-          this.selectedNameTabs = this.selectedNameTabs.concat(added.selectedNameTabs);
           this.selectedOutputTabs = this.selectedOutputTabs.concat(added.selectedOutputTabs);
           log.tabs = log.tabs.concat(added.tabs);
         };
         const removeItems = () => {
-          this.names = this.names.filter(x => !added.names.includes(x));
-          this.selectedNameTabs = this.selectedNameTabs.filter(x => !added.selectedNameTabs.includes(x));
           this.selectedOutputTabs = this.selectedOutputTabs.filter(x => !added.selectedOutputTabs.includes(x));
           log.tabs = log.tabs.filter(x => !addedTabNames.includes(x.name));
         };
