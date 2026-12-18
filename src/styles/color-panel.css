@@ -1,0 +1,139 @@
+/* 色の選択のパネル（設定の色選択 ColorField と、ログ全文の名前の色の選択で共通）。
+   el-color-picker-panel の中身を、角を丸めた落ち着いた見た目にする。
+   使う側は el-popover の popper-class に mochi-color-popper を付ける */
+
+/* 上の行: 何の色か（左）と、元の色・今の色の見本（右） */
+.mochi-color-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mochi-ink);
+}
+.mochi-color-head__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 元の色（押すと戻す）と今の色を並べた見本 */
+.mochi-color-compare {
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--el-border-color);
+}
+.mochi-color-compare > * {
+  display: block;
+  width: 24px;
+  height: 18px;
+  padding: 0;
+  border: none;
+}
+.mochi-color-compare__before {
+  cursor: pointer;
+}
+.mochi-color-compare__before:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 1px;
+}
+
+/* パネル。外枠の余白は el-popover の分だけにする */
+.mochi-color-popper .el-color-picker-panel {
+  width: auto;
+  padding: 0;
+}
+/* 色の四角（左）と色相のバー（右） */
+.mochi-color-popper .el-color-picker-panel__wrapper {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 10px;
+  margin-bottom: 0;
+}
+.mochi-color-popper .el-color-svpanel {
+  flex: 1;
+  width: auto;
+  height: 150px;
+  border-radius: 6px;
+}
+.mochi-color-popper .el-color-svpanel__cursor {
+  width: 14px;
+  height: 14px;
+  transform: translate(-7px, -7px);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.mochi-color-popper .el-color-hue-slider.is-vertical {
+  float: none;
+  flex-shrink: 0;
+  width: 12px;
+  height: 150px;
+  padding: 0;
+  background: none;
+}
+.mochi-color-popper .el-color-hue-slider__bar {
+  border-radius: 6px;
+}
+.mochi-color-popper .el-color-hue-slider.is-vertical .el-color-hue-slider__thumb {
+  left: -3px;
+  width: 18px;
+  height: 8px;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* よく使う色。丸く並べ、選んでいる色は緑の輪で囲む */
+.mochi-color-popper .el-color-predefine {
+  width: auto;
+  margin-top: 12px;
+}
+.mochi-color-popper .el-color-predefine__colors {
+  gap: 6px;
+}
+.mochi-color-popper .el-color-predefine__color-selector {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  border-radius: 50%;
+  transition: transform 0.1s;
+}
+.mochi-color-popper .el-color-predefine__color-selector > div {
+  border-radius: 50%;
+  /* 白など背景に近い色も形がわかるよう、薄い縁を付ける */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.mochi-color-popper .el-color-predefine__color-selector:hover {
+  transform: scale(1.15);
+}
+.mochi-color-popper .el-color-predefine__color-selector.selected {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--el-color-primary);
+}
+
+/* 色コードの入力欄は幅いっぱいにする */
+.mochi-color-popper .el-color-picker-panel__footer {
+  margin-top: 12px;
+}
+.mochi-color-popper .el-color-picker-panel__footer .el-input {
+  width: 100%;
+}
+.mochi-color-popper .el-color-picker-panel__footer .el-input__inner {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* 下のボタン（右寄せ。入りきらなければ折り返す） */
+.mochi-color-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+}
+.mochi-color-actions .el-button + .el-button {
+  margin-left: 0;
+}

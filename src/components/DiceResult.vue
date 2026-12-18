@@ -235,28 +235,44 @@
 
 <style>
 /* 集計とロールの一覧のまとまり。見出しの帯の右にコピーのボタンを置く */
+/* 集計と一覧のまとまり。見出しは設定のタブの「出力」「見た目」と同じ書き方にし、中身だけを薄い枠で囲む */
 .dice-result__block {
-  overflow: hidden;
-  border: 1px solid var(--el-border-color-lighter);
-  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .dice-result__block-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 6px 12px;
-  padding: 6px 8px 6px 12px;
-  background-color: var(--el-fill-color-light);
-  border-bottom: 1px solid var(--el-border-color-lighter);
 }
+/* 見出しの右に、ボタンまで線を引く */
 .dice-result__block-title {
-  font-size: 13px;
+  display: flex;
+  /* 狭い画面では見出しを折り返さず、ボタンを次の行に送る */
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
   font-weight: 700;
-  color: var(--el-text-color-primary);
+  color: var(--mochi-ink);
+}
+.dice-result__block-title::after {
+  content: '';
+  flex: 1;
+  min-width: 16px;
+  border-top: 1px solid var(--el-border-color-lighter);
+}
+.dice-result__table-wrap,
+.dice-result__rolls,
+.dice-result__empty {
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 6px;
 }
 .dice-result__count {
-  margin-left: 8px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--el-text-color-secondary);
 }

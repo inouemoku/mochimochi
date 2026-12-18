@@ -5,14 +5,14 @@
     <div class="setting-section">
       <div class="setting-section__label">ヘッダー</div>
       <div class="setting-section__body">
-        <div class="header-setting__colors">
-          <label class="header-setting__color">背景（上）
+        <div class="setting-fields header-setting__colors">
+          <label class="setting-field">背景（上）
             <color-field v-model="headerColor1" label="ヘッダーの背景（上）" />
           </label>
-          <label class="header-setting__color">背景（下）
+          <label class="setting-field">背景（下）
             <color-field v-model="headerColor2" label="ヘッダーの背景（下）" />
           </label>
-          <label class="header-setting__color">文字
+          <label class="setting-field">文字
             <color-field v-model="linkColor" label="ヘッダーの文字" />
           </label>
         </div>
@@ -31,13 +31,6 @@
             <span v-if="dividerRows.length == 0" class="header-preview__empty">（ログ全文で見出しを追加すると、ここにリンクが並びます）</span>
           </div>
         </div>
-      </div>
-    </div>
-    <!-- 本文の見出し（「1日目」など）の文字色 -->
-    <div class="setting-section">
-      <div class="setting-section__label">本文の見出し</div>
-      <div class="setting-section__body inline-row">
-        <color-field v-model="dividerColor" label="本文の見出しの文字" />
       </div>
     </div>
   </div>
@@ -64,23 +57,18 @@
         type: String,
         default: ""
       },
-      initialDividerColor: {
-        type: String,
-        default: ""
-      },
       dividerRows: {
         type: Array,
         default: () => []
       }
     },
     // jump: 見本のリンクを押した（ログ全文のその見出しへ移る）
-    emits: ['changeHeaderColor1', 'changeHeaderColor2', 'changeLinkColor', 'changeDividerColor', 'changeTitle', 'jump'],
+    emits: ['changeHeaderColor1', 'changeHeaderColor2', 'changeLinkColor', 'changeTitle', 'jump'],
     data() {
       return {
         headerColor1: this.initialHeaderColor1,
         headerColor2: this.initialHeaderColor2,
         linkColor: this.initialLinkColor,
-        dividerColor: this.initialDividerColor,
         title: '',
       }
     },
@@ -90,7 +78,6 @@
         this.headerColor1 = val.header_color1;
         this.headerColor2 = val.header_color2;
         this.linkColor = val.link_color;
-        this.dividerColor = val.divider_color;
       },
     },
     watch: {
@@ -102,9 +89,6 @@
       },
       linkColor(val) {
         this.$emit('changeLinkColor', val);
-      },
-      dividerColor(val) {
-        this.$emit('changeDividerColor', val);
       },
       title(val) {
         this.$emit('changeTitle', val);
@@ -162,23 +146,8 @@
   opacity: 0.6;
   font-size: 12px;
 }
-/* 色の選択は見本の上に横並びにする（狭い画面では折り返す） */
+/* 色の選択は見本の上に横並びにする */
 .header-setting__colors {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  /* 左の見出し（行の高さ 32px）と高さをそろえる */
-  min-height: 32px;
   margin-bottom: 8px;
-}
-.header-setting__color {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  font-size: 12px;
-  color: var(--el-text-color-regular);
-  white-space: nowrap;
 }
 </style>

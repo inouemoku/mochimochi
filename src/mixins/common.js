@@ -9,6 +9,9 @@ export default {
         '#00ced1',
         '#1e90ff',
         '#c71585',
+        '#ffffff',
+        '#808080',
+        '#000000',
       ],
       systems: [
         { key: 'coc6', prefix: '【CoC】', name: 'クトゥルフ神話TRPG(6版)', diceText: 'Cthulhu',

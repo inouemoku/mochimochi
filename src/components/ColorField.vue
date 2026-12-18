@@ -5,8 +5,8 @@
     v-model:visible="visible"
     trigger="click"
     placement="bottom-start"
-    :width="340"
-    popper-class="color-field__popper"
+    :width="264"
+    popper-class="color-field__popper mochi-color-popper"
   >
     <template #reference>
       <button type="button" :class="['color-field', `color-field--${size}`]" :aria-label="label" :title="label">
@@ -15,8 +15,16 @@
     </template>
     <!-- 色コードの入力欄は Enter を押すまで色を変えないため、入力のたびに色コードとして読めるか調べて反映する -->
     <div @input="handleInput">
+      <!-- 何の色かと、元の色（押すと戻す）・今の色の見本 -->
+      <div class="mochi-color-head">
+        <span class="mochi-color-head__title">{{ label }}</span>
+        <span class="mochi-color-compare">
+          <button type="button" class="mochi-color-compare__before" :style="{ backgroundColor: originalColor }" title="元の色に戻す" aria-label="元の色に戻す" @click="draft = originalColor"></button>
+          <span :style="{ backgroundColor: draft }" title="選んでいる色"></span>
+        </span>
+      </div>
       <el-color-picker-panel v-if="visible" v-model="draft" :predefine="predefineColors" :border="false" />
-      <div class="color-field__footer">
+      <div class="mochi-color-actions">
         <el-button size="small" @click="cancel">キャンセル</el-button>
         <el-button size="small" type="primary" @click="confirm">OK</el-button>
       </div>
@@ -55,6 +63,8 @@
         visible: false,
         // 色選択パネルで選んでいる色
         draft: '',
+        // 開く前の色（元の色の見本に出す）
+        originalColor: '',
       }
     },
     created() {
@@ -89,6 +99,7 @@
         this.current = this.modelValue;
         this.confirmed = false;
         this.draft = this.modelValue;
+        this.originalColor = this.modelValue;
         this.active = true;
         document.addEventListener('keydown', this.handleKeydown);
         this.$emit('open');
@@ -157,14 +168,5 @@
   height: 100%;
   border: 1px solid var(--el-text-color-secondary);
   border-radius: 2px;
-}
-.color-field__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 8px;
-}
-.color-field__footer .el-button + .el-button {
-  margin-left: 0;
 }
 </style>

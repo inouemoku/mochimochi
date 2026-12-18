@@ -52,14 +52,21 @@
       virtual-triggering
       :virtual-ref="colorPopover.target"
       placement="bottom-start"
-      :width="340"
-      popper-class="speaker-color-popover"
+      :width="300"
+      popper-class="speaker-color-popover mochi-color-popper"
     >
       <!-- 選んでいる途中の色はクリックした行にすぐ反映する（色コードの入力欄は Enter を待たずに反映する） -->
       <div v-if="colorPopover.row" @input="handleColorInput">
-        <div class="small mb-2">「{{ colorPopover.row.name }}」の文字色</div>
+        <!-- 誰の色かと、元の色（押すと戻す）・今の色の見本 -->
+        <div class="mochi-color-head">
+          <span class="mochi-color-head__title">「{{ colorPopover.row.name }}」の文字色</span>
+          <span class="mochi-color-compare">
+            <button type="button" class="mochi-color-compare__before" :style="{ backgroundColor: colorPopover.before }" title="元の色に戻す" aria-label="元の色に戻す" @click="colorPopover.color = colorPopover.before"></button>
+            <span :style="{ backgroundColor: colorPopover.color }" title="選んでいる色"></span>
+          </span>
+        </div>
         <el-color-picker-panel v-model="colorPopover.color" :predefine="predefineColors" :border="false" />
-        <div class="mt-2 speaker-color-popover-buttons">
+        <div class="mochi-color-actions">
           <el-button size="small" @click="closeColorPopover">キャンセル</el-button>
           <el-button size="small" @click="applyColor(false)">この行だけ</el-button>
           <el-button size="small" type="primary" @click="applyColor(true)">この発言者のすべての行（{{ speakerRowCount }}行）</el-button>
@@ -123,7 +130,7 @@
         attractFrom: null,
         dogs: [],
         // 名前をクリックしたときの文字色の設定（target はクリックした名前の要素）
-        colorPopover: { visible: false, target: null, row: null, color: '' },
+        colorPopover: { visible: false, target: null, row: null, color: '', before: '' },
       }
     },
     emits: ['changeCcFoliaLog'],
@@ -210,7 +217,7 @@
         this.closeColorPopover();
         if (isSameName) return;
         this.colorBefore = row.color;
-        this.colorPopover = { visible: true, target: event.currentTarget, row, color: row.color };
+        this.colorPopover = { visible: true, target: event.currentTarget, row, color: row.color, before: row.color };
       },
       // 選んでいる途中の色を、色コードとして読めればクリックした行に反映する（履歴には記録しない）
       previewColor(value) {
@@ -375,13 +382,5 @@
 }
 .speaker-name:hover {
   text-decoration: underline;
-}
-.speaker-color-popover-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.speaker-color-popover-buttons .el-button + .el-button {
-  margin-left: 0;
 }
 </style>

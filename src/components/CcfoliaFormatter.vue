@@ -44,7 +44,7 @@
           </el-tooltip>
           <el-tooltip placement="bottom">
             <template #content>ヘッダーやタブなど全ての設定が反映されます。</template>
-            <el-button class="px-5 mochi-leaf-shape" @click="postCcfoliaLog" type="primary" :disabled="ccfoliaLog.rows.length <= 0">整形！</el-button>
+            <el-button class="px-5" @click="postCcfoliaLog" type="primary" :disabled="ccfoliaLog.rows.length <= 0">整形！</el-button>
           </el-tooltip>
         </div>
       </div>
@@ -74,9 +74,10 @@
             <div class="setting-pane">
               <div class="setting-pane__help">出力するタブと、ログの見た目を設定します。タイトルはヘッダーの見本の中で書き換えられます。<el-tooltip
                 effect="dark" placement="top-start" popper-class="setting-help-tooltip">
-                <template #content><ul class="setting-help-list"><li>チェックを外したタブは、出力にもログ全文にも出なくなります。</li><li>ヘッダーの背景は、上の色から下の色へのグラデーションになります。文字の色は、タイトルと見出しへのリンクに使われます。</li><li>タブの色は、見本の下でラインの色と背景色を選べます（メインは背景色のみ）。出力しないタブは出ません。</li><li>発言者の色を変えると、その発言者のすべての行の色が変わります。1行だけ変えたいときは、ログ全文で名前をクリックしてください。「本文の文字色」を設定しているときは、名前の色だけが変わります。</li><li>色の変更は Ctrl+Z（Mac は ⌘+Z）で元に戻せます。</li></ul></template>
+                <template #content><ul class="setting-help-list"><li>チェックを外したタブは、出力にもログ全文にも出なくなります。</li><li>ヘッダーの背景は、上の色から下の色へのグラデーションになります。文字の色は、タイトルと見出しへのリンクに使われます。</li><li>タブの色は、見本の右でラインの色と背景色を選べます（メインは背景色のみ）。出力しないタブは出ません。</li><li>発言者の色を変えると、その発言者のすべての行の色が変わります。1行だけ変えたいときは、ログ全文で名前をクリックしてください。本文の文字色を設定しているときは、名前の色だけが変わります。</li><li>色の変更は Ctrl+Z（Mac は ⌘+Z）で元に戻せます。</li></ul></template>
                 <el-button icon="QuestionFilled" link type="primary"></el-button>
               </el-tooltip></div>
+              <h3 class="setting-group">出力</h3>
               <output-setting
                 :ccfoliaLog="ccfoliaLog"
                 :initialSelectedOutputTabs="selectedOutputTabs"
@@ -84,17 +85,16 @@
                 @changeIsHideSecretDice="changeIsHideSecretDice"
                 @changeSelectedOutputTabs="changeSelectedOutputTabs"
               />
+              <h3 class="setting-group">見た目</h3>
               <header-setting
                 ref="headerSetting"
                 :initialHeaderColor1="ccfoliaLog.header_color1"
                 :initialHeaderColor2="ccfoliaLog.header_color2"
                 :initialLinkColor="ccfoliaLog.link_color"
-                :initialDividerColor="ccfoliaLog.divider_color"
                 :dividerRows="dividerRows"
                 @changeHeaderColor1="changeHeaderColor1"
                 @changeHeaderColor2="changeHeaderColor2"
                 @changeLinkColor="changeLinkColor"
-                @changeDividerColor="changeDividerColor"
                 @changeTitle="changeTitle"
                 @jump="(row) => $refs.logEditor.scrollToRow(row)"
               />
@@ -103,6 +103,8 @@
                 :selectedOutputTabs="selectedOutputTabs"
                 :isChangeDefaultBodyColor="ccfoliaLog.is_change_default_body_color"
                 :defaultBodyColor="ccfoliaLog.default_body_color"
+                :dividerColor="ccfoliaLog.divider_color"
+                @changeDividerColor="changeDividerColor"
                 @changeIsChangeDefaultBodyColor="changeIsChangeDefaultBodyColor"
                 @changeDefaultBodyColor="changeDefaultBodyColor"
               />
@@ -557,6 +559,39 @@
   align-items: center;
   font-size: 13px;
   color: var(--el-text-color-secondary);
+}
+/* 設定の大きなまとまり（出力・見た目）の見出し。上に線を引いて区切る */
+.setting-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 -4px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--mochi-ink);
+}
+.setting-group::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--el-border-color-lighter);
+}
+/* 色の選択などを、小さな名前を添えて横に並べる（狭い画面では折り返す） */
+.setting-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  /* 左の見出し（行の高さ 32px）と高さをそろえる */
+  min-height: 32px;
+}
+.setting-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--el-text-color-regular);
+  white-space: nowrap;
 }
 /* 設定のまとまり。左に同じ幅の見出しを置き、右に中身を置く */
 .setting-section {

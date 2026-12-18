@@ -4,6 +4,7 @@ import { Close, Delete, FolderOpened, QuestionFilled } from '@element-plus/icons
 import 'bootstrap/dist/css/bootstrap.css';
 import './styles/theme.css';
 import './styles/log-row.css';
+import './styles/color-panel.css';
 
 // Element Plus のコンポーネントは unplugin-vue-components が使う分だけ自動で読み込む（vite.config.js）
 const app = createApp(App);

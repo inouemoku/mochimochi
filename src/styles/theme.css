@@ -44,7 +44,12 @@ a:hover {
   color: var(--el-color-primary-dark-2);
 }
 
-/* 葉っぱの形（向かい合う角だけを丸める）。主な操作のボタンに使う */
-.mochi-leaf-shape {
+/* 葉っぱの形（向かい合う角だけを丸める）。塗りつぶしの緑のボタン（主な操作）はすべてこの形にする。
+   枠だけのボタン・文字だけのボタンには付けない */
+.el-button.el-button--primary:not(.is-plain):not(.is-link):not(.is-text) {
   border-radius: 4px 16px 4px 16px;
+}
+/* 小さいボタン（高さ 24px）は丸みを控えめにする */
+.el-button.el-button--primary.el-button--small:not(.is-plain):not(.is-link):not(.is-text) {
+  border-radius: 3px 12px 3px 12px;
 }

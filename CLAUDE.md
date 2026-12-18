@@ -67,8 +67,9 @@ yarn test:update                # スナップショットを更新
 - `src/classes/dice_summary.js` — ダイス結果の集計（発言者ごと・結果ごとの回数、成功率、コピー用のテキスト、ロールの本文からの技能名の取り出し）
 - `src/mixins/analyze.js` — ココフォリアのログ HTML の解析、ダイス結果の判定
 - `src/mixins/common.js` — 共通定数（色のプリセット、対応 TRPG システムとダイス判定の定義）
-- `src/styles/theme.css` — 画面の配色（favicon のふくろうに合わせた緑）。Element Plus の色は CSS 変数で上書きしているため、コンポーネントの CSS にも色を直接書かず `var(--el-color-primary)` などを使う
+- `src/styles/theme.css` — 画面の配色（favicon のふくろうに合わせた緑）。Element Plus の色は CSS 変数で上書きしているため、コンポーネントの CSS にも色を直接書かず `var(--el-color-primary)` などを使う。塗りつぶしの緑のボタン（`type="primary"`）は、ここで葉っぱの形（向かい合う角だけ丸める）にしている
 - `src/styles/log-row.css` — ログの 1 行の見た目（ログ全文と、ログの追加のダイアログで共通）
+- `src/styles/color-panel.css` — 色の選択のパネルの見た目（ColorField と、ログ全文の名前の色の選択で共通。el-popover の popper-class に `mochi-color-popper` を付けて使う）
 - `public/` — そのまま docs/ にコピーされる静的ファイル（favicon、OGP 画像）
 - `vite.config.js` — ビルド（出力先 docs/、相対パス）とテストの設定
 - `docs/` — **ビルド成果物**。GitHub Pages の公開元

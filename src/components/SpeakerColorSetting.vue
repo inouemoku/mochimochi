@@ -4,10 +4,9 @@
       <div class="setting-section__label">発言者の色</div>
       <div class="setting-section__body">
         <div class="speaker-color-list">
-          <div v-for="speaker in speakers" :key="speaker.name" class="inline-row">
+          <div v-for="speaker in speakers" :key="speaker.name" class="speaker-color-item">
             <!-- 選んでいる途中の色はその発言者の行にすぐ反映し、OK で履歴に記録、キャンセルで元の色に戻す -->
             <color-field
-              class="mr-2"
               :label="`${speaker.name}の色`"
               :model-value="speaker.color"
               @open="startEdit(speaker.name)"
@@ -15,9 +14,9 @@
               @change="commitColor"
               @cancel="cancelEdit"
             />
-            <span class="small" :style="{ color: speaker.color }">{{ speaker.name || '（名前なし）' }}</span>
+            <span class="speaker-color-name" :style="{ color: speaker.color }" :title="speaker.name">{{ speaker.name || '（名前なし）' }}</span>
             <!-- ログの途中で色を変えていたときは、ほかの色も小さく出す -->
-            <span v-if="speaker.colors.length > 1" class="ml-1 inline-row">
+            <span v-if="speaker.colors.length > 1" class="inline-row">
               <span
                 v-for="other in speaker.colors.slice(1)"
                 :key="other.color"
@@ -96,7 +95,20 @@
 .speaker-color-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 6px 12px;
+  gap: 6px 16px;
+}
+/* 色の見本と名前を並べる。長い名前は省略する */
+.speaker-color-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.speaker-color-name {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .speaker-color-swatch {
   display: inline-block;
