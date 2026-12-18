@@ -133,6 +133,34 @@ export default class CcfoliaLog {
 
   set rows(value) { this._rows = value; }
 
+  /**
+   * 発言者ごとの文字色（ログに出てくる順）。色は行数の多い順に並べ、先頭を発言者の色とする
+   * @returns {{name: string, color: string, colors: {color: string, count: number}[], count: number}[]}
+   */
+  speakers() {
+    const map = new Map();
+    for (const row of this._rows) {
+      if (row.is_divider) continue;
+      if (!map.has(row.name)) map.set(row.name, new Map());
+      const counts = map.get(row.name);
+      const color = (row.color ?? '').toLowerCase();
+      counts.set(color, (counts.get(color) ?? 0) + 1);
+    }
+    return [...map].map(([name, counts]) => {
+      const colors = [...counts].map(([color, count]) => ({ color, count })).sort((a, b) => b.count - a.count);
+      return { name, color: colors[0].color, colors, count: colors.reduce((sum, x) => sum + x.count, 0) };
+    });
+  }
+
+  /**
+   * 発言者の行（見出しを除く）
+   * @param {string} name 発言者の名前
+   * @returns {LogRow[]}
+   */
+  rowsOfSpeaker(name) {
+    return this._rows.filter(x => !x.is_divider && x.name === name);
+  }
+
 
   format(selectedOutputTabs, isHideSecretDice) {
     const dividers = this.rows.filter(x => x.is_divider);

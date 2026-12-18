@@ -5,7 +5,7 @@
         <span>ログ全文  <el-tooltip
           effect="dark"  placement="top-start">
           <el-button icon="QuestionFilled" link type="primary"></el-button>
-          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。<br/>Ctrl+Z（Mac は ⌘+Z）で操作を元に戻せます。やり直すときは Ctrl+Shift+Z（⌘+Shift+Z）を押します。</template>
+          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>名前をクリックすると文字色を変えられます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。<br/>Ctrl+Z（Mac は ⌘+Z）で操作を元に戻せます。やり直すときは Ctrl+Shift+Z（⌘+Shift+Z）を押します。</template>
         </el-tooltip>
         </span>
       </div>
@@ -23,7 +23,7 @@
             <button type="button" class="el-button el-button--small" @click="removeRow(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></svg></i>
             </button>
-            [{{row.tab_name}}] {{row.name}}： <span :style="bodyStyle" v-html="row.body" /><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light"><span class="el-tag__content">シークレットダイス</span></span>
+            [{{row.tab_name}}] <span class="speaker-name" title="クリックで文字色を変更" @click="openColorPopover($event, row)">{{row.name}}</span>： <span :style="bodyStyle" v-html="row.body" /><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light"><span class="el-tag__content">シークレットダイス</span></span>
           </div>
           <div v-if="row.is_divider">
             <el-row :gutter="5">
@@ -37,6 +37,24 @@
         </div>
       </template>
     </draggable>
+    <!-- 名前をクリックしたときに出す文字色の設定。行ごとに置くと重くなるため、1つだけ置いてクリックした名前の位置に出す -->
+    <el-popover
+      :visible="colorPopover.visible"
+      virtual-triggering
+      :virtual-ref="colorPopover.target"
+      placement="bottom-start"
+      :width="340"
+      popper-class="speaker-color-popover"
+    >
+      <div v-if="colorPopover.row">
+        <div class="small mb-2">「{{ colorPopover.row.name }}」の文字色</div>
+        <el-color-picker-panel v-model="colorPopover.color" :predefine="predefineColors" :border="false" />
+        <div class="mt-2 speaker-color-popover-buttons">
+          <el-button size="small" @click="applyColor(false)">この行だけ</el-button>
+          <el-button size="small" type="primary" @click="applyColor(true)">この発言者のすべての行（{{ speakerRowCount }}行）</el-button>
+        </div>
+      </div>
+    </el-popover>
   </el-card>
 </template>
 
@@ -49,7 +67,7 @@
   import common from "../mixins/common";
   import CcfoliaLog from '../classes/ccfolia_log';
   import LogRow from '../classes/log_row';
-  import EditHistory, { snapshotRows, rowsEntry, undoKeyLabel } from '../classes/edit_history';
+  import EditHistory, { snapshotRows, rowsEntry, changeRowsColor, undoKeyLabel } from '../classes/edit_history';
   import { ElMessage } from 'element-plus';
   import 'element-plus/es/components/message/style/css';
 
@@ -92,12 +110,22 @@
         ccfoliaLog: this.initialCcfoliaLog,
         attractFrom: null,
         dogs: [],
+        // 名前をクリックしたときの文字色の設定（target はクリックした名前の要素）
+        colorPopover: { visible: false, target: null, row: null, color: '' },
       }
     },
     emits: ['changeCcFoliaLog'],
     created() {
       // ドラッグ・見出しの入力を始める前の状態（画面に出さないため data に入れない）
       this.editBefore = null;
+    },
+    mounted() {
+      document.addEventListener('mousedown', this.closeColorPopoverOutside, true);
+      document.addEventListener('keydown', this.closeColorPopoverByEscape);
+    },
+    beforeUnmount() {
+      document.removeEventListener('mousedown', this.closeColorPopoverOutside, true);
+      document.removeEventListener('keydown', this.closeColorPopoverByEscape);
     },
     methods: {
       rowKey,
@@ -129,6 +157,37 @@
       resetSelection() {
         this.attractFrom = null;
         this.dogs = [];
+        this.closeColorPopover();
+      },
+      // 名前をクリックしたら文字色の設定を出す（同じ名前をもう一度クリックしたら閉じる）
+      openColorPopover(event, row) {
+        if (this.colorPopover.visible && this.colorPopover.target === event.currentTarget) {
+          this.closeColorPopover();
+          return;
+        }
+        this.colorPopover = { visible: true, target: event.currentTarget, row, color: row.color };
+      },
+      closeColorPopover() {
+        if (!this.colorPopover.visible) return;
+        this.colorPopover = { ...this.colorPopover, visible: false };
+      },
+      // 文字色の設定と名前以外の場所を押したら閉じる
+      closeColorPopoverOutside(event) {
+        if (!this.colorPopover.visible) return;
+        if (event.target.closest?.('.speaker-color-popover, .speaker-name')) return;
+        this.closeColorPopover();
+      },
+      closeColorPopoverByEscape(event) {
+        if (event.key === 'Escape') this.closeColorPopover();
+      },
+      // 選んだ色をクリックした行だけ、またはその発言者のすべての行に付ける
+      applyColor(isAllRows) {
+        const { row, color } = this.colorPopover;
+        if (!row || !color) return;
+        const rows = isAllRows ? this.ccfoliaLog.rowsOfSpeaker(row.name) : [row];
+        const entry = changeRowsColor(isAllRows ? '発言者の色の変更' : '文字色の変更', rows, color.toLowerCase());
+        if (entry) this.history.record(entry);
+        this.closeColorPopover();
       },
       // 行を追加
       addRow(index) {
@@ -204,6 +263,11 @@
       },
     },
     computed: {
+      // 文字色の設定を出している発言者の行数
+      speakerRowCount() {
+        const row = this.colorPopover.row;
+        return row ? this.ccfoliaLog.rowsOfSpeaker(row.name).length : 0;
+      },
       bodyStyle() {
         return this.ccfoliaLog.is_change_default_body_color
           ? { color: this.ccfoliaLog.default_body_color }
@@ -220,3 +284,20 @@
     },
   }
 </script>
+<style>
+/* 名前をクリックすると文字色を変えられる（行はドラッグ用の手のカーソルのため、名前だけ指のカーソルにする） */
+.speaker-name {
+  cursor: pointer;
+}
+.speaker-name:hover {
+  text-decoration: underline;
+}
+.speaker-color-popover-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.speaker-color-popover-buttons .el-button + .el-button {
+  margin-left: 0;
+}
+</style>

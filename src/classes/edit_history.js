@@ -54,7 +54,7 @@ export function undoKeyLabel() {
 
 /**
  * ログの行の並びと見出しの名前を記録する。行そのものは複製せず参照を持つ
- * （見出し以外の行は画面で書き換えないため）
+ * （見出し以外の行は中身を書き換えないため。文字色の変更は changeRowsColor で別に記録する）
  * @param {CcfoliaLog} ccfoliaLog
  */
 export function snapshotRows(ccfoliaLog) {
@@ -74,6 +74,27 @@ export function restoreRows(ccfoliaLog, snapshot) {
     row.body = body;
   });
   ccfoliaLog.rows = snapshot.rows.slice();
+}
+
+/**
+ * 行の文字色を変え、元に戻すための履歴を作る
+ * （snapshotRows は行の中身を覚えないため、変える前の色を行ごとに覚えておく）
+ * @param {string} label 操作の名前（「文字色の変更」など）
+ * @param {LogRow[]} rows 色を変える行
+ * @param {string} color 新しい色
+ * @returns {{label: string, undo: Function, redo: Function}|null} 色が変わる行が無ければ null
+ */
+export function changeRowsColor(label, rows, color) {
+  const targets = rows.filter(row => row.color !== color);
+  if (targets.length == 0) return null;
+  const before = targets.map(row => row.color);
+  const apply = () => targets.forEach(row => { row.color = color; });
+  apply();
+  return {
+    label,
+    undo: () => targets.forEach((row, i) => { row.color = before[i]; }),
+    redo: apply,
+  };
 }
 
 /**

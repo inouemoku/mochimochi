@@ -1,5 +1,5 @@
 // 元に戻す・やり直すための履歴のテスト
-import EditHistory, { snapshotRows, rowsEntry } from '../src/classes/edit_history';
+import EditHistory, { snapshotRows, rowsEntry, changeRowsColor } from '../src/classes/edit_history';
 import CcfoliaLog from '../src/classes/ccfolia_log';
 import LogRow from '../src/classes/log_row';
 
@@ -70,5 +70,57 @@ describe('EditHistory', () => {
     let count = 0;
     while (history.undo()) count++;
     expect(count).toBe(50);
+  });
+});
+
+describe('文字色の変更', () => {
+  function createColorLog() {
+    return CcfoliaLog.fromObject({
+      rows: [
+        LogRow.fromObject({ key: 0, is_divider: true, name: 'A', body: '見出し' }),
+        LogRow.fromObject({ name: 'A', body: 'a1', color: '#111111' }),
+        LogRow.fromObject({ name: 'B', body: 'b1', color: '#222222' }),
+        LogRow.fromObject({ name: 'A', body: 'a2', color: '#111111' }),
+        LogRow.fromObject({ name: 'A', body: 'a3', color: '#333333' }),
+      ],
+    });
+  }
+  const colors = (log) => log.rows.filter(x => !x.is_divider).map(x => x.color);
+
+  it('発言者ごとの色を、多い色から順にまとめる（見出しは数えない）', () => {
+    const log = createColorLog();
+    expect(log.speakers()).toEqual([
+      { name: 'A', color: '#111111', count: 3, colors: [{ color: '#111111', count: 2 }, { color: '#333333', count: 1 }] },
+      { name: 'B', color: '#222222', count: 1, colors: [{ color: '#222222', count: 1 }] },
+    ]);
+  });
+
+  it('発言者のすべての行の色を変え、元に戻せる', () => {
+    const log = createColorLog();
+    const history = new EditHistory();
+    history.record(changeRowsColor('発言者の色の変更', log.rowsOfSpeaker('A'), '#ff0000'));
+    expect(colors(log)).toEqual(['#ff0000', '#222222', '#ff0000', '#ff0000']);
+    expect(log.rows[0].color).toBeNull();
+
+    expect(history.undo()).toBe('発言者の色の変更');
+    expect(colors(log)).toEqual(['#111111', '#222222', '#111111', '#333333']);
+    expect(history.redo()).toBe('発言者の色の変更');
+    expect(colors(log)).toEqual(['#ff0000', '#222222', '#ff0000', '#ff0000']);
+  });
+
+  it('1 行だけ変えたあと行を削除しても、順に元に戻せる', () => {
+    const log = createColorLog();
+    const history = new EditHistory();
+    history.record(changeRowsColor('文字色の変更', [log.rows[1]], '#00ff00'));
+    edit(history, log, '行の削除', () => log.rows.splice(1, 1));
+    history.undo();
+    expect(colors(log)).toEqual(['#00ff00', '#222222', '#111111', '#333333']);
+    history.undo();
+    expect(colors(log)).toEqual(['#111111', '#222222', '#111111', '#333333']);
+  });
+
+  it('色が変わる行が無ければ記録しない', () => {
+    const log = createColorLog();
+    expect(changeRowsColor('文字色の変更', log.rowsOfSpeaker('B'), '#222222')).toBeNull();
   });
 });

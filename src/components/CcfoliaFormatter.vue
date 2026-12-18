@@ -36,6 +36,10 @@
           @changeIsChangeDefaultBodyColor="changeIsChangeDefaultBodyColor"
           @changeDefaultBodyColor="changeDefaultBodyColor"
         />
+        <speaker-color-setting
+          :ccfoliaLog="ccfoliaLog"
+          :history="history"
+        />
         <log-editor
           ref="logEditor"
           :history="history"
@@ -99,6 +103,7 @@
   import DiceResult from './DiceResult.vue';
   import HeaderSetting from './HeaderSetting.vue';
   import TabSetting from './TabSetting.vue';
+  import SpeakerColorSetting from './SpeakerColorSetting.vue';
   import LogEditor from './LogEditor.vue';
   import LogSeconds from './LogSeconds.vue';
   import Histories from './Histories.vue';
@@ -119,7 +124,7 @@
     name: "CcfoliaFormatter",
     mixins: [analyze, common],
     components: {
-      SystemForm, DiceResult, HeaderSetting, TabSetting, LogEditor, LogSeconds, Histories,
+      SystemForm, DiceResult, HeaderSetting, TabSetting, SpeakerColorSetting, LogEditor, LogSeconds, Histories,
         
     },
     data() {
