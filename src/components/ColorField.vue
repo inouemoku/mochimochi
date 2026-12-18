@@ -136,12 +136,12 @@
   justify-content: center;
   padding: 3px;
   background-color: #fff;
-  border: 1px solid #dcdfe6;
+  border: 1px solid var(--el-border-color);
   border-radius: 4px;
   cursor: pointer;
 }
 .color-field:hover {
-  border-color: #c0c4cc;
+  border-color: var(--el-border-color-darker);
 }
 .color-field--small {
   width: 24px;
@@ -155,7 +155,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border: 1px solid #909399;
+  border: 1px solid var(--el-text-color-secondary);
   border-radius: 2px;
 }
 .color-field__footer {

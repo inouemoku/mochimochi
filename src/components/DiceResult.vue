@@ -179,7 +179,7 @@
 <style>
 .dice-result__rate {
   padding: 6px 10px !important;
-  color: #606266;
+  color: var(--el-text-color-regular);
 }
 .dice-result__list-header {
   display: flex;
@@ -196,16 +196,16 @@
 .dice-result__table td {
   padding: 0;
   text-align: center;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--el-border-color-lighter);
   white-space: nowrap;
 }
 .dice-result__table thead th {
   font-weight: normal;
-  color: #909399;
+  color: var(--el-text-color-secondary);
 }
 .dice-result__table tfoot th,
 .dice-result__table tfoot td {
-  border-top: 2px solid #dcdfe6;
+  border-top: 2px solid var(--el-border-color);
   border-bottom: none;
 }
 .dice-result__table th.dice-result__name,
@@ -226,21 +226,22 @@
   cursor: pointer;
 }
 .dice-result__cell:hover:not(:disabled) {
-  background-color: #ecf5ff;
+  background-color: var(--el-color-primary-light-9);
 }
 .dice-result__cell.is-selected {
   color: #fff;
-  background-color: #409eff;
+  background-color: var(--el-color-primary);
 }
 .dice-result__cell.is-zero {
-  color: #c0c4cc;
+  color: var(--el-text-color-placeholder);
   cursor: default;
 }
+/* 良い結果（決定的成功など）は青、悪い結果は赤にする。画面の主色（緑）とは分け、ダイスの結果だと分かるようにする */
 .dice-result__table .is-good {
   color: #409eff;
 }
 .dice-result__table .is-bad {
-  color: #f56c6c;
+  color: var(--el-color-danger);
 }
 .dice-result__table tbody .is-good,
 .dice-result__table tfoot .is-good {
@@ -249,5 +250,12 @@
 .dice-result__table tbody .is-bad,
 .dice-result__table tfoot .is-bad {
   background-color: #fef6f6;
+}
+/* 良い結果・悪い結果の列で選んだマスは、列の色で塗る（緑で塗ると別の結果に見えるため） */
+.dice-result__table .is-good .dice-result__cell.is-selected {
+  background-color: #409eff;
+}
+.dice-result__table .is-bad .dice-result__cell.is-selected {
+  background-color: var(--el-color-danger);
 }
 </style>

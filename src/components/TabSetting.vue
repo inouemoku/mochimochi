@@ -91,7 +91,7 @@
   font-size: 13px;
   border-left: 2px solid transparent;
   /* 背景が白いタブ（メインなど）も見本の範囲がわかるよう、薄い枠を付ける */
-  box-shadow: 0 0 0 1px #ebeef5;
+  box-shadow: 0 0 0 1px var(--el-border-color-lighter);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -99,6 +99,6 @@
 .tab-color-label {
   margin-left: 2px;
   font-size: 12px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
 }
 </style>

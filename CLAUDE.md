@@ -67,6 +67,7 @@ yarn test:update                # スナップショットを更新
 - `src/classes/dice_summary.js` — ダイス結果の集計（発言者ごと・結果ごとの回数、成功率、コピー用のテキスト、ロールの本文からの技能名の取り出し）
 - `src/mixins/analyze.js` — ココフォリアのログ HTML の解析、ダイス結果の判定
 - `src/mixins/common.js` — 共通定数（色のプリセット、対応 TRPG システムとダイス判定の定義）
+- `src/styles/theme.css` — 画面の配色（favicon のふくろうに合わせた緑）。Element Plus の色は CSS 変数で上書きしているため、コンポーネントの CSS にも色を直接書かず `var(--el-color-primary)` などを使う
 - `public/` — そのまま docs/ にコピーされる静的ファイル（favicon、OGP 画像）
 - `vite.config.js` — ビルド（出力先 docs/、相対パス）とテストの設定
 - `docs/` — **ビルド成果物**。GitHub Pages の公開元

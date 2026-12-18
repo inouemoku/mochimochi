@@ -158,7 +158,7 @@
   gap: 4px;
   margin: 0;
   font-size: 12px;
-  color: #606266;
+  color: var(--el-text-color-regular);
   white-space: nowrap;
 }
 </style>

@@ -180,7 +180,7 @@
   display: flex;
   flex-direction: column;
   background-color: #fff;
-  border-left: 1px solid #dcdfe6;
+  border-left: 1px solid var(--el-border-color);
   box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
 }
 .log-preview__resizer {
@@ -200,7 +200,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 12px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--el-border-color-lighter);
 }
 .log-preview__frame {
   flex: 1;

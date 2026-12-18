@@ -104,6 +104,6 @@
   height: 10px;
   margin-right: 2px;
   border-radius: 50%;
-  border: 1px solid #dcdfe6;
+  border: 1px solid var(--el-border-color);
 }
 </style>

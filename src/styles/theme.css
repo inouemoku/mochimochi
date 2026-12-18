@@ -1,0 +1,50 @@
+/* MochiMochi の配色。favicon のふくろう（緑の体・クリーム色の顔・頭の葉っぱ）に合わせる。
+   Element Plus の色は :root の CSS 変数で決まるため、ここで上書きする
+   （Element Plus の CSS はコンポーネントごとにあとから読み込まれるので、:root:root で詳細度を上げて勝たせる） */
+:root:root {
+  /* 主色（ボタン・チェックボックス・タブなど）。ふくろうの体の緑を、白い文字が読める濃さ（コントラスト 4.5 以上）にした */
+  --el-color-primary: #557a55;
+  --el-color-primary-light-3: #88a288;
+  --el-color-primary-light-5: #aabdaa;
+  --el-color-primary-light-7: #ccd7cc;
+  --el-color-primary-light-8: #dde4dd;
+  --el-color-primary-light-9: #eef2ee;
+  --el-color-primary-dark-2: #446244;
+
+  /* 罫線と塗り。Element Plus の青みのある灰色を、緑がかった灰色にする */
+  --el-border-color: #d9dfd3;
+  --el-border-color-light: #e2e7dc;
+  --el-border-color-lighter: #e9ede4;
+  --el-border-color-extra-light: #f1f4ec;
+  --el-border-color-dark: #d1d8ca;
+  --el-border-color-darker: #c9d1c2;
+  --el-fill-color: #eef2e9;
+  --el-fill-color-light: #f3f6ef;
+  --el-fill-color-lighter: #f9faf7;
+  --el-fill-color-extra-light: #fbfcf9;
+  --el-fill-color-dark: #e9ede4;
+  --el-fill-color-darker: #e3e8dd;
+  --el-bg-color-page: #f6f7f0;
+
+  /* MochiMochi 独自の色 */
+  --mochi-bg: #f6f7f0;       /* ページの背景（ふくろうの顔のクリーム色に寄せた淡い色） */
+  --mochi-ink: #3d5a3e;      /* 見出しの文字（濃い緑） */
+  --mochi-leaf: #7fae4e;     /* 差し色（頭の葉っぱの黄緑）。文字には使わない */
+}
+
+body {
+  background-color: var(--mochi-bg);
+}
+
+/* Bootstrap のリンクの青を主色にする */
+a {
+  color: var(--el-color-primary);
+}
+a:hover {
+  color: var(--el-color-primary-dark-2);
+}
+
+/* 葉っぱの形（向かい合う角だけを丸める）。主な操作のボタンに使う */
+.mochi-leaf-shape {
+  border-radius: 4px 16px 4px 16px;
+}

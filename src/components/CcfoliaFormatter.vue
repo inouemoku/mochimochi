@@ -32,7 +32,7 @@
           >プレビュー</el-button>
           <el-tooltip placement="bottom">
             <template #content>タブとシークレットダイスの設定だけ反映されます。</template>
-            <el-dropdown @click="postOriginalCcfoliaLog" @command="postOriginalCcfoliaLogConvert" split-button type="warning" :disabled="ccfoliaLog.rows.length <= 0">
+            <el-dropdown @click="postOriginalCcfoliaLog" @command="postOriginalCcfoliaLogConvert" split-button :disabled="ccfoliaLog.rows.length <= 0">
               整形しないでダウンロード
               <template #dropdown>
                 <el-dropdown-menu>
@@ -44,14 +44,15 @@
           </el-tooltip>
           <el-tooltip placement="bottom">
             <template #content>ヘッダーやタブなど全ての設定が反映されます。</template>
-            <el-button class="px-5" @click="postCcfoliaLog" type="primary" :disabled="ccfoliaLog.rows.length <= 0">整形！</el-button>
+            <el-button class="px-5 mochi-leaf-shape" @click="postCcfoliaLog" type="primary" :disabled="ccfoliaLog.rows.length <= 0">整形！</el-button>
           </el-tooltip>
         </div>
       </div>
-      <!-- 最初のファイルは大きな欄で読み込む（読み込んだ後は上の「ログを追加」を使う） -->
-      <el-form-item v-if="ccfoliaLog.rows.length == 0" prop="file">
+      <!-- 最初のファイルは大きな欄で読み込む（読み込んだ後は上の「ログを追加」を使う）。
+           el-upload を使うが、ファイルはブラウザの中で読むだけで送信しない（auto-upload なし）ため、アップロードの見た目にしない -->
+      <el-form-item v-if="ccfoliaLog.rows.length == 0" prop="file" class="mochi-open">
         <el-upload
-          style="width:360px"
+          class="mochi-open__area"
           drag
           action=""
           accept=".html,.htm"
@@ -59,8 +60,11 @@
           :on-change="handleChangeFile"
           :file-list="fileList"
           >
-          <el-icon class="el-icon--upload"><upload-filled /></el-icon>
-          <div class="el-upload__text">Drop file here or <em>click to upload</em></div>
+          <el-icon class="el-icon--upload mochi-open__icon"><folder-opened /></el-icon>
+          <div class="el-upload__text">ココフォリアのログ（.html）をここにドロップ<br>または <em>クリックしてファイルを選ぶ</em></div>
+          <template #tip>
+            <div class="el-upload__tip mochi-open__tip">ログはこのブラウザの中だけで読み込み、どこにも送信しません</div>
+          </template>
         </el-upload>
       </el-form-item>
       <div v-show="ccfoliaLog.rows.length > 0">
@@ -481,6 +485,26 @@
 
 <style>
 /* 画面の上に残す操作のバー */
+/* 最初のファイルを読み込む欄。画面の中央に置く */
+.mochi-open .el-form-item__content {
+  justify-content: center;
+}
+.mochi-open__area {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 24px;
+}
+.mochi-open__area .el-upload-dragger {
+  padding: 48px 16px;
+  border-width: 2px;
+}
+/* アイコンはふくろうの頭の葉っぱの色にする */
+.el-upload-dragger .mochi-open__icon {
+  color: var(--mochi-leaf);
+}
+.mochi-open__tip {
+  text-align: center;
+}
 .mochi-toolbar {
   position: sticky;
   top: 0;
@@ -491,8 +515,8 @@
   gap: 8px 12px;
   margin-bottom: 16px;
   padding: 10px 0;
-  background-color: #fff;
-  border-bottom: 1px solid #ebeef5;
+  background-color: var(--mochi-bg);
+  border-bottom: 1px solid var(--el-border-color-lighter);
 }
 .mochi-toolbar .el-form-item {
   margin-bottom: 0;
@@ -504,7 +528,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
-  color: #606266;
+  color: var(--el-text-color-regular);
 }
 .mochi-toolbar__actions {
   display: flex;
@@ -540,7 +564,7 @@
   display: flex;
   align-items: center;
   font-size: 13px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
 }
 /* 設定のまとまり。左に同じ幅の見出しを置き、右に中身を置く */
 .setting-section {
@@ -552,7 +576,7 @@
   flex: 0 0 120px;
   font-size: 13px;
   line-height: 32px;
-  color: #606266;
+  color: var(--el-text-color-regular);
 }
 .setting-section__body {
   flex: 1;
@@ -585,9 +609,9 @@
 }
 .sortable-chosen {
             opacity: 0.7;
-            background-color:#dcdcdc;
+            background-color: var(--el-color-primary-light-8);
         }
         .sortable-ghost {
-            background-color:#dcdcdc;
+            background-color: var(--el-color-primary-light-8);
         }
 </style>
