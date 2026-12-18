@@ -90,6 +90,13 @@
     </el-form>
     <el-divider></el-divider>
     <histories></histories>
+    <log-preview
+      v-model:visible="previewVisible"
+      :available="ccfoliaLog.rows.length > 0"
+      :ccfoliaLog="ccfoliaLog"
+      :selectedOutputTabs="selectedOutputTabs"
+      :isHideSecretDice="isHideSecretDice"
+    />
   </div>
 </template>
 
@@ -107,6 +114,7 @@
   import LogEditor from './LogEditor.vue';
   import LogSeconds from './LogSeconds.vue';
   import Histories from './Histories.vue';
+  import LogPreview from './LogPreview.vue';
   import CcfoliaLog from '../classes/ccfolia_log';
   import analyze from '../mixins/analyze';
   import common from '../mixins/common';
@@ -124,7 +132,7 @@
     name: "CcfoliaFormatter",
     mixins: [analyze, common],
     components: {
-      SystemForm, DiceResult, HeaderSetting, TabSetting, SpeakerColorSetting, LogEditor, LogSeconds, Histories,
+      SystemForm, DiceResult, HeaderSetting, TabSetting, SpeakerColorSetting, LogEditor, LogSeconds, Histories, LogPreview,
         
     },
     data() {
@@ -145,6 +153,8 @@
         visibleSecondsDialog: false,
         fileList: [],
         title: '',
+        // 整形結果のプレビューを開いているか
+        previewVisible: false,
       }
     },
     props: {

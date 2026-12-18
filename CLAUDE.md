@@ -58,7 +58,7 @@ yarn test:update                # スナップショットを更新
 - `src/main.js` — エントリポイント（使うアイコンの登録）
 - `src/App.vue` — ページの外枠（`el-config-provider` で Element Plus の日本語ロケールを設定）
 - `src/components/CcfoliaFormatter.vue` — メイン画面。他のコンポーネントをまとめる
-  - `SystemForm` / `HeaderSetting` / `TabSetting` / `SpeakerColorSetting` / `LogEditor` / `LogSeconds` / `DiceResult` / `Histories`
+  - `SystemForm` / `HeaderSetting` / `TabSetting` / `SpeakerColorSetting` / `LogEditor` / `LogSeconds` / `DiceResult` / `Histories` / `LogPreview`（整形結果を iframe で表示する）
 - `src/classes/ccfolia_log.js` — ログ全体を表すクラス（設定値と出力 HTML の生成）
 - `src/classes/log_row.js` — ログ 1 行を表すクラス
 - `src/mixins/analyze.js` — ココフォリアのログ HTML の解析、ダイス結果の判定
