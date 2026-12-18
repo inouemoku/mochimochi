@@ -8,8 +8,9 @@
     </div>
     <div class="setting-section">
       <div class="setting-section__label">シークレットダイス</div>
-      <div class="setting-section__body">
+      <div class="setting-section__body setting-section__body--inline">
         <el-checkbox v-model="isHideSecretDice" label="結果を隠す"></el-checkbox>
+        <span class="setting-section__note">隠すと、結果の代わりに「シークレットダイス」と出力します</span>
       </div>
     </div>
   </div>

@@ -19,8 +19,15 @@
         <div class="header-preview" :style="{ background: `linear-gradient(${headerColor1},${headerColor2})`, color: linkColor }">
           <input v-model="title" class="header-preview__title" placeholder="タイトルを入力" title="クリックしてタイトルを書き換える" />
           <div class="header-preview__menu">
-            <!-- 文字を出すだけで状態を持たないため、位置を key にしてよい（見出しの key は重複することがある） -->
-            <span v-for="(dividerRow, index) in dividerRows" :key="index">{{ dividerRow.name }}</span>
+            <!-- 押すとログ全文のその見出しへ移る。状態を持たないため、位置を key にしてよい（見出しの key は重複することがある） -->
+            <button
+              v-for="(dividerRow, index) in dividerRows"
+              :key="index"
+              type="button"
+              class="header-preview__link"
+              :title="`ログ全文の「${dividerRow.body}」へ移動`"
+              @click="$emit('jump', dividerRow)"
+            >{{ dividerRow.name }}</button>
             <span v-if="dividerRows.length == 0" class="header-preview__empty">（ログ全文で見出しを追加すると、ここにリンクが並びます）</span>
           </div>
         </div>
@@ -66,7 +73,8 @@
         default: () => []
       }
     },
-    emits: ['changeHeaderColor1', 'changeHeaderColor2', 'changeLinkColor', 'changeDividerColor', 'changeTitle'],
+    // jump: 見本のリンクを押した（ログ全文のその見出しへ移る）
+    emits: ['changeHeaderColor1', 'changeHeaderColor2', 'changeLinkColor', 'changeDividerColor', 'changeTitle', 'jump'],
     data() {
       return {
         headerColor1: this.initialHeaderColor1,
@@ -137,6 +145,18 @@
   gap: 4px 12px;
   padding: 4px 14px 0;
   font-size: 14px;
+}
+.header-preview__link {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.header-preview__link:hover,
+.header-preview__link:focus-visible {
+  text-decoration: underline;
 }
 .header-preview__empty {
   opacity: 0.6;

@@ -1,22 +1,38 @@
 // ダイス結果の集計（発言者ごと・結果の種類ごとの回数と成功率）
+import { DICE_RESULT } from './log_row';
+
+// 成功・失敗の判定が付かないロール（1D100 など）の結果の種類。表では最後の列にし、成功率には含めない
+export const OTHER_RESULT = { key: 'other', name: 'その他' };
 
 /**
- * 判定の付いたロールを 1 回ずつ取り出す。繰り返しロール（x5 CCB<=50 など）は 1 回ずつに分ける
+ * 表の列にする結果の種類（システムの結果の種類の後ろに「その他」を足す）
+ * @param {{key: string, name: string}[]} diceResults システムの結果の種類（common.js の diceResults）
+ * @returns {{key: string, name: string}[]}
+ */
+export function resultColumns(diceResults) {
+  return [...(diceResults ?? []), OTHER_RESULT];
+}
+
+/**
+ * ダイスのロールを 1 回ずつ取り出す。繰り返しロール（x5 CCB<=50 など）は 1 回ずつに分ける。
+ * 成功・失敗の判定が付かないロール（「(1D100) ＞ 62」など）は「その他」にする
  * @param {LogRow[]} rows ログの行
  * @param {string[]} tabNames 対象のタブ（メイン・情報・雑談は日本語の名前）
- * @returns {{row: LogRow, name: string, resultKey: string, isSuccess: boolean, body: string}[]}
+ * @returns {{row: LogRow, name: string, resultKey: string, isJudged: boolean, isSuccess: boolean, body: string}[]}
  */
 export function diceRolls(rows, tabNames) {
   return rows
     .filter(row => !row.is_divider && tabNames.includes(row.replaced_tab_name))
     .flatMap(row => row.diceResultEntries()
-      .filter(entry => entry.dice_type)
+      .filter(entry => entry.dice_type || DICE_RESULT.test(entry.body))
       .map(entry => ({
         row,
         name: row.name,
-        resultKey: entry.dice_type.resultKey,
+        resultKey: entry.dice_type?.resultKey ?? OTHER_RESULT.key,
+        // 成功・失敗の判定が付いているか（成功率はこのロールだけで数える）
+        isJudged: !!entry.dice_type,
         // 成功系かどうかは、システムのダイス判定の定義（common.js の diceTypes）の class で決める
-        isSuccess: entry.dice_type.class === 'success',
+        isSuccess: entry.dice_type?.class === 'success',
         body: entry.body,
       })));
 }
@@ -25,13 +41,15 @@ export function diceRolls(rows, tabNames) {
  * 発言者ごと（ログに出てくる順）と全員の合計を集計する
  * @param {Object[]} rolls diceRolls の結果
  * @param {{key: string}[]} diceResults システムの結果の種類（表の列）
- * @returns {{speakers: Object[], total: Object}} それぞれ { name, counts: {結果のキー: 回数}, total, success }
+ * @returns {{speakers: Object[], total: Object}} それぞれ { name, counts: {結果のキー: 回数}, total, judged, success }
+ *   （total はすべてのロール、judged は成功・失敗の判定が付いたロールの回数）
  */
 export function summarizeDice(rolls, diceResults) {
-  const empty = (name) => ({ name, counts: Object.fromEntries(diceResults.map(r => [r.key, 0])), total: 0, success: 0 });
+  const empty = (name) => ({ name, counts: Object.fromEntries(diceResults.map(r => [r.key, 0])), total: 0, judged: 0, success: 0 });
   const add = (summary, roll) => {
     summary.counts[roll.resultKey] = (summary.counts[roll.resultKey] ?? 0) + 1;
     summary.total++;
+    if (roll.isJudged) summary.judged++;
     if (roll.isSuccess) summary.success++;
   };
   const speakers = new Map();
@@ -45,12 +63,12 @@ export function summarizeDice(rolls, diceResults) {
 }
 
 /**
- * 成功率（判定の付いたロールのうち、class が success のものの割合）。ロールが無ければ null
- * @param {{total: number, success: number}} summary
+ * 成功率（判定の付いたロールのうち、class が success のものの割合。「その他」は含めない）。判定の付いたロールが無ければ null
+ * @param {{judged: number, success: number}} summary
  * @returns {number|null} 0〜100 の整数
  */
 export function successRate(summary) {
-  return summary.total > 0 ? Math.round(summary.success / summary.total * 100) : null;
+  return summary.judged > 0 ? Math.round(summary.success / summary.judged * 100) : null;
 }
 
 /**
@@ -94,6 +112,35 @@ export function skillName(body) {
   if (REPEAT_PREFIX.test(tokens[0])) tokens.shift();
   const skill = tokens.slice(1).join(' ');
   return skill.replace(SKILL_BRACKETS, '$1');
+}
+
+/**
+ * ロールの本文を 1 行の文字にする（HTML と改行を外す）
+ * @param {{body: string}} roll diceRolls の結果の 1 つ
+ * @returns {string}
+ */
+export function rollBodyText(roll) {
+  // DOMParser で読んだ文書は画像の読み込みなどをしないため、本文の HTML を安全に文字にできる
+  const doc = new DOMParser().parseFromString(roll.body.replace(/<br\s*\/?>/gi, ' '), 'text/html');
+  return doc.body.textContent.replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * 1 回のロールを、貼り付けて使う 1 行の「[タブ名] 名前：本文」にする
+ * @param {{row: LogRow, name: string, body: string}} roll diceRolls の結果の 1 つ
+ * @returns {string}
+ */
+export function rollText(roll) {
+  return `[${roll.row.tab_name}] ${roll.name}：${rollBodyText(roll)}`;
+}
+
+/**
+ * ロールの一覧を、貼り付けて使うテキストにする（rollText を 1 回 1 行で並べる）
+ * @param {{row: LogRow, name: string, body: string}[]} rolls diceRolls の結果
+ * @returns {string}
+ */
+export function rollsText(rolls) {
+  return rolls.map(rollText).join('\n');
 }
 
 /**

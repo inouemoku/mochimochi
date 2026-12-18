@@ -3,13 +3,21 @@
     <el-dialog title="ログの追加" v-model="visible" width="80%" :close-on-click-modal="false" top="10vh">
       <div style="height:60vh; overflow-y:scroll;">
         <div v-for="(row, index) in ccfoliaLog.rows" :key="index" class="my-1">
-          <div v-if="!row.is_divider" :style="`color:${row.color};background-color:${backgroundColor(index)}`">
+          <div v-if="!row.is_divider" :style="`color:${row.color};background-color:${backgroundColor(index)}`" class="log-row">
             <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
                  el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
+            <div class="log-row__actions">
             <button type="button" :class="['el-button', 'el-button--small', addButtonClass(index)]" @click="select(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64h64v192h-64zm0 576h64v192h-64zM160 480v-64h192v64zm576 0v-64h192v64zM249.856 199.04l45.248-45.184L430.848 289.6 385.6 334.848 249.856 199.104zM657.152 606.4l45.248-45.248 135.744 135.744-45.248 45.248zM114.048 923.2 68.8 877.952l316.8-316.8 45.248 45.248zM702.4 334.848 657.152 289.6l135.744-135.744 45.248 45.248z"/></svg></i>
             </button>
-            [{{row.tab_name}}] {{row.name}}： <span v-html="row.body" /><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light"><span class="el-tag__content">シークレットダイス</span></span>
+            </div>
+            <div class="log-row__content">
+              <div class="log-row__meta">
+                <span class="log-row__tab" :title="`タブ: ${row.tab_name}`">{{ row.replaced_tab_name }}</span>
+                <span class="log-row__name">{{ row.name }}</span>
+              </div>
+              <div class="log-row__body"><span v-html="row.body"></span><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light log-row__secret"><span class="el-tag__content">シークレットダイス</span></span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -77,7 +85,7 @@
       // 行の背景色を返す
       backgroundColor(index) {
         if (this.fromIndex == null && this.toIndex == null) return '';
-        if (this.fromIndex <= index && index <= this.toIndex) return '#f3f9ff';
+        if (this.fromIndex <= index && index <= this.toIndex) return 'var(--el-color-primary-light-9)';
         return '';
       },
       clickAddButton() {

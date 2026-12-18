@@ -74,7 +74,7 @@
             <div class="setting-pane">
               <div class="setting-pane__help">出力するタブと、ログの見た目を設定します。タイトルはヘッダーの見本の中で書き換えられます。<el-tooltip
                 effect="dark" placement="top-start" popper-class="setting-help-tooltip">
-                <template #content><ul class="setting-help-list"><li>チェックを外したタブは、出力にもログ全文にも出なくなります。シークレットダイスを隠すと、結果の代わりに「シークレットダイス」と出力します。</li><li>ヘッダーの背景は、上の色から下の色へのグラデーションになります。文字の色は、タイトルと見出しへのリンクに使われます。</li><li>タブの色は、見本の下でラインの色と背景色を選べます（メインは背景色のみ）。出力しないタブは出ません。</li><li>発言者の色を変えると、その発言者のすべての行の色が変わります。1行だけ変えたいときは、ログ全文で名前をクリックしてください。「本文の文字色」を設定しているときは、名前の色だけが変わります。</li><li>色の変更は Ctrl+Z（Mac は ⌘+Z）で元に戻せます。</li></ul></template>
+                <template #content><ul class="setting-help-list"><li>チェックを外したタブは、出力にもログ全文にも出なくなります。</li><li>ヘッダーの背景は、上の色から下の色へのグラデーションになります。文字の色は、タイトルと見出しへのリンクに使われます。</li><li>タブの色は、見本の下でラインの色と背景色を選べます（メインは背景色のみ）。出力しないタブは出ません。</li><li>発言者の色を変えると、その発言者のすべての行の色が変わります。1行だけ変えたいときは、ログ全文で名前をクリックしてください。「本文の文字色」を設定しているときは、名前の色だけが変わります。</li><li>色の変更は Ctrl+Z（Mac は ⌘+Z）で元に戻せます。</li></ul></template>
                 <el-button icon="QuestionFilled" link type="primary"></el-button>
               </el-tooltip></div>
               <output-setting
@@ -96,6 +96,7 @@
                 @changeLinkColor="changeLinkColor"
                 @changeDividerColor="changeDividerColor"
                 @changeTitle="changeTitle"
+                @jump="(row) => $refs.logEditor.scrollToRow(row)"
               />
               <tab-setting
                 :ccfoliaLog="ccfoliaLog"
@@ -111,10 +112,11 @@
               />
             </div>
           </el-tab-pane>
-          <el-tab-pane v-if="hasDiceResult" label="ダイス結果" name="dice">
+          <el-tab-pane label="ダイス結果" name="dice">
             <dice-result
               :system="system"
               :ccfoliaLog="ccfoliaLog"
+              @jump="(row) => $refs.logEditor.scrollToRow(row)"
             />
           </el-tab-pane>
         </el-tabs>
@@ -466,18 +468,8 @@
       }
     },
     computed: {
-      // ダイス結果のタブを出すか（システムが「その他」のときはダイスの判定が無い）
-      hasDiceResult() {
-        return this.ccfoliaLog.system != 'other';
-      },
       dividerRows: function() {
         return this.ccfoliaLog.rows.filter(x => x.is_divider);
-      },
-    },
-    watch: {
-      // ダイス結果のタブを開いたままシステムを「その他」にしたら、設定のタブに戻す
-      hasDiceResult(val) {
-        if (!val && this.settingTab == 'dice') this.settingTab = 'setting';
       },
     },
   };
@@ -577,6 +569,18 @@
   font-size: 13px;
   line-height: 32px;
   color: var(--el-text-color-regular);
+}
+/* 設定と、そのすぐ横に添える短い説明を並べる（幅が足りなければ説明をまるごと次の行に送る） */
+.setting-section__body--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+.setting-section__note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--el-text-color-secondary);
 }
 .setting-section__body {
   flex: 1;

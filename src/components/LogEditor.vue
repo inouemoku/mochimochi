@@ -13,9 +13,11 @@
     <draggable :list="ccfoliaLog.rows" :item-key="rowKey" handle=".handle" :animation="200" @start="startEdit" @end="endDrag">
       <template #item="{ element: row, index }">
         <div class="my-1">
-          <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="`color:${row.color};background-color:${backgroundColor(row.tab_name)}`" class="draggable handle">
+          <!-- 整形したログと同じく、タブの背景色と左端のライン色を付ける。タブ名・名前・本文は 1 行に並べる -->
+          <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="rowStyle(row)" :data-row-key="rowKey(row)" class="draggable handle log-row">
             <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
                  el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
+            <div class="log-row__actions">
             <button type="button" class="el-button el-button--small" @click="addRow(index)"><span>+</span></button>
             <button type="button" :class="['el-button', 'el-button--small', attractButtonClass(index), { 'is-disabled': isAttractDisabled(index) }]" :disabled="isAttractDisabled(index)" @click="attract(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 320V192H704v320a192 192 0 1 1-384 0V192H192v128h128v64H192v128a320 320 0 0 0 640 0V384H704v-64zM640 512V128h256v384a384 384 0 1 1-768 0V128h256v384a128 128 0 1 0 256 0"/></svg></i>
@@ -23,9 +25,16 @@
             <button type="button" class="el-button el-button--small" @click="removeRow(index)">
               <i class="el-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></svg></i>
             </button>
-            [{{row.tab_name}}] <span class="speaker-name" title="クリックで文字色を変更" @click="openColorPopover($event, row)">{{row.name}}</span>： <span :style="bodyStyle" v-html="row.body" /><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light"><span class="el-tag__content">シークレットダイス</span></span>
+            </div>
+            <div class="log-row__content">
+              <div class="log-row__meta">
+                <span class="log-row__tab" :title="`タブ: ${row.tab_name}`">{{ row.replaced_tab_name }}</span>
+                <span class="log-row__name speaker-name" title="クリックで文字色を変更" @click="openColorPopover($event, row)">{{ row.name }}</span>
+              </div>
+              <div class="log-row__body"><span :style="bodyStyle" v-html="row.body"></span><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light log-row__secret"><span class="el-tag__content">シークレットダイス</span></span></div>
+            </div>
           </div>
-          <div v-if="row.is_divider">
+          <div v-if="row.is_divider" :data-row-key="rowKey(row)" class="log-divider">
             <el-row :gutter="5">
               <el-col :span="1"><el-button size="small" @click="addRow(index)">+</el-button></el-col>
               <el-col :span="2"><el-input v-model="row.name" size="small" placeholder="リンク名" @focus="startEdit" @change="endEdit('見出しの編集')"></el-input></el-col>
@@ -134,6 +143,37 @@
     },
     methods: {
       rowKey,
+      // その行が見えるまでスクロールし、どの行か分かるよう一瞬枠を付ける（ダイス結果の一覧と、ヘッダーの見本のリンクから使う）
+      scrollToRow(row) {
+        const el = this.$el.querySelector(`[data-row-key="${rowKey(row)}"]`);
+        // 出力しないタブの行は表示していない（v-show）
+        if (!el || el.offsetParent === null) {
+          ElMessage({ type: 'info', message: 'この行は出力するタブに含まれていないため、ログ全文に表示されていません', grouping: true });
+          return;
+        }
+        el.classList.remove('is-flash');
+        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        // 遠い行はスクロールに時間がかかるため、スクロールが止まってから枠を付ける
+        // （scrollend は Safari が対応していないため、行の位置が動かなくなったかで調べる）
+        const token = Symbol();
+        this.flashToken = token;
+        let lastTop = null;
+        let stillFrames = 0;
+        const startedAt = performance.now();
+        const waitScrollEnd = () => {
+          if (this.flashToken !== token) return; // 別の行へ移ったら、この行には枠を付けない
+          const top = el.getBoundingClientRect().top;
+          stillFrames = top === lastTop ? stillFrames + 1 : 0;
+          lastTop = top;
+          if (stillFrames < 5 && performance.now() - startedAt < 3000) {
+            requestAnimationFrame(waitScrollEnd);
+            return;
+          }
+          el.classList.add('is-flash');
+          el.addEventListener('animationend', () => el.classList.remove('is-flash'), { once: true });
+        };
+        requestAnimationFrame(waitScrollEnd);
+      },
       // 行を変更する操作を行い、元に戻せるよう履歴に記録する
       editRows(label, mutate) {
         const before = snapshotRows(this.ccfoliaLog);
@@ -280,11 +320,15 @@
         return !!(this.attractFrom && index < this.attractFrom);
       },
       // 行の背景色
-      backgroundColor(tabName) {
-        if(tabName == "メイン" || tabName == 'main') return this.ccfoliaLog.tabs.find(x => x.name == 'メイン').background_color;
-        if(tabName == "雑談" || tabName == 'other') return  this.ccfoliaLog.tabs.find(x => x.name == '雑談').background_color;
-        if(tabName == "情報" || tabName == 'info') return this.ccfoliaLog.tabs.find(x => x.name == '情報').background_color;
-        return this.ccfoliaLog.tabs.find(x => x.name == tabName).background_color;
+      // 行のタブの設定（旧形式の main・info・other はメイン・情報・雑談として扱う）
+      tabOf(tabName) {
+        const fixedName = { main: 'メイン', info: '情報', other: '雑談' }[tabName] ?? tabName;
+        return this.ccfoliaLog.tabs.find(x => x.name == fixedName);
+      },
+      // 行の文字色・背景色・左端のライン色
+      rowStyle(row) {
+        const tab = this.tabOf(row.tab_name);
+        return { color: row.color, backgroundColor: tab?.background_color, borderLeftColor: tab?.line_color };
       },
     },
     computed: {

@@ -1,0 +1,101 @@
+/* ログの 1 行（LogEditor のログ全文と、LogSeconds のログの追加で使う）。
+   左にボタン、右に「タブ名・名前」と本文を 1 行に並べる。本文が長いときは本文の開始位置にそろえて折り返し、
+   幅が狭くて本文の場所が取れないとき（スマホなど）だけ、本文を次の行に送る */
+.log-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 4px 10px 4px 8px;
+  font-size: 14px;
+  line-height: 24px;
+  border-left: 4px solid transparent;
+  border-radius: 2px;
+}
+.log-row__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.log-row__actions .el-button + .el-button {
+  margin-left: 0;
+}
+.log-row__content {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  min-width: 0;
+}
+.log-row__meta {
+  display: flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 24px;
+}
+.log-row__name {
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* 名前の後ろの「:」（整形したログと同じ表記） */
+.log-row__meta::after {
+  content: ':';
+  margin-left: -2px;
+}
+/* 本文は 16em 取れなければ次の行に送る */
+.log-row__body {
+  flex: 1 1 16em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* タブ名は小さなラベルにする（文字色は行の色によらず読める灰色にする） */
+.log-row__tab {
+  flex-shrink: 0;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--el-text-color-secondary);
+  white-space: nowrap;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 9px;
+}
+.log-row__secret {
+  margin-left: 8px;
+  vertical-align: 1px;
+}
+/* 見出しの行も、ボタンの位置をほかの行（左端の線と余白の分）にそろえる */
+.log-divider {
+  padding-left: 12px;
+}
+/* ダイス結果の一覧から移ってきた行に、一瞬枠を付ける */
+@keyframes log-row-flash {
+  0%, 40% {
+    box-shadow: inset 0 0 0 2px var(--el-color-primary);
+  }
+  100% {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}
+.log-row.is-flash {
+  animation: log-row-flash 2s ease-out;
+}
+/* 見出しの行は入力欄が端まであり、内側の枠が隠れるため、行の外側に線を引く */
+@keyframes log-divider-flash {
+  0%, 40% {
+    outline-color: var(--el-color-primary);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+.log-divider {
+  border-radius: 4px;
+}
+.log-divider.is-flash {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  animation: log-divider-flash 2s ease-out;
+}
