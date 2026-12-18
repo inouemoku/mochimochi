@@ -15,15 +15,17 @@
               @cancel="cancelEdit"
             />
             <span class="speaker-color-name" :style="{ color: speaker.color }" :title="speaker.name">{{ speaker.name || '（名前なし）' }}</span>
-            <!-- ログの途中で色を変えていたときは、ほかの色も小さく出す -->
+            <!-- ログの途中で色を変えていたときは、ほかの色も小さく出す。押すとログ全文のその色の行へ移る（押すたびに次の行へ） -->
             <span v-if="speaker.colors.length > 1" class="inline-row">
-              <span
+              <button
                 v-for="other in speaker.colors.slice(1)"
                 :key="other.color"
+                type="button"
                 class="speaker-color-swatch"
-                :style="{ backgroundColor: other.color }"
-                :title="`${other.color}（${other.count}行）`"
-              ></span>
+                :title="`${other.color}（${other.count}行）\n${other.count > 1 ? '押すたびに、ログ全文のこの色の行へ順に移動' : '押すと、ログ全文のこの色の行へ移動'}`"
+                :aria-label="`${speaker.name}の${other.color}の行へ移動`"
+                @click="jumpToColor(speaker.name, other.color)"
+              ><span :style="{ backgroundColor: other.color }"></span></button>
             </span>
           </div>
         </div>
@@ -47,12 +49,19 @@
         type: CcfoliaLog,
         default: CcfoliaLog.fromObject()
       },
+      // 出力するタブ（出力しないタブの行はログ全文に出ないため、移る先から外す）
+      selectedOutputTabs: {
+        type: Array,
+        default: () => []
+      },
       // 元に戻す・やり直すための履歴（CcfoliaFormatter が持つ）
       history: {
         type: EditHistory,
         default: () => new EditHistory()
       },
     },
+    // jump: ほかの色の丸を押した（ログ全文のその行へ移る）
+    emits: ['jump'],
     computed: {
       speakers() {
         return this.ccfoliaLog.speakers();
@@ -61,8 +70,24 @@
     created() {
       // 色を選んでいる発言者の行と、変える前の色（画面に出さないため data に入れない）
       this.editing = null;
+      // ほかの色の丸を押したときに、次に移る行（発言者と色ごと。画面に出さないため data に入れない）
+      this.jumpIndexes = new Map();
     },
     methods: {
+      // 発言者のその色の行へ移る。押すたびに次の行へ移り、最後まで行ったら最初に戻る
+      jumpToColor(name, color) {
+        const rows = this.ccfoliaLog.rowsOfSpeaker(name).filter(row => (row.color ?? '').toLowerCase() === color);
+        const visibleRows = rows.filter(row => this.selectedOutputTabs.includes(row.replaced_tab_name));
+        // 出力するタブに 1 行もなければ、ログ全文側で「表示されていません」と知らせる
+        if (visibleRows.length == 0) {
+          if (rows.length > 0) this.$emit('jump', rows[0]);
+          return;
+        }
+        const key = `${name}\n${color}`;
+        const index = (this.jumpIndexes.get(key) ?? 0) % visibleRows.length;
+        this.jumpIndexes.set(key, index + 1);
+        this.$emit('jump', visibleRows[index]);
+      },
       startEdit(name) {
         const rows = this.ccfoliaLog.rowsOfSpeaker(name);
         this.editing = { rows, before: rows.map(row => row.color), changed: false };
@@ -110,12 +135,32 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* ほかの色の丸。押しやすいよう、丸の周りも押せる範囲にする */
 .speaker-color-swatch {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.speaker-color-swatch > span {
+  display: block;
   width: 10px;
   height: 10px;
-  margin-right: 2px;
   border-radius: 50%;
   border: 1px solid var(--el-border-color);
+  transition: transform 0.1s;
+}
+.speaker-color-swatch:hover > span,
+.speaker-color-swatch:focus-visible > span {
+  transform: scale(1.3);
+}
+.speaker-color-swatch:focus-visible {
+  outline: 2px solid var(--el-color-primary);
 }
 </style>

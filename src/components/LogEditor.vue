@@ -10,10 +10,26 @@
         </span>
       </div>
     </template>
-    <!-- 行は掴んで並べ替える。見出しの入力欄は、文字を選べるよう掴む対象から外す -->
-    <draggable :list="ccfoliaLog.rows" :item-key="rowKey" handle=".handle" filter=".log-divider__input" :prevent-on-filter="false" :animation="200" @start="startEdit" @end="endDrag">
+    <!-- 行は掴んで並べ替える。見出しの入力欄は、文字を選べるよう掴む対象から外す。
+         ブラウザ標準のドラッグは掴んだ行の画像が遅れてついてくるため、行の複製をマウスに合わせて動かす（force-fallback）。
+         複製はログ全文の枠で切れないよう body に置く（fallback-on-body）。
+         入れ替えのアニメーションは、入れ替わるたびに全行の位置を調べるため、行が多いときは止める -->
+    <draggable
+      :list="ccfoliaLog.rows"
+      :item-key="rowKey"
+      handle=".handle"
+      filter=".log-divider__input"
+      :prevent-on-filter="false"
+      :animation="ccfoliaLog.rows.length > 1000 ? 0 : 150"
+      :force-fallback="true"
+      :fallback-tolerance="4"
+      :fallback-on-body="true"
+      :scroll-sensitivity="60"
+      @start="startEdit"
+      @end="endDrag"
+    >
       <template #item="{ element: row, index }">
-        <div class="my-1">
+        <div class="log-editor__item">
           <!-- 整形したログと同じく、タブの背景色と左端のライン色を付ける。タブ名・名前・本文は 1 行に並べる -->
           <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="rowStyle(row)" :data-row-key="rowKey(row)" class="draggable handle log-row">
             <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
@@ -384,6 +400,37 @@
   flex: 1;
   min-height: 0;
   overflow-y: scroll;
+}
+/* ログ全文の 1 行（行の間を少し空ける） */
+.log-editor__item {
+  margin: 4px 0;
+}
+/* 行を掴んで動かすとき、通った行の文字が選択されないようにする（見出しの入力欄は文字を選べるようにしておく） */
+.log-editor .handle {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.log-editor .log-divider__input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* ドラッグ中、行を置く場所は点線の枠にして、中身を薄くする */
+.log-editor__item.sortable-ghost {
+  border-radius: 4px;
+  outline: 2px dashed var(--el-color-primary-light-5);
+  outline-offset: -1px;
+}
+.log-editor__item.sortable-ghost > * {
+  opacity: 0.3;
+}
+/* マウスについてくる行の複製（Sortable が body に置く） */
+.log-editor__item.sortable-fallback {
+  overflow: hidden;
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0.95 !important;
+  cursor: grabbing;
 }
 /* 名前をクリックすると文字色を変えられる（行はドラッグ用の手のカーソルのため、名前だけ指のカーソルにする） */
 .speaker-name {

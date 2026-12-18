@@ -70,7 +70,7 @@ yarn test:update                # スナップショットを更新
 - `src/styles/theme.css` — 画面の配色（favicon のふくろうに合わせた緑）。Element Plus の色は CSS 変数で上書きしているため、コンポーネントの CSS にも色を直接書かず `var(--el-color-primary)` などを使う。塗りつぶしの緑のボタン（`type="primary"`）は、ここで葉っぱの形（向かい合う角だけ丸める）にしている
 - `src/styles/log-row.css` — ログの 1 行の見た目（ログ全文と、ログの追加のダイアログで共通）
 - `src/styles/color-panel.css` — 色の選択のパネルの見た目（ColorField と、ログ全文の名前の色の選択で共通。el-popover の popper-class に `mochi-color-popper` を付けて使う）
-- `public/` — そのまま docs/ にコピーされる静的ファイル（favicon、OGP 画像）
+- `public/` — そのまま docs/ にコピーされる静的ファイル。`image.png`（ふくろうの画像）は OGP とタイトル横の画像に使い、`favicon.ico` はこの画像を 16・32・48px に縮めて作っている（画像を差し替えたら favicon も作り直す）
 - `vite.config.js` — ビルド（出力先 docs/、相対パス）とテストの設定
 - `docs/` — **ビルド成果物**。GitHub Pages の公開元
 
@@ -80,7 +80,7 @@ yarn test:update                # スナップショットを更新
 - 公開には `yarn build` を実行し、`src/` の変更と `docs/` の成果物を **同じコミット** に含める。
 - ファイル名にハッシュが付くため、ビルドのたびに `docs/assets/index-*.js` などが入れ替わる。古い成果物が削除されるのは正常。
 - `docs/` 内のファイルを直接編集しない。必ず `src/` を変更してビルドし直す。
-- 相対パス（`base: './'`）で配信しているため、アセットを絶対パス（`/xxx`）で参照しない。
+- 相対パス（`base: './'`）で配信しているため、アセットを絶対パス（`/xxx`）で参照しない。ただし `index.html` のカード（`og:image`・`twitter:image`）の画像は、X などが読めるよう `https://inouemoku.github.io/mochimochi/image.png` と完全な URL で書く。
 - バックエンドや API キーを必要とする機能は追加できない。外部サービスへの通信も原則行わない（ログはユーザーの手元から外に出さない）。
 
 ## 開発上のルール

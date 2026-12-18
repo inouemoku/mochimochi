@@ -18,7 +18,7 @@
             :file-list="fileList"
           >
             <el-tooltip placement="bottom">
-              <template #content>別のログファイルを読み込み、選んだ範囲をログの末尾に追加します。</template>
+              <template #content>別のログファイルを読み込み、選んだ範囲をログの末尾に追加します。<br>ファイルをページにドロップしても追加できます。</template>
               <el-button>ログを追加</el-button>
             </el-tooltip>
           </el-upload>
@@ -110,7 +110,9 @@
               />
               <speaker-color-setting
                 :ccfoliaLog="ccfoliaLog"
+                :selectedOutputTabs="selectedOutputTabs"
                 :history="history"
+                @jump="(row) => $refs.logEditor.scrollToRow(row)"
               />
             </div>
           </el-tab-pane>
@@ -137,6 +139,14 @@
         ></log-seconds>
       </div>
     </el-form>
+    <!-- ファイルをページの上に持ってきている間の表示。ドロップは下の要素（最初の読み込み欄など）に届くよう、マウスの操作は受け取らない -->
+    <div v-if="fileDragging" class="mochi-drop-overlay" aria-hidden="true">
+      <div class="mochi-drop-overlay__box">
+        <el-icon class="mochi-drop-overlay__icon"><folder-opened /></el-icon>
+        <div class="mochi-drop-overlay__text">{{ ccfoliaLog.rows.length > 0 ? 'ここにドロップすると、ログを追加します' : 'ここにドロップすると、ログを読み込みます' }}</div>
+        <div v-if="ccfoliaLog.rows.length > 0" class="mochi-drop-overlay__note">読み込んだあと、追加する範囲を選べます</div>
+      </div>
+    </div>
     <el-divider></el-divider>
     <histories></histories>
     <log-preview
@@ -187,6 +197,8 @@
     created() {
       // 読み込んだあとにシステムを変えて、ダイスの判定をやり直したか（画面に出さないため data に入れない）
       this.isDiceJudgeChanged = false;
+      // ページの上でファイルをドラッグしているときの、入った要素の数（子の要素に入るたびに dragenter・dragleave が来るため数える）
+      this.fileDragDepth = 0;
     },
     data() {
       return {
@@ -197,6 +209,8 @@
         system: {},
         selectedOutputTabs: [],
         selectedOutputTabsSecond: [],
+        // ファイルをページの上に持ってきているか
+        fileDragging: false,
         isHideSecretDice: false,
         filename: '',
         visibleSecondsDialog: false,
@@ -217,9 +231,18 @@
         document.documentElement.style.setProperty('--mochi-toolbar-height', `${this.$refs.toolbar.offsetHeight}px`);
       });
       this.toolbarObserver.observe(this.$refs.toolbar);
+      // ファイルはページのどこにドロップしても読み込む（先に受けるよう capture で受ける）
+      window.addEventListener('dragenter', this.handleFileDragEnter, true);
+      window.addEventListener('dragover', this.handleFileDragOver, true);
+      window.addEventListener('dragleave', this.handleFileDragLeave, true);
+      window.addEventListener('drop', this.handleFileDrop, true);
     },
     beforeUnmount() {
       window.removeEventListener('keydown', this.handleHistoryKey);
+      window.removeEventListener('dragenter', this.handleFileDragEnter, true);
+      window.removeEventListener('dragover', this.handleFileDragOver, true);
+      window.removeEventListener('dragleave', this.handleFileDragLeave, true);
+      window.removeEventListener('drop', this.handleFileDrop, true);
       this.toolbarObserver.disconnect();
     },
     methods: {
@@ -315,6 +338,43 @@
       postOriginalCcfoliaLogConvert(command){
         console.log(command)
         this.downloadBlob(this.ccfoliaLog.notFormat(this.selectedOutputTabs, this.isHideSecretDice, command), this.filename, 'text/html');
+      },
+      // ドラッグしているのがファイルか（ページの中の文字などのドラッグには反応しない）
+      isFileDrag(event) {
+        return [...(event.dataTransfer?.types ?? [])].includes('Files');
+      },
+      handleFileDragEnter(event) {
+        if (!this.isFileDrag(event)) return;
+        this.fileDragDepth++;
+        this.fileDragging = true;
+      },
+      // ドロップできるようにする（しないと、ブラウザがファイルを開いて、編集中のログが消えてしまう）
+      handleFileDragOver(event) {
+        if (!this.isFileDrag(event)) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'copy';
+      },
+      handleFileDragLeave(event) {
+        if (!this.isFileDrag(event)) return;
+        this.fileDragDepth = Math.max(0, this.fileDragDepth - 1);
+        if (this.fileDragDepth == 0) this.fileDragging = false;
+      },
+      // ドロップしたファイルを読み込む。読み込む前ならそのログを開き、読み込んだあとならログの追加にする
+      handleFileDrop(event) {
+        if (!this.isFileDrag(event)) return;
+        this.fileDragDepth = 0;
+        this.fileDragging = false;
+        // 最初の読み込み欄へのドロップは、欄（el-upload）が読み込む
+        if (event.target.closest?.('.mochi-open__area')) return;
+        event.preventDefault();
+        const file = event.dataTransfer.files[0];
+        if (!file) return;
+        if (!/\.html?$/i.test(file.name)) {
+          ElMessage({ type: 'warning', message: 'ココフォリアのログ（.html）をドロップしてください', grouping: true });
+          return;
+        }
+        // el-upload の on-change と同じ形にして渡す
+        this.handleChangeFile({ name: file.name, raw: file });
       },
       // ファイルが追加された時のアクション
       handleChangeFile(file) {
@@ -478,6 +538,45 @@
 </script>
 
 <style>
+/* ファイルをページの上に持ってきている間、画面全体に出す表示 */
+.mochi-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: color-mix(in srgb, var(--mochi-bg) 85%, transparent);
+  pointer-events: none;
+}
+.mochi-drop-overlay__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  padding: 48px 16px;
+  text-align: center;
+  background-color: #fff;
+  border: 2px dashed var(--el-color-primary);
+  border-radius: 8px 32px 8px 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+.mochi-drop-overlay__icon {
+  font-size: 56px;
+  color: var(--mochi-leaf);
+}
+.mochi-drop-overlay__text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mochi-ink);
+}
+.mochi-drop-overlay__note {
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+}
 /* 画面の上に残す操作のバー */
 /* 最初のファイルを読み込む欄。画面の中央に置く */
 .mochi-open .el-form-item__content {
@@ -646,11 +745,4 @@
   cursor:-webkit-grabbing;
   cursor: grabbing;
 }
-.sortable-chosen {
-            opacity: 0.7;
-            background-color: var(--el-color-primary-light-8);
-        }
-        .sortable-ghost {
-            background-color: var(--el-color-primary-light-8);
-        }
 </style>

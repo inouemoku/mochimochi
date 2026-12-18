@@ -30,14 +30,15 @@ export default {
     CcfoliaFormatter
   },
   data() {
-    // favicon は public/ にあり、相対パスで配信するため BASE_URL（./）から参照する
-    return { ja, iconUrl: `${import.meta.env.BASE_URL}favicon.ico` };
+    // タイトル横の画像は、OGP と同じ public/image.png（favicon もこの画像から作っている）。
+    // 相対パスで配信するため BASE_URL（./）から参照する
+    return { ja, iconUrl: `${import.meta.env.BASE_URL}image.png` };
   },
 }
 </script>
 
 <style>
-/* ページの見出し。favicon のふくろうを添える */
+/* ページの見出し。ふくろうの画像を添える */
 .mochi-header {
   display: flex;
   align-items: center;

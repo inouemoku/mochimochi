@@ -38,6 +38,11 @@
   background-color: rgba(255, 255, 255, 0.85);
   border-color: var(--el-color-primary-light-5);
 }
+/* Element Plus のアイコンは position: relative で、ブラウザが 1 つずつ別の層として扱う。
+   ログは 1 万行を超えることがあり、層が行の数だけ増えると、ドラッグ中にマウスの下の要素を調べるのと描き直すのが重くなるため、外す */
+.log-row__actions .el-icon {
+  position: static;
+}
 .log-row__btn.is-disabled {
   opacity: 0.4;
 }
