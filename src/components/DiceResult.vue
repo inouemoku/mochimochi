@@ -101,13 +101,17 @@
   import TabCheckboxGroup from './TabCheckboxGroup.vue';
   import { diceRolls, summarizeDice, successRate, diceSummaryText, skillNames, rollText, rollBodyText, resultColumns } from '../classes/dice_summary';
 
-  // 目立たせる結果の列（決定的成功・クリティカルなどは青、ファンブルは赤）
+  // 結果の列の色（成功の側は青、失敗の側は赤。決定的成功などと、ふつうの成功・失敗は見出しの印で分ける）
   const EMPHASIS = {
     critical: 'is-good',
     special: 'is-good',
     miracle: 'is-good',
     catastrophe: 'is-good',
     famble: 'is-bad',
+    success: 'is-success',
+    double: 'is-success',
+    triple: 'is-success',
+    failed: 'is-failed',
   };
 
   export default {
@@ -193,7 +197,7 @@
         this.selected = { name, resultKey };
       },
       emphasisClass(resultKey) {
-        return EMPHASIS[resultKey] ?? '';
+        return EMPHASIS[resultKey] ? ['has-tone', EMPHASIS[resultKey]] : '';
       },
       // 表のボタンのクラス（選んでいるマスと、0 回のマス）
       cellClass(name, resultKey, count = null) {
@@ -376,19 +380,23 @@
   box-shadow: inset 0 0 0 1.5px var(--dice-tone);
 }
 /* 良い結果（決定的成功など）は青、悪い結果は赤にする。画面の主色（緑）とは分け、ダイスの結果だと分かるようにする。
-   列は塗らず、見出しに色の点を付け、0 回でない数字に色を付ける */
+   列は塗らず、見出しに色の印（決定的成功などは点、成功・失敗は輪）を付け、0 回でない数字に色を付ける */
 .dice-result__table .is-good {
   --dice-tone: #409eff;
 }
 .dice-result__table .is-bad {
   --dice-tone: var(--el-color-danger);
 }
-.dice-result__table .is-good .dice-result__cell:not(.is-zero),
-.dice-result__table .is-bad .dice-result__cell:not(.is-zero) {
+.dice-result__table .is-success {
+  --dice-tone: #409eff;
+}
+.dice-result__table .is-failed {
+  --dice-tone: var(--el-color-danger);
+}
+.dice-result__table .has-tone .dice-result__cell:not(.is-zero) {
   color: var(--dice-tone);
 }
-.dice-result__table thead .is-good .dice-result__cell::before,
-.dice-result__table thead .is-bad .dice-result__cell::before {
+.dice-result__table thead .has-tone .dice-result__cell::before {
   content: '';
   display: inline-block;
   width: 6px;
@@ -398,8 +406,11 @@
   background-color: var(--dice-tone);
   border-radius: 50%;
 }
-.dice-result__table .is-good .dice-result__cell.is-selected,
-.dice-result__table .is-bad .dice-result__cell.is-selected {
+.dice-result__table thead :is(.is-success, .is-failed) .dice-result__cell::before {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--dice-tone);
+}
+.dice-result__table .has-tone .dice-result__cell.is-selected {
   --dice-tone: inherit;
 }
 /* 成功率は、数字に細い棒を添える */
