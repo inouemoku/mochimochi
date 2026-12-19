@@ -7,6 +7,7 @@ import { join, basename } from 'node:path';
 // （理由は vite.config.js の test.globals を参照）
 import analyze from '../src/mixins/analyze';
 import common from '../src/mixins/common';
+import LogRow from '../src/classes/log_row';
 
 const fixturesDir = join(__dirname, 'fixtures');
 const formats = ['old', 'new', 'mochimochi'];
@@ -73,6 +74,24 @@ beforeAll(() => {
 
 afterAll(() => {
   vi.restoreAllMocks();
+});
+
+describe('ダイスの判定', () => {
+  const judge = (body) => {
+    const row = LogRow.fromObject({ body });
+    createContext('coc6').judgeDiceRows([row]);
+    return row.formatBySystem('coc6', false);
+  };
+
+  it('「＜呪文名(基本000p)＞」はダイスとして整形しない', () => {
+    const body = '【NPC(詳細)】<br><br>＜テスト呪文(基本000p)＞ <br>実行毎に-1MP';
+    expect(judge(body)).toBe(body);
+  });
+
+  it('技能名が＜＞で囲まれていても、ダイスは整形する', () => {
+    expect(judge('CCB&lt;=50 ＜目星＞ (1D100&lt;=50) ＞ 25 ＞ 成功'))
+      .toBe('CCB&lt;=50 ＜目星＞ <br>\n<span class="dice success">(1D100&lt;=50) ＞ 25 ＞ 成功</span>');
+  });
 });
 
 describe.each(fixtures)('$format/$file', ({ format, file, name }) => {
