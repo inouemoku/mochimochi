@@ -139,11 +139,11 @@
         ></log-seconds>
       </div>
     </el-form>
-    <!-- ファイルをページの上に持ってきている間の表示。ドロップは下の要素（最初の読み込み欄など）に届くよう、マウスの操作は受け取らない -->
+    <!-- ファイルをページの上に持ってきている間の表示。ドロップは window で受けるため、どこに落としても読み込める -->
     <div v-if="fileDragging" class="mochi-drop-overlay" aria-hidden="true">
       <div class="mochi-drop-overlay__box">
         <el-icon class="mochi-drop-overlay__icon"><folder-opened /></el-icon>
-        <div class="mochi-drop-overlay__text">{{ ccfoliaLog.rows.length > 0 ? 'ここにドロップすると、ログを追加します' : 'ここにドロップすると、ログを読み込みます' }}</div>
+        <div class="mochi-drop-overlay__text">{{ ccfoliaLog.rows.length > 0 ? 'どこにドロップしても、ログを追加します' : 'どこにドロップしても、ログを読み込みます' }}</div>
         <div v-if="ccfoliaLog.rows.length > 0" class="mochi-drop-overlay__note">読み込んだあと、追加する範囲を選べます</div>
       </div>
     </div>
@@ -352,6 +352,8 @@
       handleFileDragOver(event) {
         if (!this.isFileDrag(event)) return;
         event.preventDefault();
+        // 最初の読み込み欄（el-upload）には渡さない（ドロップもここで受けるため、欄の強調表示が残ってしまう）
+        event.stopPropagation();
         event.dataTransfer.dropEffect = 'copy';
       },
       handleFileDragLeave(event) {
@@ -364,9 +366,9 @@
         if (!this.isFileDrag(event)) return;
         this.fileDragDepth = 0;
         this.fileDragging = false;
-        // 最初の読み込み欄へのドロップは、欄（el-upload）が読み込む
-        if (event.target.closest?.('.mochi-open__area')) return;
         event.preventDefault();
+        // 最初の読み込み欄（el-upload）に落としたときも、二重に読み込まないようここだけで読み込む
+        event.stopPropagation();
         const file = event.dataTransfer.files[0];
         if (!file) return;
         if (!/\.html?$/i.test(file.name)) {
