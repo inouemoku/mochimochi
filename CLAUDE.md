@@ -61,10 +61,12 @@ yarn test:update                # スナップショットを更新
   - `SystemForm` / `OutputSetting`（出力するタブ）/ `HeaderSetting`・`TabSetting`（見た目）/ `SpeakerColorSetting`（この 4 つは「設定」タブに並べる） / `LogEditor` / `LogSeconds` / `DiceResult` / `Histories` / `LogPreview`（整形結果を iframe で表示する）
   - `ColorField` — 設定の色選択。選んでいる途中の色もすぐ反映し、「OK」で確定、キャンセル・外のクリック・Esc で開く前の色に戻す（el-color-picker は OK を押すまで反映されず、確定せずに閉じたことも分からないため自作している）
   - `TabCheckboxGroup` — 「すべて」付きのタブの選択（出力するタブとダイス結果の対象のタブで使う）
+  - `SelectByCondition` — ログ全文の「条件で選ぶ」のダイアログ（発言者・タブ・本文の文字〈部分一致・完全一致・空白の行〉・行の種類で行を選ぶ）。ログ全文の行の選択（クリック・Shift・Ctrl）と一括操作（削除・文字色・まとめて移動）は `LogEditor` にある
 - `src/classes/ccfolia_log.js` — ログ全体を表すクラス（設定値と出力 HTML の生成）
 - `src/classes/log_row.js` — ログ 1 行を表すクラス
 - `src/classes/color_code.js` — 入力された文字列を色コード（`#rrggbb`）として読む
 - `src/classes/dice_summary.js` — ダイス結果の集計（発言者ごと・結果ごとの回数、成功率、コピー用のテキスト、ロールの本文からの技能名の取り出し）
+- `src/classes/row_condition.js` — 「条件で選ぶ」で行が条件に当てはまるかの判定（本文はタグを外した見えている文字で比べる）
 - `src/classes/log_continuation.js` — ログの追加で、追加するログのどこからが読み込み済みのログの続きかを探す（末尾の行と同じ並びを探す）
 - `src/mixins/analyze.js` — ココフォリアのログ HTML の解析、ダイス結果の判定
 - `src/mixins/common.js` — 共通定数（色のプリセット、対応 TRPG システムとダイス判定の定義）

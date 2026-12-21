@@ -3,19 +3,39 @@
     <template #header>
       <div class="log-editor__header">
         <span>ログ全文  <el-tooltip
-          effect="dark"  placement="top-start">
+          effect="dark" placement="bottom-start" popper-class="log-editor-help">
           <el-button icon="QuestionFilled" link type="primary"></el-button>
-          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>行をクリックすると選べます。Shift+クリックで範囲を、{{ modKey }}+クリックで1行ずつ選び足せます。選んだ行は、まとめて削除・文字色の変更ができ、どれかを掴むとまとめて移動できます。<br/>名前をクリックすると文字色を変えられます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。<br/>Ctrl+Z（Mac は ⌘+Z）で操作を元に戻せます。やり直すときは Ctrl+Shift+Z（⌘+Shift+Z）を押します。</template>
+          <!-- 横に長くならないよう、幅に上限を付けて（.log-editor-help）箇条書きにする -->
+          <template #content>
+            <ul class="log-editor-help__list">
+              <li>＋ボタンで、その行の前に見出しを追加します（ヘッダーにもリンクが付きます）。</li>
+              <li>行を掴んで、順序を入れ替えられます。</li>
+              <li>名前をクリックすると、文字色を変えられます。</li>
+              <li>磁石ボタンを押してから2回目に押した磁石ボタンまでの間にある、同じタブの行をまとめます。</li>
+              <li>行をクリックすると選べます（Shift+クリックで範囲、{{ modKey }}+クリックで1行ずつ追加）。「条件で選ぶ」でもまとめて選べます。</li>
+              <li>選んだ行は、まとめて削除・文字色の変更ができ、どれかを掴むとまとめて移動できます。↑↓ボタンで、選んだ行を順に見ていけます。</li>
+              <li>Ctrl+Z（Mac は ⌘+Z）で元に戻し、Ctrl+Shift+Z（⌘+Shift+Z）でやり直します。</li>
+            </ul>
+          </template>
         </el-tooltip>
         </span>
         <!-- 選んだ行の一括操作 -->
-        <div v-if="selectedRows.length > 0" class="log-selection">
-          <span class="log-selection__count">{{ selectedRows.length }}行を選択中</span>
-          <el-button size="small" class="log-selection__color" :disabled="selectedSpeechRows.length == 0" @click="openSelectionColorPopover">文字色</el-button>
-          <el-button size="small" icon="Delete" @click="removeSelected">削除</el-button>
-          <el-button size="small" link @click="clearSelection">選択を解除</el-button>
+        <div class="log-selection">
+          <template v-if="selectedRows.length > 0">
+            <span class="log-selection__count">{{ selectedRows.length }}行を選択中</span>
+            <!-- 選んだ行のあいだを順に移動する（今いる行の位置 / 選んだ行の数） -->
+            <span class="log-selection__nav">
+              <el-button size="small" icon="ArrowUp" title="前の選んだ行へ" aria-label="前の選んだ行へ" @click="moveFocus(-1)" />
+              <span class="log-selection__position">{{ focusIndex >= 0 ? focusIndex + 1 : '-' }} / {{ selectedRows.length }}</span>
+              <el-button size="small" icon="ArrowDown" title="次の選んだ行へ" aria-label="次の選んだ行へ" @click="moveFocus(1)" />
+            </span>
+            <el-button size="small" class="log-selection__color" :disabled="selectedSpeechRows.length == 0" @click="openSelectionColorPopover">文字色</el-button>
+            <el-button size="small" icon="Delete" @click="removeSelected">削除</el-button>
+            <el-button size="small" link @click="clearSelection">選択を解除</el-button>
+          </template>
+          <span v-else class="log-selection__hint">行をクリックで選択（Shift+クリックで範囲、{{ modKey }}+クリックで追加）</span>
+          <el-button size="small" @click="$refs.selectByCondition.open()">条件で選ぶ</el-button>
         </div>
-        <span v-else class="log-selection__hint">行をクリックで選択（Shift+クリックで範囲、{{ modKey }}+クリックで追加）</span>
       </div>
     </template>
     <!-- 行は掴んで並べ替える。見出しの入力欄は、文字を選べるよう掴む対象から外す。
@@ -42,7 +62,7 @@
       <template #item="{ element: row, index }">
         <div class="log-editor__item">
           <!-- 整形したログと同じく、タブの背景色と左端のライン色を付ける。タブ名・名前・本文は 1 行に並べる -->
-          <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="rowStyle(row)" :data-row-key="rowKey(row)" :class="['draggable', 'handle', 'log-row', { 'is-selected': selectedKeys.has(rowKey(row)) }]" @click="selectRow($event, row)">
+          <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="rowStyle(row)" :data-row-key="rowKey(row)" :class="['draggable', 'handle', 'log-row', { 'is-selected': selectedKeys.has(rowKey(row)), 'is-current': focusKey === rowKey(row) && selectedKeys.has(rowKey(row)) }]" @click="selectRow($event, row)">
             <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
                  el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
             <div class="log-row__actions">
@@ -63,7 +83,7 @@
             </div>
           </div>
           <!-- 見出しの行。ボタンの位置はほかの行にそろえ、見出しは出力と同じ色の太字で、触れたときだけ入力欄の枠を出す -->
-          <div v-if="row.is_divider" :data-row-key="rowKey(row)" :class="['draggable', 'handle', 'log-row', 'log-divider', { 'is-selected': selectedKeys.has(rowKey(row)) }]" @click="selectRow($event, row)">
+          <div v-if="row.is_divider" :data-row-key="rowKey(row)" :class="['draggable', 'handle', 'log-row', 'log-divider', { 'is-selected': selectedKeys.has(rowKey(row)), 'is-current': focusKey === rowKey(row) && selectedKeys.has(rowKey(row)) }]" @click="selectRow($event, row)">
             <div class="log-row__actions">
               <button type="button" class="el-button el-button--small log-row__btn" title="この見出しの前に見出しを追加" @click="addRow(index)"><span>+</span></button>
               <span class="log-row__btn-space"></span>
@@ -103,7 +123,7 @@
         <el-color-picker-panel v-model="colorPopover.color" :predefine="predefineColors" :border="false" />
         <div class="mochi-color-actions">
           <el-button size="small" @click="closeColorPopover">キャンセル</el-button>
-          <el-button size="small" type="primary" @click="applyColor('selection')">選んだ行に付ける</el-button>
+          <el-button size="small" type="primary" @click="applyColor('selection')">選んだ行をこの色にする</el-button>
         </div>
       </div>
       <div v-else-if="colorPopover.row" @input="handleColorInput">
@@ -123,12 +143,14 @@
         </div>
       </div>
     </el-popover>
+    <select-by-condition ref="selectByCondition" :rows="visibleRows" @select="selectRows" />
   </el-card>
 </template>
 
 <script>
   import { toRaw } from 'vue';
   import draggable from 'vuedraggable';
+  import SelectByCondition from './SelectByCondition.vue';
   // 行のボタンとタグは el-button・el-tag のクラスだけを使うため、CSS を明示して読み込む
   import 'element-plus/es/components/button/style/css';
   import 'element-plus/es/components/tag/style/css';
@@ -154,6 +176,7 @@
     mixins: [common],
     components: {
       draggable,
+      SelectByCondition,
     },
     props: {
       initialCcfoliaLog: {
@@ -185,6 +208,8 @@
         // 選んでいる行（rowKey の集合）と、Shift+クリックで範囲を選ぶときの起点の行の rowKey
         selectedKeys: new Set(),
         selectAnchor: null,
+        // 選んだ行のあいだを↑↓で移動するときの、今いる行の rowKey
+        focusKey: null,
         // 選んだ行をまとめて動かしているときの行数（動かしていなければ 0。ほかの選んだ行を薄くするのに使う）
         multiDragCount: 0,
         // Mac は ⌘、ほかは Ctrl
@@ -227,7 +252,13 @@
           return;
         }
         el.classList.remove('is-flash');
-        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        // ページは、ログ全文の枠の上端が上に固定したバーのすぐ下に来る位置（scroll-margin-top）に合わせ、
+        // 行へは枠の中だけをスクロールする。行の scrollIntoView はページごと動かすため、
+        // 選択バー（↑↓）などの枠の見出しが画面の外に出てしまう
+        this.$el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        const body = this.$el.querySelector('.el-card__body');
+        const top = body.scrollTop + el.getBoundingClientRect().top - body.getBoundingClientRect().top - Math.max(0, (body.clientHeight - el.offsetHeight) / 2);
+        body.scrollTo({ top, behavior: 'smooth' });
         // 遠い行はスクロールに時間がかかるため、スクロールが止まってから枠を付ける
         // （scrollend は Safari が対応していないため、行の位置が動かなくなったかで調べる）
         const token = Symbol();
@@ -327,6 +358,8 @@
         // ボタン・名前（文字色）・見出しの入力欄・本文のリンクを押したときは選ばない
         if (event.target.closest('button, input, label, a, .speaker-name')) return;
         const key = rowKey(row);
+        // クリックした行を、↑↓で移動するときの今いる行にする（選びから外したときは、外れた行なので印は付かない）
+        this.focusKey = key;
         const isAdd = event.ctrlKey || event.metaKey;
         const rows = this.ccfoliaLog.rows;
         const anchorIndex = this.selectAnchor == null ? -1 : rows.findIndex(x => rowKey(x) === this.selectAnchor);
@@ -351,6 +384,28 @@
       clearSelection() {
         this.selectedKeys = new Set();
         this.selectAnchor = null;
+        this.focusKey = null;
+      },
+      // 選んだ行のあいだを移動する（step: 1 で次、-1 で前。端まで行ったら反対の端へ戻る）。
+      // 今いる行が無ければ、次なら最初、前なら最後の選んだ行へ移る
+      moveFocus(step) {
+        const rows = this.selectedRows;
+        if (rows.length === 0) return;
+        const index = this.focusIndex;
+        const next = index < 0
+          ? (step > 0 ? 0 : rows.length - 1)
+          : (index + step + rows.length) % rows.length;
+        this.focusKey = rowKey(rows[next]);
+        this.scrollToRow(rows[next]);
+      },
+      // 「条件で選ぶ」で当てはまった行を選ぶ（isAdd なら今の選択に足す）。最初の行まで移る
+      selectRows(rows, isAdd) {
+        const keys = rows.map(rowKey);
+        this.selectedKeys = new Set(isAdd ? [...this.selectedKeys, ...keys] : keys);
+        this.selectAnchor = keys[keys.length - 1] ?? null;
+        this.focusKey = keys[0] ?? null;
+        ElMessage({ type: 'success', message: `${rows.length}行を${isAdd ? '選択に足しました' : '選びました'}`, duration: 2000, grouping: true });
+        if (rows.length > 0) this.$nextTick(() => this.scrollToRow(rows[0]));
       },
       // 選んだ行を削除する（Ctrl+Z で元に戻せる）
       removeSelected() {
@@ -372,7 +427,8 @@
       // 入力欄で文字を消しているときや、文字色の設定を出しているときは何もしない
       handleSelectionKey(event) {
         if (this.selectedKeys.size === 0 || this.colorPopover.visible) return;
-        if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+        // ダイアログ（「条件で選ぶ」など）の中のキー操作は、ダイアログに任せる
+        if (event.target.closest?.('input, textarea, select, [contenteditable="true"], .el-overlay')) return;
         if (event.key === 'Escape') {
           this.clearSelection();
         } else if (event.key === 'Delete' || event.key === 'Backspace') {
@@ -553,7 +609,16 @@
         if (this.selectedKeys.size === 0) return [];
         return this.ccfoliaLog.rows.filter(row => this.selectedKeys.has(rowKey(row)) && this.isRowVisible(row));
       },
+      // 出力するタブの行と見出し（「条件で選ぶ」の対象）
+      visibleRows() {
+        return this.ccfoliaLog.rows.filter(this.isRowVisible);
+      },
       // 選んでいる行のうち、見出しでない行（文字色を変えられる行）
+      // 今いる行が、選んだ行の何番目か（0 始まり。今いる行が選んだ行に無ければ -1）
+      focusIndex() {
+        if (this.focusKey == null) return -1;
+        return this.selectedRows.findIndex(row => rowKey(row) === this.focusKey);
+      },
       selectedSpeechRows() {
         return this.selectedRows.filter(row => !row.is_divider);
       },
@@ -584,17 +649,23 @@
   }
 </script>
 <style>
-/* 上に固定したバーの下に、見出しごと収まる高さにして、行は枠の中でスクロールする */
+/* 上に固定したバーの下に、見出しごと収まる高さにして、行は枠の中でスクロールする。
+   枠の下端が画面の下端ぴったりだと、枠がまだ下に続いているように見えるため、下に少し余白を残す */
 .log-editor {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--mochi-toolbar-height, 0px));
+  height: calc(100vh - var(--mochi-toolbar-height, 0px) - 16px);
   min-height: 320px;
+  /* 行へ移るとき、枠の上端をバーのすぐ下に合わせる（scrollToRow） */
+  scroll-margin-top: var(--mochi-toolbar-height, 0px);
 }
+/* 枠の中を最後までスクロールしても、そのままページまでスクロールしない
+   （ページがいちばん下まで動くと、見出しが上に固定したバーの下に隠れるため。最終更新の欄は、枠の外でスクロールすれば見られる） */
 .log-editor > .el-card__body {
   flex: 1;
   min-height: 0;
   overflow-y: scroll;
+  overscroll-behavior: contain;
 }
 /* ログ全文の 1 行（行の間を少し空ける） */
 .log-editor__item {
@@ -627,6 +698,18 @@
   opacity: 0.95 !important;
   cursor: grabbing;
 }
+/* ログ全文の「?」の説明。横に長くならないよう幅に上限を付ける（吹き出しは body に置かれる） */
+.log-editor-help.el-popper {
+  max-width: min(420px, calc(100vw - 32px));
+  line-height: 1.6;
+}
+.log-editor-help__list {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.log-editor-help__list li + li {
+  margin-top: 4px;
+}
 /* 見出し。右に選んだ行の操作（選んでいないときは選び方の説明）を出す */
 .log-editor__header {
   display: flex;
@@ -658,6 +741,22 @@
 .log-editor .log-row.is-selected {
   background-image: linear-gradient(var(--el-color-primary-light-8), var(--el-color-primary-light-8));
   box-shadow: inset 0 0 0 2px var(--el-color-primary-light-3);
+}
+/* 選んだ行のうち、↑↓で移動したときの今いる行は、枠を濃く太くする */
+.log-editor .log-row.is-selected.is-current {
+  box-shadow: inset 0 0 0 3px var(--el-color-primary);
+}
+.log-selection__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.log-selection__position {
+  min-width: 4em;
+  font-size: 12px;
+  text-align: center;
+  color: var(--el-text-color-regular);
+  font-variant-numeric: tabular-nums;
 }
 /* 選んだ行をまとめて動かしている間は、掴んだ行のほかの選んだ行を薄くする */
 .is-multi-dragging .log-editor__item:not(.sortable-ghost) .log-row.is-selected {
