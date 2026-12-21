@@ -65,6 +65,7 @@ yarn test:update                # スナップショットを更新
 - `src/classes/log_row.js` — ログ 1 行を表すクラス
 - `src/classes/color_code.js` — 入力された文字列を色コード（`#rrggbb`）として読む
 - `src/classes/dice_summary.js` — ダイス結果の集計（発言者ごと・結果ごとの回数、成功率、コピー用のテキスト、ロールの本文からの技能名の取り出し）
+- `src/classes/log_continuation.js` — ログの追加で、追加するログのどこからが読み込み済みのログの続きかを探す（末尾の行と同じ並びを探す）
 - `src/mixins/analyze.js` — ココフォリアのログ HTML の解析、ダイス結果の判定
 - `src/mixins/common.js` — 共通定数（色のプリセット、対応 TRPG システムとダイス判定の定義）
 - `src/styles/theme.css` — 画面の配色（favicon のふくろうに合わせた緑）。Element Plus の色は CSS 変数で上書きしているため、コンポーネントの CSS にも色を直接書かず `var(--el-color-primary)` などを使う。塗りつぶしの緑のボタン（`type="primary"`）は、ここで葉っぱの形（向かい合う角だけ丸める）にしている

@@ -172,6 +172,7 @@
   import SpeakerColorSetting from './SpeakerColorSetting.vue';
   import LogEditor from './LogEditor.vue';
   import LogSeconds from './LogSeconds.vue';
+  import { findContinuation } from '../classes/log_continuation';
   import Histories from './Histories.vue';
   import LogPreview from './LogPreview.vue';
   import CcfoliaLog from '../classes/ccfolia_log';
@@ -489,7 +490,9 @@
           const { ccfoliaLog, uniqTabs } = result;
           this.ccfoliaLogSecond = ccfoliaLog;
           this.selectedOutputTabsSecond = uniqTabs;
-          this.$refs.logSeconds.visible = true;
+          // 読み込み済みのログの続きと思われる行から最後までを選んで開く
+          const continuation = findContinuation(this.ccfoliaLog.rows, ccfoliaLog.rows);
+          this.$refs.logSeconds.open(continuation, ccfoliaLog.rows.length);
           // ログの追加ダイアログの表示が終わるまで読み込み中の表示を残す
           await this.$nextTick();
         } finally {

@@ -1,8 +1,9 @@
 <template>
   <div>
-    <el-dialog title="ログの追加" v-model="visible" width="80%" :close-on-click-modal="false" top="10vh">
-      <div style="height:60vh; overflow-y:scroll;">
-        <div v-for="(row, index) in ccfoliaLog.rows" :key="index" class="my-1">
+    <el-dialog title="ログの追加" v-model="visible" width="80%" :close-on-click-modal="false" top="10vh" @opened="scrollToStart">
+      <p class="log-seconds__guide">{{ guideText }}</p>
+      <div ref="rows" style="height:60vh; overflow-y:scroll;">
+        <div v-for="(row, index) in ccfoliaLog.rows" :key="index" class="my-1" :data-index="index">
           <div v-if="!row.is_divider" :style="`color:${row.color};background-color:${backgroundColor(index)}`" class="log-row">
             <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
                  el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
@@ -19,6 +20,7 @@
               <div class="log-row__body"><span v-html="row.body"></span><span v-if="row.is_secret" class="el-tag el-tag--warning el-tag--small el-tag--light log-row__secret"><span class="el-tag__content">シークレットダイス</span></span></div>
             </div>
           </div>
+          <div v-if="continuation && index == continuation.matchedIndex" class="log-seconds__matched">ここまでは読み込み済みのログと同じ</div>
         </div>
       </div>
       <template #footer>
@@ -56,9 +58,44 @@
         fromIndex: null,
         toIndex: null,
         beforeIndex: null,
+        // 続きと思われる位置（log_continuation.js の findContinuation の結果）
+        continuation: null,
       }
     },
+    computed: {
+      guideText() {
+        if (this.continuation == null) return '範囲の最初と最後の行のボタンを押して、追加する行を選んでください。';
+        if (this.continuation.startIndex == null) return 'このログは、すべて読み込み済みのログと同じ行のようです。';
+        return '読み込み済みのログの続きと思われる行から最後までを選んでいます。違うときは、行のボタンで選び直してください。';
+      },
+    },
     methods: {
+      /**
+       * ダイアログを開く。続きと思われる位置があれば、そこから最後までを選んでおく
+       * @param {{matchedIndex: number, startIndex: number|null}|null} continuation
+       * @param {number} rowCount 追加するログの行数
+       */
+      open(continuation, rowCount) {
+        this.reset();
+        this.continuation = continuation;
+        if (continuation?.startIndex != null) {
+          this.fromIndex = continuation.startIndex;
+          this.toIndex = rowCount - 1;
+          // 次にボタンを押した行から最後の行までを選ぶ（範囲の最初を選び直せる）
+          this.beforeIndex = this.toIndex;
+        }
+        this.visible = true;
+      },
+      // 続きの最初の行（なければ読み込み済みと同じ最後の行）が見えるところまで動かす
+      scrollToStart() {
+        const index = this.continuation?.startIndex ?? this.continuation?.matchedIndex;
+        if (index == null) return;
+        const container = this.$refs.rows;
+        const row = container?.querySelector(`[data-index="${index}"]`);
+        if (row == null) return;
+        // 直前の行も少し見えるようにする
+        container.scrollTop += row.getBoundingClientRect().top - container.getBoundingClientRect().top - container.clientHeight / 3;
+      },
       // リセットする
       reset() {
         this.fromIndex = null;
@@ -101,9 +138,23 @@
       initialCcfoliaLog: function(val) {
         this.ccfoliaLog = val;
       },
-      visible() {
-        this.reset();
-      }
     },
   }
 </script>
+
+<style scoped>
+.log-seconds__guide {
+  margin: 0 0 8px;
+  font-size: 0.9em;
+  color: var(--el-text-color-secondary);
+}
+/* 読み込み済みのログと同じ最後の行の下に出す区切り */
+.log-seconds__matched {
+  margin-top: 4px;
+  padding-top: 2px;
+  border-top: 2px dashed var(--el-color-primary);
+  font-size: 0.8em;
+  color: var(--el-color-primary);
+  text-align: center;
+}
+</style>
