@@ -10,10 +10,19 @@ export const DICE_RESULT = new RegExp(String.raw`^(.*)\((.*)\)( *${BONUS_DICE})�
 
 // 繰り返しロール（「x5 CCB<=50」など）の 1 回分「#番号 (ダイス) ＞ 結果」（$1: 番号、$2: 結果）。
 // ココフォリアのログでは「#番号」と結果の間が改行、整形したログを読み込み直すと空白になる
-export const REPEAT_ROLL = new RegExp(String.raw`#(\d+)\s+(\(.*\) *${BONUS_DICE}＞ .*)`, 'g');
+// フタリソウサの結果は「DT(3,7) ＞ 成功」のようにコマンド名から始まるため、「(」の前の文字も許す
+export const REPEAT_ROLL = new RegExp(String.raw`#(\d+)\s+([^\s(]*\(.*\) *${BONUS_DICE}＞ .*)`, 'g');
+
+// フタリソウサの判定の結果「DT(3,7) ＞ 成功」「3AS10>=3[5](2,5,9) ＞ スペシャル（…）」（$1: 前の文、$2: 結果）。
+// ログの本文では「>」が「&gt;」と書かれている
+const FUTARISOUSA_RESULT = /^(.*?)(\d*(?:DT6?|AS(?:10)?)(?:(?:>|&gt;)=\d+)?(?:\[[\d,]+\])?\([\d,]+\) ＞ .*)/im;
+
+// マギカロギアの結果「(2D6>=5) ＞ 12[6,6] ＞ 12 ＞ スペシャル(魔力1D6点か変調1つ回復) ＞ 闇の魔素2が発生」（$1: 前の文、$2: 結果）。
+// スペシャルの説明の「(…)」のあとにも「＞」が続くため、最初の「(…) ＞」から枠にする
+const MAGICALOGIA_RESULT = /^(.*?)(\([^()\n]*\) ＞(?<!＜[^＞\n]*＞) .*)/m;
 
 // 整形するシステム（ほかのシステムは本文をそのまま出力する）
-const FORMATTED_SYSTEMS = ['coc6', 'coc7', 'emoklore', 'insane', 'shinobigami'];
+const FORMATTED_SYSTEMS = ['coc6', 'coc7', 'emoklore', 'insane', 'shinobigami', 'futarisousa', 'magicalogia'];
 
 // 旧形式のログで、コマンドの次の行の先頭に書かれるシステム名
 const OLD_FORMAT_DICE_TEXTS = { coc6: 'Cthulhu', coc7: 'Cthulhu7th' };
@@ -97,7 +106,13 @@ export default class LogRow {
         return this.body.replace(new RegExp(`(.*)\\n${oldDiceText} : (.*)`), `$1<br>\n<span class="dice ${diceText}">${oldDiceText} : $2\n</span>`);
       }
     }
-    if(system == "emoklore" || system == "insane" || system == "shinobigami") {
+    if(system == "futarisousa" && FUTARISOUSA_RESULT.test(this.body)) {
+      return this.body.replace(FUTARISOUSA_RESULT, `$1<br>\n<span class="dice ${diceText}">$2</span>`);
+    }
+    if(system == "magicalogia" && MAGICALOGIA_RESULT.test(this.body)) {
+      return this.body.replace(MAGICALOGIA_RESULT, `$1<br>\n<span class="dice ${diceText}">$2</span>`);
+    }
+    if(FORMATTED_SYSTEMS.includes(system)) {
       const dareq = /(.*)\((.*)\) ＞ \((.*)\) ＞ (.*)/;
       if(dareq.test(this.body)) {
         return this.body.replace(dareq, `$1<br>\n<span class="dice ${diceText}">($2) ＞ ($3) ＞ $4</span>`);

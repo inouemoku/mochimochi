@@ -92,7 +92,7 @@ yarn test:update                # スナップショットを更新
 - ログの 1 行ごとに描く部分（`LogEditor.vue`・`LogSeconds.vue` の行）には Element Plus のコンポーネントを置かない。ログは 1 万行近くになることがあり、コンポーネントの数だけ表示が重くなる。el-button などと同じクラスを付けた普通の要素で描く（アイコンは SVG を直接書く）。
 - ログ全文の行を変更する操作は、Ctrl+Z で元に戻せるよう履歴（`src/classes/edit_history.js`）に記録する。`LogEditor.vue` では `editRows(操作名, 変更処理)` で囲む。履歴は行の参照を持つだけなので、見出し以外の行の中身を画面で書き換える機能を足すときは、記録する内容も見直す（文字色は `changeRowsColor` で変える前の色を覚えている。色を選びながら行に反映する場合は、確定したときに `rowsColorEntry` や `changeRowsColor` で 1 件だけ記録する。色を選んでいる途中に Ctrl+Z を押されたら、元に戻す前に途中の色を戻して閉じる）。
 - `v-for` やドラッグで並べ替える行の key に配列の位置（index）を使わない。行を挿入・並べ替えたときに表示がずれる（`LogEditor.vue` の `rowKey` を参照）。
-- 対応 TRPG システム（現在は coc6 / coc7 / emoklore / insane / shinobigami / other）を追加・変更するときは、`src/mixins/common.js` の `systems` と `src/mixins/analyze.js` のダイス判定を合わせて更新する。ログを読み込んだあとにシステムを変えたときは、本文から判定し直している（`judgeDiceRows`）ため、判定は本文だけから決まるようにする。
+- 対応 TRPG システム（現在は coc6 / coc7 / emoklore / insane / shinobigami / futarisousa / magicalogia / other）を追加・変更するときは、`src/mixins/common.js` の `systems` と `src/mixins/analyze.js` のダイス判定を合わせて更新する。ログを読み込んだあとにシステムを変えたときは、本文から判定し直している（`judgeDiceRows`）ため、判定は本文だけから決まるようにする。
 - ココフォリアのログ形式は、旧形式と新形式（タブ名の表記など）の両方に対応している。解析処理を変更するときは、どちらの形式も壊さないようにする。
 - ユーザーから見える機能追加や不具合修正をしたら、`src/components/Histories.vue` の `histories` の **先頭** に `{ date: 'YYYY-MM-DD', text: '変更内容' }` を追加する（先頭の日付が「最終更新」として表示される）。
 

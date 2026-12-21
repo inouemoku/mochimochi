@@ -107,6 +107,36 @@ export default {
             { resultKey: 'failed', name: '失敗', class: 'failed' },
           ]
         },
+        // 結果の後ろに説明が付くことがある（「成功（余裕1点と、探偵から助手への感情を獲得）」など）
+        { key: 'futarisousa', prefix: '【フタリソウサ】', name: 'フタリソウサ', diceText: 'FutariSousa',
+          diceResults: [
+            { key: 'special', name: 'スペシャル' },
+            { key: 'success', name: '成功' },
+            { key: 'failed', name: '失敗' },
+            { key: 'famble', name: 'ファンブル' }
+          ],
+          diceTypes: [
+            { resultKey: 'famble', name: 'ファンブル', class: 'failed' },
+            { resultKey: 'special', name: 'スペシャル', class: 'success' },
+            { resultKey: 'success', name: '成功', class: 'success' },
+            { resultKey: 'failed', name: '失敗', class: 'failed' },
+          ]
+        },
+        // ゾロ目のときは結果の後ろに「＞ 星の魔素2が発生」などが付く
+        { key: 'magicalogia', prefix: '【マギカロギア】', name: 'マギカロギア', diceText: 'MagicaLogia',
+          diceResults: [
+            { key: 'special', name: 'スペシャル' },
+            { key: 'success', name: '成功' },
+            { key: 'failed', name: '失敗' },
+            { key: 'famble', name: 'ファンブル' }
+          ],
+          diceTypes: [
+            { resultKey: 'famble', name: 'ファンブル', class: 'failed' },
+            { resultKey: 'special', name: 'スペシャル', class: 'success' },
+            { resultKey: 'success', name: '成功', class: 'success' },
+            { resultKey: 'failed', name: '失敗', class: 'failed' },
+          ]
+        },
         { key: 'other', prefix: '', name: 'その他', diceText: '', diceResults: [], diceTypes: []}
       ],
     }

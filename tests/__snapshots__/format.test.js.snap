@@ -3761,6 +3761,987 @@ exports[`new/coc7.html > 解析結果 1`] = `
 }
 `;
 
+exports[`new/futarisousa.html > 整形したログを再度読み込んだ解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "探偵",
+    "助手",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": "0",
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    事件の概要<br>テスト用の事件です。 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    DT 【観察】 
+DT(3,7) ＞ 成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    3DT 【推理】 
+3DT(2,6,9) ＞ スペシャル（助手の余裕を1点獲得） 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "スペシャル",
+        "resultKey": "special",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    1DT6 
+1DT6(1) ＞ ファンブル（変調を受け、助手の心労が1点上昇） 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    AS 【聞き込み】 
+AS(4,2) ＞ 成功（余裕1点と、探偵から助手への感情を獲得） 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    1AS10 
+1AS10(3) ＞ 失敗 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    AS&gt;=5[5] 
+AS&gt;=5[5](5,1) ＞ スペシャル（余裕2点と、探偵から助手への感情を獲得） 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "スペシャル",
+        "resultKey": "special",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    sDT 
+DT(2,3) ＞ 失敗 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    EVS 現場にて
+(5) ＞ テスト用のイベント 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 DT
+#1 DT(3,5) ＞ 成功
+#2 DT(1,1) ＞ ファンブル（変調を受け、助手の心労が1点上昇）
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "1",
+          "result": "DT(3,5) ＞ 成功",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "ファンブル",
+            "resultKey": "famble",
+          },
+          "number": "2",
+          "result": "DT(1,1) ＞ ファンブル（変調を受け、助手の心労が1点上昇）",
+        },
+      ],
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "探偵",
+    "助手",
+  ],
+  "system": "futarisousa",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": ".main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【フタリソウサ】futarisousa",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
+exports[`new/futarisousa.html > 解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "探偵",
+    "助手",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": 0,
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    事件の概要<br>テスト用の事件です。 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    DT 【観察】 DT(3,7) ＞ 成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    3DT 【推理】 3DT(2,6,9) ＞ スペシャル（助手の余裕を1点獲得） 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "スペシャル",
+        "resultKey": "special",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    1DT6 1DT6(1) ＞ ファンブル（変調を受け、助手の心労が1点上昇） 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    AS 【聞き込み】 AS(4,2) ＞ 成功（余裕1点と、探偵から助手への感情を獲得） 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    1AS10 1AS10(3) ＞ 失敗 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    AS&gt;=5[5] AS&gt;=5[5](5,1) ＞ スペシャル（余裕2点と、探偵から助手への感情を獲得） 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "スペシャル",
+        "resultKey": "special",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    sDT DT(2,3) ＞ 失敗 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "助手",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    EVS 現場にて(5) ＞ テスト用のイベント 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 DT #1
+DT(3,5) ＞ 成功
+
+#2
+DT(1,1) ＞ ファンブル（変調を受け、助手の心労が1点上昇）
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "1",
+          "result": "DT(3,5) ＞ 成功",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "ファンブル",
+            "resultKey": "famble",
+          },
+          "number": "2",
+          "result": "DT(1,1) ＞ ファンブル（変調を受け、助手の心労が1点上昇）",
+        },
+      ],
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "探偵",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "探偵",
+    "助手",
+  ],
+  "system": "futarisousa",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": "main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【フタリソウサ】futarisousa",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
+exports[`new/magicalogia.html > 整形したログを再度読み込んだ解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "AAA",
+    "BBB",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": "0",
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    魔法書の情報<br>テスト用の魔法書です。 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=5 【星の特技】 
+(2D6&gt;=5) ＞ 7[3,4] ＞ 7 ＞ 成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=6 【獣の特技】 
+(2D6&gt;=6) ＞ 8[4,4] ＞ 8 ＞ 成功 ＞ 獣の魔素2が発生 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=5 
+(2D6&gt;=5) ＞ 12[6,6] ＞ 12 ＞ スペシャル(魔力1D6点か変調1つ回復) ＞ 闇の魔素2が発生 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "スペシャル",
+        "resultKey": "special",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=5 
+(2D6&gt;=5) ＞ 2[1,1] ＞ 2 ＞ ファンブル ＞ 星の魔素2が発生 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6+1&gt;=9 
+(2D6+1&gt;=9) ＞ 6[2,4]+1 ＞ 7 ＞ 失敗 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    s2D6&gt;=5 
+(2D6&gt;=5) ＞ 9[3,6] ＞ 9 ＞ 成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    ST シーン表
+(7) ＞ テスト用のシーン 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 2D6&gt;=5
+#1 (2D6&gt;=5) ＞ 4[1,3] ＞ 4 ＞ 失敗
+#2 (2D6&gt;=5) ＞ 10[5,5] ＞ 10 ＞ 成功 ＞ 歌の魔素2が発生
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "1",
+          "result": "(2D6&gt;=5) ＞ 4[1,3] ＞ 4 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "2",
+          "result": "(2D6&gt;=5) ＞ 10[5,5] ＞ 10 ＞ 成功 ＞ 歌の魔素2が発生",
+        },
+      ],
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "AAA",
+    "BBB",
+  ],
+  "system": "magicalogia",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": ".main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【マギカロギア】magicalogia",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
+exports[`new/magicalogia.html > 解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "AAA",
+    "BBB",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": 0,
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    魔法書の情報<br>テスト用の魔法書です。 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=5 【星の特技】 (2D6&gt;=5) ＞ 7[3,4] ＞ 7 ＞ 成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=6 【獣の特技】 (2D6&gt;=6) ＞ 8[4,4] ＞ 8 ＞ 成功 ＞ 獣の魔素2が発生 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=5 (2D6&gt;=5) ＞ 12[6,6] ＞ 12 ＞ スペシャル(魔力1D6点か変調1つ回復) ＞ 闇の魔素2が発生 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "スペシャル",
+        "resultKey": "special",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6&gt;=5 (2D6&gt;=5) ＞ 2[1,1] ＞ 2 ＞ ファンブル ＞ 星の魔素2が発生 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    2D6+1&gt;=9 (2D6+1&gt;=9) ＞ 6[2,4]+1 ＞ 7 ＞ 失敗 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    s2D6&gt;=5 (2D6&gt;=5) ＞ 9[3,6] ＞ 9 ＞ 成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    ST シーン表(7) ＞ テスト用のシーン 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "GM",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 2D6&gt;=5 #1
+(2D6&gt;=5) ＞ 4[1,3] ＞ 4 ＞ 失敗
+
+#2
+(2D6&gt;=5) ＞ 10[5,5] ＞ 10 ＞ 成功 ＞ 歌の魔素2が発生
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "1",
+          "result": "(2D6&gt;=5) ＞ 4[1,3] ＞ 4 ＞ 失敗",
+        },
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "成功",
+            "resultKey": "success",
+          },
+          "number": "2",
+          "result": "(2D6&gt;=5) ＞ 10[5,5] ＞ 10 ＞ 成功 ＞ 歌の魔素2が発生",
+        },
+      ],
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "AAA",
+    "BBB",
+  ],
+  "system": "magicalogia",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": "main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【マギカロギア】magicalogia",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
 exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 1`] = `
 {
   "default_body_color": "#333",

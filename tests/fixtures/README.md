@@ -12,7 +12,7 @@
 
 `<システム>.html` とする。システムは `src/mixins/common.js` の `systems` の key に合わせる。
 
-- `coc6.html` / `coc7.html` / `emoklore.html` / `insane.html` / `shinobigami.html` / `other.html`
+- `coc6.html` / `coc7.html` / `emoklore.html` / `insane.html` / `shinobigami.html` / `futarisousa.html` / `magicalogia.html` / `other.html`
 
 同じシステムで複数用意する場合は `coc6-secret.html` のように後ろに説明を付ける。
 
