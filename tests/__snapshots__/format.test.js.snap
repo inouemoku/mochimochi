@@ -3212,6 +3212,555 @@ exports[`new/coc6-repeat.html > 解析結果 1`] = `
 }
 `;
 
+exports[`new/coc7.html > 整形したログを再度読み込んだ解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "AAA",
+    "BBB",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": "0",
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    新クトゥルフ神話TRPG<br>「テストシナリオ」 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50 【目星】 
+(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 9 ＞ 9 ＞ イクストリーム成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "イクストリーム成功",
+        "resultKey": "extreme_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50 【聞き耳】 
+(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 20 ＞ 20 ＞ ハード成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "ハード成功",
+        "resultKey": "hard_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC1&lt;=60 【図書館】 
+(1D100&lt;=60) ボーナス・ペナルティダイス[1] ＞ 45, 75 ＞ 45 ＞ レギュラー成功 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC-1&lt;=40 【回避】 
+(1D100&lt;=40) ボーナス・ペナルティダイス[-1] ＞ 97, 37 ＞ 97 ＞ ファンブル 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50 【幸運】 
+(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 1 ＞ 1 ＞ クリティカル 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "クリティカル",
+        "resultKey": "critical",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50H 【説得】 
+(1D100&lt;=25) ボーナス・ペナルティダイス[0] ＞ 30 ＞ 30 ＞ 失敗 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CBR(50,20) 【応急手当】 
+(1d100&lt;=50,20) ＞ 30[レギュラー成功,失敗] ＞ 部分的成功 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC 【ペナルティなし】 
+(1D100) ＞ 42 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    sCC&lt;=70 【心理学】 
+(1D100&lt;=70) ボーナス・ペナルティダイス[0] ＞ 55 ＞ 55 ＞ レギュラー成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 CC&lt;=50 目星
+#1 (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 12 ＞ 12 ＞ ハード成功
+#2 (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 80 ＞ 80 ＞ 失敗
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "ハード成功",
+            "resultKey": "hard_success",
+          },
+          "number": "1",
+          "result": "(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 12 ＞ 12 ＞ ハード成功",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "2",
+          "result": "(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 80 ＞ 80 ＞ 失敗",
+        },
+      ],
+      "dice_type": {
+        "class": "success",
+        "name": "ハード成功",
+        "resultKey": "hard_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "AAA",
+    "BBB",
+  ],
+  "system": "coc7",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": ".main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【CoC】coc7",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
+exports[`new/coc7.html > 解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "AAA",
+    "BBB",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": 0,
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+    新クトゥルフ神話TRPG<br>「テストシナリオ」 
+  ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50 【目星】 (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 9 ＞ 9 ＞ イクストリーム成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "イクストリーム成功",
+        "resultKey": "extreme_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50 【聞き耳】 (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 20 ＞ 20 ＞ ハード成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "ハード成功",
+        "resultKey": "hard_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC1&lt;=60 【図書館】 (1D100&lt;=60) ボーナス・ペナルティダイス[1] ＞ 45, 75 ＞ 45 ＞ レギュラー成功 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC-1&lt;=40 【回避】 (1D100&lt;=40) ボーナス・ペナルティダイス[-1] ＞ 97, 37 ＞ 97 ＞ ファンブル 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50 【幸運】 (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 1 ＞ 1 ＞ クリティカル 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "クリティカル",
+        "resultKey": "critical",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC&lt;=50H 【説得】 (1D100&lt;=25) ボーナス・ペナルティダイス[0] ＞ 30 ＞ 30 ＞ 失敗 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CBR(50,20) 【応急手当】 (1d100&lt;=50,20) ＞ 30[レギュラー成功,失敗] ＞ 部分的成功 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    CC 【ペナルティなし】 (1D100) ＞ 42 
+  ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    sCC&lt;=70 【心理学】 (1D100&lt;=70) ボーナス・ペナルティダイス[0] ＞ 55 ＞ 55 ＞ レギュラー成功 
+  ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": true,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+    {
+      "body": "
+    x2 CC&lt;=50 目星 #1
+(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 12 ＞ 12 ＞ ハード成功
+
+#2
+(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 80 ＞ 80 ＞ 失敗
+  ",
+      "color": "#c39143",
+      "dice_rolls": [
+        {
+          "dice_type": {
+            "class": "success",
+            "name": "ハード成功",
+            "resultKey": "hard_success",
+          },
+          "number": "1",
+          "result": "(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 12 ＞ 12 ＞ ハード成功",
+        },
+        {
+          "dice_type": {
+            "class": "failed",
+            "name": "失敗",
+            "resultKey": "failed",
+          },
+          "number": "2",
+          "result": "(1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 80 ＞ 80 ＞ 失敗",
+        },
+      ],
+      "dice_type": {
+        "class": "success",
+        "name": "ハード成功",
+        "resultKey": "hard_success",
+      },
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "main",
+    },
+  ],
+  "selectedNameTabs": [
+    "AAA",
+    "BBB",
+  ],
+  "system": "coc7",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": "main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【CoC】coc7",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
 exports[`old/coc6.html > 整形したログを再度読み込んだ解析結果 1`] = `
 {
   "default_body_color": "#333",
@@ -4797,6 +5346,491 @@ Cthulhu : (1D10) ＞ 5
     "雑談",
     "秘匿(PL1,KP)",
     "秘匿(KP,PL2)",
+  ],
+}
+`;
+
+exports[`old/coc7.html > 整形したログを再度読み込んだ解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "AAA",
+    "BBB",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": "0",
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+        新クトゥルフ神話TRPG<br>「テストシナリオ」 
+      ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50 【目星】 
+Cthulhu7th : (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 9 ＞ 9 ＞ イクストリーム成功
+
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "イクストリーム成功",
+        "resultKey": "extreme_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50 【聞き耳】 
+Cthulhu7th : (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 20 ＞ 20 ＞ ハード成功
+
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "ハード成功",
+        "resultKey": "hard_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC1&lt;=60 【図書館】 
+Cthulhu7th : (1D100&lt;=60) ボーナス・ペナルティダイス[1] ＞ 45, 75 ＞ 45 ＞ レギュラー成功
+
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC-1&lt;=40 【回避】 
+Cthulhu7th : (1D100&lt;=40) ボーナス・ペナルティダイス[-1] ＞ 97, 37 ＞ 97 ＞ ファンブル
+
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50 【幸運】 
+Cthulhu7th : (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 1 ＞ 1 ＞ クリティカル
+
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "クリティカル",
+        "resultKey": "critical",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50H 【説得】 
+Cthulhu7th : (1D100&lt;=25) ボーナス・ペナルティダイス[0] ＞ 30 ＞ 30 ＞ 失敗
+
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CBR(50,20) 【応急手当】 
+Cthulhu7th : (1d100&lt;=50,20) ＞ 30[レギュラー成功,失敗] ＞ 部分的成功
+
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "部分的成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC 【ペナルティなし】 
+Cthulhu7th : (1D100) ＞ 42
+
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        sCC&lt;=70 【心理学】 
+Cthulhu7th : (1D100&lt;=70) ボーナス・ペナルティダイス[0] ＞ 55 ＞ 55 ＞ レギュラー成功
+
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": true,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+  ],
+  "selectedNameTabs": [
+    "AAA",
+    "BBB",
+  ],
+  "system": "coc7",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": ".main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【CoC】coc7",
+  "uniqTabs": [
+    "メイン",
+  ],
+}
+`;
+
+exports[`old/coc7.html > 解析結果 1`] = `
+{
+  "default_body_color": "#333",
+  "divider_color": "#000",
+  "header_color1": "#000",
+  "header_color2": "#2E9BB1",
+  "is_change_default_body_color": false,
+  "link_color": "#fff",
+  "names": [
+    "AAA",
+    "BBB",
+  ],
+  "rows": [
+    {
+      "body": "1日目",
+      "color": null,
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": true,
+      "is_oneline": null,
+      "is_secret": null,
+      "key": 0,
+      "name": "1",
+      "replaced_tab_name": null,
+      "tab_name": null,
+    },
+    {
+      "body": "
+        新クトゥルフ神話TRPG<br>「テストシナリオ」 
+      ",
+      "color": "#888888",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": true,
+      "is_secret": false,
+      "key": null,
+      "name": "KP",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50 【目星】 
+Cthulhu7th : (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 9 ＞ 9 ＞ イクストリーム成功
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "イクストリーム成功",
+        "resultKey": "extreme_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50 【聞き耳】 
+Cthulhu7th : (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 20 ＞ 20 ＞ ハード成功
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "ハード成功",
+        "resultKey": "hard_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC1&lt;=60 【図書館】 
+Cthulhu7th : (1D100&lt;=60) ボーナス・ペナルティダイス[1] ＞ 45, 75 ＞ 45 ＞ レギュラー成功
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC-1&lt;=40 【回避】 
+Cthulhu7th : (1D100&lt;=40) ボーナス・ペナルティダイス[-1] ＞ 97, 37 ＞ 97 ＞ ファンブル
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "ファンブル",
+        "resultKey": "famble",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50 【幸運】 
+Cthulhu7th : (1D100&lt;=50) ボーナス・ペナルティダイス[0] ＞ 1 ＞ 1 ＞ クリティカル
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "クリティカル",
+        "resultKey": "critical",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC&lt;=50H 【説得】 
+Cthulhu7th : (1D100&lt;=25) ボーナス・ペナルティダイス[0] ＞ 30 ＞ 30 ＞ 失敗
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "failed",
+        "name": "失敗",
+        "resultKey": "failed",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CBR(50,20) 【応急手当】 
+Cthulhu7th : (1d100&lt;=50,20) ＞ 30[レギュラー成功,失敗] ＞ 部分的成功
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "部分的成功",
+        "resultKey": "success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        CC 【ペナルティなし】 
+Cthulhu7th : (1D100) ＞ 42
+      ",
+      "color": "#e4ab9b",
+      "dice_rolls": null,
+      "dice_type": null,
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": false,
+      "key": null,
+      "name": "BBB",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+    {
+      "body": "
+        sCC&lt;=70 【心理学】 
+Cthulhu7th : (1D100&lt;=70) ボーナス・ペナルティダイス[0] ＞ 55 ＞ 55 ＞ レギュラー成功
+      ",
+      "color": "#c39143",
+      "dice_rolls": null,
+      "dice_type": {
+        "class": "success",
+        "name": "レギュラー成功",
+        "resultKey": "regular_success",
+      },
+      "is_divider": null,
+      "is_oneline": false,
+      "is_secret": true,
+      "key": null,
+      "name": "AAA",
+      "replaced_tab_name": "メイン",
+      "tab_name": "メイン",
+    },
+  ],
+  "selectedNameTabs": [
+    "AAA",
+    "BBB",
+  ],
+  "system": "coc7",
+  "tabs": [
+    {
+      "background_color": "#fff",
+      "key": "main",
+      "line_color": "#fff",
+      "name": "メイン",
+    },
+  ],
+  "title": "【CoC】coc7",
+  "uniqTabs": [
+    "メイン",
   ],
 }
 `;

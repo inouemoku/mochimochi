@@ -92,6 +92,35 @@ describe('ダイスの判定', () => {
     expect(judge('CCB&lt;=50 ＜目星＞ (1D100&lt;=50) ＞ 25 ＞ 成功'))
       .toBe('CCB&lt;=50 ＜目星＞ <br>\n<span class="dice success">(1D100&lt;=50) ＞ 25 ＞ 成功</span>');
   });
+
+  // BCDice の出力のうち、定義に足した結果
+  const judgeType = (systemKey, body) => {
+    const row = LogRow.fromObject({ body });
+    createContext(systemKey).judgeDiceRows([row]);
+    return row.dice_type?.resultKey;
+  };
+
+  it('6版の抵抗表ロールの「自動成功」「自動失敗」を判定する', () => {
+    expect(judgeType('coc6', 'RESB(12) (1d100&lt;=110) ＞ 自動成功')).toBe('success');
+    expect(judgeType('coc6', 'RESB(-10) (1d100&lt;=0) ＞ 自動失敗')).toBe('failed');
+  });
+
+  it('エモクロアのダイスの数が 0 以下のときの「確定失敗」を判定する', () => {
+    expect(judgeType('emoklore', '1DM&lt;=5E-1 (1DM&lt;=5E-1) ＞ ダイス数が0以下 ＞ 確定失敗')).toBe('failed');
+  });
+
+  it('7版の「ボーナス・ペナルティダイス」の入ったロールを整形し、整形したログを読み込み直しても同じになる', () => {
+    const body = 'CC1&lt;=60 【図書館】 (1D100&lt;=60) ボーナス・ペナルティダイス[1] ＞ 45, 75 ＞ 45 ＞ レギュラー成功';
+    const row = LogRow.fromObject({ body });
+    createContext('coc7').judgeDiceRows([row]);
+    expect(row.dice_type.resultKey).toBe('regular_success');
+    const formatted = row.formatBySystem('coc7', false);
+    expect(formatted).toBe('CC1&lt;=60 【図書館】 <br>\n<span class="dice success">(1D100&lt;=60) ボーナス・ペナルティダイス[1] ＞ 45, 75 ＞ 45 ＞ レギュラー成功</span>');
+    // 整形済みのログを読み込み直したときと同じく、枠を外した本文から整形し直す
+    const reread = LogRow.fromObject({ body: formatted.replace(/<br>\n<span class="dice[^"]*">(.*)<\/span>/, '$1') });
+    createContext('coc7').judgeDiceRows([reread]);
+    expect(reread.formatBySystem('coc7', false)).toBe(formatted);
+  });
 });
 
 describe.each(fixtures)('$format/$file', ({ format, file, name }) => {

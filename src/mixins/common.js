@@ -28,7 +28,10 @@ export default {
             { resultKey: 'special', name: 'スペシャル', class: 'success' },
             { resultKey: 'success', name: '成功', class: 'success' },
             { resultKey: 'success', name: '部分的成功', class: 'success' },
+            // 抵抗表ロール（RESB）で目標値が 95 を超える・5 未満のとき
+            { resultKey: 'success', name: '自動成功', class: 'success' },
             { resultKey: 'failed', name: '失敗', class: 'failed' },
+            { resultKey: 'failed', name: '自動失敗', class: 'failed' },
             { resultKey: 'failed', name: '故障', class: 'failed' },
           ]
         },
@@ -71,6 +74,8 @@ export default {
             { resultKey: 'double', name: '成功数2 ダブル', class: 'success'  },
             { resultKey: 'success', name: '成功数1 成功', class: 'success'  },
             { resultKey: 'failed', name: '成功数0 失敗', class: 'failed' },
+            // ダイスの数が 0 以下のとき（「ダイス数が0以下 ＞ 確定失敗」）
+            { resultKey: 'failed', name: '確定失敗', class: 'failed' },
             { resultKey: 'famble', name: '成功数-[0-9]+ ファンブル', class: 'failed' }
           ]
         },

@@ -1,16 +1,22 @@
+// 新クトゥルフ神話TRPG(7版)のロールで「(ダイス)」と「＞」の間に入る「ボーナス・ペナルティダイス[0]」
+const BONUS_DICE = String.raw`(?:ボーナス・ペナルティダイス\[-?\d+\] *)?`;
+
 // ダイスの結果「(ダイス) ＞ 結果」に一致する正規表現（$1: 前の文、$2: ダイス、$3: 空白、$4: 結果）。
-// 「)」と「＞」の間は空白だけに限る。普通の発言（「(黒)の場合…＜POW×3＞ をロール」など）を
-// ダイスと間違えて整形しないため。
+// 「)」と「＞」の間は空白（7版は「ボーナス・ペナルティダイス[0]」も。$3 に含める）だけに限る。
+// 普通の発言（「(黒)の場合…＜POW×3＞ をロール」など）をダイスと間違えて整形しないため。
 // 「＜呪文名(基本000p)＞ 」のように、前の「＜」と対になる「＞」もダイスの結果とみなさない。
 // 先頭の ^ は、カッコの多い長文で一致しないときに、開始位置を変えて何度も探して固まるのを防ぐため。
-export const DICE_RESULT = /^(.*)\((.*)\)( *)＞(?<!＜[^＞\n]*＞) (.*)/m;
+export const DICE_RESULT = new RegExp(String.raw`^(.*)\((.*)\)( *${BONUS_DICE})＞(?<!＜[^＞\n]*＞) (.*)`, 'm');
 
 // 繰り返しロール（「x5 CCB<=50」など）の 1 回分「#番号 (ダイス) ＞ 結果」（$1: 番号、$2: 結果）。
 // ココフォリアのログでは「#番号」と結果の間が改行、整形したログを読み込み直すと空白になる
-export const REPEAT_ROLL = /#(\d+)\s+(\(.*\) *＞ .*)/g;
+export const REPEAT_ROLL = new RegExp(String.raw`#(\d+)\s+(\(.*\) *${BONUS_DICE}＞ .*)`, 'g');
 
 // 整形するシステム（ほかのシステムは本文をそのまま出力する）
-const FORMATTED_SYSTEMS = ['coc6', 'emoklore', 'insane', 'shinobigami'];
+const FORMATTED_SYSTEMS = ['coc6', 'coc7', 'emoklore', 'insane', 'shinobigami'];
+
+// 旧形式のログで、コマンドの次の行の先頭に書かれるシステム名
+const OLD_FORMAT_DICE_TEXTS = { coc6: 'Cthulhu', coc7: 'Cthulhu7th' };
 
 export default class LogRow {
   /**
@@ -82,12 +88,13 @@ export default class LogRow {
     if(isHideSecretDice && this.is_secret) return 'シークレットダイス';
     if(this.dice_rolls && FORMATTED_SYSTEMS.includes(system)) return this.formatRepeatRolls();
     const diceText = this.dice_type ? this.dice_type.class : '';
-    if(system == "coc6") {
+    if(system == "coc6" || system == "coc7") {
       if(this.is_oneline) {
         return this.body.replace(DICE_RESULT, `$1<br>\n<span class="dice ${diceText}">($2)$3＞ $4</span>`);
       } else {
         // 「Cthulhu : 」の空白を残す（整形したログを読み込み直したとき、この正規表現にまた一致させるため）
-        return this.body.replace(/(.*)\nCthulhu : (.*)/, `$1<br>\n<span class="dice ${diceText}">Cthulhu : $2\n</span>`);
+        const oldDiceText = OLD_FORMAT_DICE_TEXTS[system];
+        return this.body.replace(new RegExp(`(.*)\\n${oldDiceText} : (.*)`), `$1<br>\n<span class="dice ${diceText}">${oldDiceText} : $2\n</span>`);
       }
     }
     if(system == "emoklore" || system == "insane" || system == "shinobigami") {
