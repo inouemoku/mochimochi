@@ -1,13 +1,21 @@
 <template>
   <el-card shadow="never" class="mb-4 log-editor">
     <template #header>
-      <div class="clearfix">
+      <div class="log-editor__header">
         <span>ログ全文  <el-tooltip
           effect="dark"  placement="top-start">
           <el-button icon="QuestionFilled" link type="primary"></el-button>
-          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>名前をクリックすると文字色を変えられます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。<br/>Ctrl+Z（Mac は ⌘+Z）で操作を元に戻せます。やり直すときは Ctrl+Shift+Z（⌘+Shift+Z）を押します。</template>
+          <template #content>+ボタンを押すとログに見出しを追加することができます。ヘッダーにもリンクが追加されます。<br/>行ごと掴んで順序を入れ替えることができます。<br/>行をクリックすると選べます。Shift+クリックで範囲を、{{ modKey }}+クリックで1行ずつ選び足せます。選んだ行は、まとめて削除・文字色の変更ができ、どれかを掴むとまとめて移動できます。<br/>名前をクリックすると文字色を変えられます。<br/>磁石ボタンを押すと2回目に押した磁石ボタンまでの間にある同じタブ名の行をまとめることができます。<br/>Ctrl+Z（Mac は ⌘+Z）で操作を元に戻せます。やり直すときは Ctrl+Shift+Z（⌘+Shift+Z）を押します。</template>
         </el-tooltip>
         </span>
+        <!-- 選んだ行の一括操作 -->
+        <div v-if="selectedRows.length > 0" class="log-selection">
+          <span class="log-selection__count">{{ selectedRows.length }}行を選択中</span>
+          <el-button size="small" class="log-selection__color" :disabled="selectedSpeechRows.length == 0" @click="openSelectionColorPopover">文字色</el-button>
+          <el-button size="small" icon="Delete" @click="removeSelected">削除</el-button>
+          <el-button size="small" link @click="clearSelection">選択を解除</el-button>
+        </div>
+        <span v-else class="log-selection__hint">行をクリックで選択（Shift+クリックで範囲、{{ modKey }}+クリックで追加）</span>
       </div>
     </template>
     <!-- 行は掴んで並べ替える。見出しの入力欄は、文字を選べるよう掴む対象から外す。
@@ -25,13 +33,16 @@
       :fallback-tolerance="4"
       :fallback-on-body="true"
       :scroll-sensitivity="60"
-      @start="startEdit"
+      :class="{ 'is-multi-dragging': multiDragCount > 0 }"
+      @choose="chooseDrag"
+      @unchoose="unchooseDrag"
+      @start="startDrag"
       @end="endDrag"
     >
       <template #item="{ element: row, index }">
         <div class="log-editor__item">
           <!-- 整形したログと同じく、タブの背景色と左端のライン色を付ける。タブ名・名前・本文は 1 行に並べる -->
-          <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="rowStyle(row)" :data-row-key="rowKey(row)" class="draggable handle log-row">
+          <div v-if="!row.is_divider" v-show="selectedOutputTabs.includes(row.replaced_tab_name)" :style="rowStyle(row)" :data-row-key="rowKey(row)" :class="['draggable', 'handle', 'log-row', { 'is-selected': selectedKeys.has(rowKey(row)) }]" @click="selectRow($event, row)">
             <!-- ログの行数が多いと Element Plus のコンポーネントでは表示が重くなるため、
                  el-button・el-tag と同じクラスを付けた普通の要素で描く（見た目は Element Plus の CSS のまま） -->
             <div class="log-row__actions">
@@ -52,7 +63,7 @@
             </div>
           </div>
           <!-- 見出しの行。ボタンの位置はほかの行にそろえ、見出しは出力と同じ色の太字で、触れたときだけ入力欄の枠を出す -->
-          <div v-if="row.is_divider" :data-row-key="rowKey(row)" class="draggable handle log-row log-divider">
+          <div v-if="row.is_divider" :data-row-key="rowKey(row)" :class="['draggable', 'handle', 'log-row', 'log-divider', { 'is-selected': selectedKeys.has(rowKey(row)) }]" @click="selectRow($event, row)">
             <div class="log-row__actions">
               <button type="button" class="el-button el-button--small log-row__btn" title="この見出しの前に見出しを追加" @click="addRow(index)"><span>+</span></button>
               <span class="log-row__btn-space"></span>
@@ -81,7 +92,21 @@
       popper-class="speaker-color-popover mochi-color-popper"
     >
       <!-- 選んでいる途中の色はクリックした行にすぐ反映する（色コードの入力欄は Enter を待たずに反映する） -->
-      <div v-if="colorPopover.row" @input="handleColorInput">
+      <!-- 選んだ行の文字色（選択バーの「文字色」から開く）。行ごとに元の色が違うため、元の色の見本は出さない -->
+      <div v-if="colorPopover.rows" @input="handleColorInput">
+        <div class="mochi-color-head">
+          <span class="mochi-color-head__title">選んだ{{ colorPopover.rows.length }}行の文字色</span>
+          <span class="mochi-color-compare">
+            <span :style="{ backgroundColor: colorPopover.color }" title="選んでいる色"></span>
+          </span>
+        </div>
+        <el-color-picker-panel v-model="colorPopover.color" :predefine="predefineColors" :border="false" />
+        <div class="mochi-color-actions">
+          <el-button size="small" @click="closeColorPopover">キャンセル</el-button>
+          <el-button size="small" type="primary" @click="applyColor('selection')">選んだ行に付ける</el-button>
+        </div>
+      </div>
+      <div v-else-if="colorPopover.row" @input="handleColorInput">
         <!-- 誰の色かと、元の色（押すと戻す）・今の色の見本 -->
         <div class="mochi-color-head">
           <span class="mochi-color-head__title">「{{ colorPopover.row.name }}」の文字色</span>
@@ -93,8 +118,8 @@
         <el-color-picker-panel v-model="colorPopover.color" :predefine="predefineColors" :border="false" />
         <div class="mochi-color-actions">
           <el-button size="small" @click="closeColorPopover">キャンセル</el-button>
-          <el-button size="small" @click="applyColor(false)">この行だけ</el-button>
-          <el-button size="small" type="primary" @click="applyColor(true)">この発言者のすべての行（{{ speakerRowCount }}行）</el-button>
+          <el-button size="small" @click="applyColor('row')">この行だけ</el-button>
+          <el-button size="small" type="primary" @click="applyColor('speaker')">この発言者のすべての行（{{ speakerRowCount }}行）</el-button>
         </div>
       </div>
     </el-popover>
@@ -154,8 +179,16 @@
         ccfoliaLog: this.initialCcfoliaLog,
         attractFrom: null,
         dogs: [],
-        // 名前をクリックしたときの文字色の設定（target はクリックした名前の要素）
-        colorPopover: { visible: false, target: null, row: null, color: '', before: '' },
+        // 名前をクリックしたときの文字色の設定（target はクリックした名前の要素）。
+        // 選んだ行の文字色を変えるときは、row の代わりに rows に行を入れる（target は選択バーの「文字色」）
+        colorPopover: { visible: false, target: null, row: null, rows: null, color: '', before: '' },
+        // 選んでいる行（rowKey の集合）と、Shift+クリックで範囲を選ぶときの起点の行の rowKey
+        selectedKeys: new Set(),
+        selectAnchor: null,
+        // 選んだ行をまとめて動かしているときの行数（動かしていなければ 0。ほかの選んだ行を薄くするのに使う）
+        multiDragCount: 0,
+        // Mac は ⌘、ほかは Ctrl
+        modKey: undoKeyLabel().startsWith('⌘') ? '⌘' : 'Ctrl',
       }
     },
     emits: ['changeCcFoliaLog'],
@@ -164,14 +197,24 @@
       this.editBefore = null;
       // 文字色の設定を開く前の、クリックした行の色
       this.colorBefore = null;
+      // 選んだ行の文字色の設定を開く前の、それぞれの行の色（colorPopover.rows と同じ順）
+      this.colorBefores = [];
+      // 選んだ行の文字色の設定で、開いたときと違う色を選んだか
+      this.isColorPicked = false;
+      // 掴んだ行と一緒に動かす行数（chooseDrag で数え、startDrag で控えて endDrag で使う）
+      this.chosenCount = 0;
+      this.draggingCount = 0;
     },
     mounted() {
       document.addEventListener('mousedown', this.closeColorPopoverOutside, true);
+      // 選択のキー操作を先に受ける（Esc で文字色の設定を閉じたとき、選択まで外さないため）
+      document.addEventListener('keydown', this.handleSelectionKey);
       document.addEventListener('keydown', this.closeColorPopoverByKey);
     },
     beforeUnmount() {
       document.removeEventListener('mousedown', this.closeColorPopoverOutside, true);
       document.removeEventListener('keydown', this.closeColorPopoverByKey);
+      document.removeEventListener('keydown', this.handleSelectionKey);
     },
     methods: {
       rowKey,
@@ -222,13 +265,120 @@
         this.history.record(rowsEntry(label, this.ccfoliaLog, this.editBefore, snapshotRows(this.ccfoliaLog)));
         this.editBefore = null;
       },
+      // 行を掴んだ（まだ動かしていない）。選んでいる行を掴んだら、選んだ行をまとめて動かす。
+      // マウスについてくる行の複製は、動かし始めたときにこの行から作られるため、ここで行数の印を付けておく
+      chooseDrag(event) {
+        const row = this.ccfoliaLog.rows[event.oldIndex];
+        const count = this.selectedKeys.has(rowKey(row)) ? this.selectedRows.length : 0;
+        if (count < 2) return;
+        this.chosenCount = count;
+        event.item.dataset.dragCount = `${count}行`;
+        event.item.classList.add('is-multi-drag');
+      },
+      // 行を離した（動かさずにクリックしただけのときも呼ばれる）
+      unchooseDrag(event) {
+        this.chosenCount = 0;
+        this.multiDragCount = 0;
+        delete event.item.dataset.dragCount;
+        event.item.classList.remove('is-multi-drag');
+      },
+      // 動かし始めた。vuedraggable はイベントを後から出し、離したときは unchoose が end より先に届くため、
+      // まとめて動かす行数はここで控えておく（ほかの選んだ行を薄くするのも、クリックで一瞬薄くならないよう動かしてから）
+      startDrag() {
+        this.draggingCount = this.chosenCount;
+        this.multiDragCount = this.chosenCount;
+        this.startEdit();
+      },
       // ドラッグで並べ替えた（同じ位置に戻したときは記録しない）
       endDrag(event) {
+        const multiDragCount = this.draggingCount;
+        this.draggingCount = 0;
         if (event.oldIndex === event.newIndex) {
           this.editBefore = null;
           return;
         }
+        if (multiDragCount > 1) {
+          this.moveSelectedTo(this.ccfoliaLog.rows[event.newIndex]);
+          this.endEdit('選んだ行の移動');
+          return;
+        }
         this.endEdit('並べ替え');
+      },
+      // 掴んで動かした行（選んでいる行の 1 つ）の位置に、選んだ行を元の並び順のまま集める
+      moveSelectedTo(draggedRow) {
+        const rows = this.ccfoliaLog.rows;
+        const selected = new Set(this.selectedRows.map(toRaw));
+        const isSelected = (row) => selected.has(toRaw(row));
+        // 選んだ行は、動かす前の並び順にする
+        const moving = this.editBefore.rows.filter(isSelected);
+        const others = rows.filter(row => !isSelected(row));
+        // 掴んだ行を置いた場所より前にある、選んでいない行の数
+        const draggedIndex = rows.indexOf(draggedRow);
+        const position = rows.slice(0, draggedIndex).filter(row => !isSelected(row)).length;
+        this.ccfoliaLog.rows = [...others.slice(0, position), ...moving, ...others.slice(position)];
+      },
+      // 出力するタブの行か（出力しないタブの行は画面に出していないため、選ぶ対象にしない）
+      isRowVisible(row) {
+        return row.is_divider || this.selectedOutputTabs.includes(row.replaced_tab_name);
+      },
+      // 行をクリックして選ぶ。Shift+クリックで起点の行からの範囲、Ctrl（⌘）+クリックで 1 行ずつ足す・外す。
+      // 何も押さずにクリックしたらその行だけを選ぶ（その行だけを選んでいたら外す）
+      selectRow(event, row) {
+        // ボタン・名前（文字色）・見出しの入力欄・本文のリンクを押したときは選ばない
+        if (event.target.closest('button, input, label, a, .speaker-name')) return;
+        const key = rowKey(row);
+        const isAdd = event.ctrlKey || event.metaKey;
+        const rows = this.ccfoliaLog.rows;
+        const anchorIndex = this.selectAnchor == null ? -1 : rows.findIndex(x => rowKey(x) === this.selectAnchor);
+        if (event.shiftKey && anchorIndex >= 0) {
+          const index = rows.indexOf(row);
+          const [from, to] = anchorIndex < index ? [anchorIndex, index] : [index, anchorIndex];
+          const keys = rows.slice(from, to + 1).filter(this.isRowVisible).map(rowKey);
+          this.selectedKeys = new Set(isAdd ? [...this.selectedKeys, ...keys] : keys);
+          return;
+        }
+        this.selectAnchor = key;
+        if (isAdd) {
+          const keys = new Set(this.selectedKeys);
+          if (keys.has(key)) keys.delete(key);
+          else keys.add(key);
+          this.selectedKeys = keys;
+          return;
+        }
+        const isOnlyThis = this.selectedKeys.size === 1 && this.selectedKeys.has(key);
+        this.selectedKeys = isOnlyThis ? new Set() : new Set([key]);
+      },
+      clearSelection() {
+        this.selectedKeys = new Set();
+        this.selectAnchor = null;
+      },
+      // 選んだ行を削除する（Ctrl+Z で元に戻せる）
+      removeSelected() {
+        const count = this.selectedRows.length;
+        if (count === 0) return;
+        const selected = new Set(this.selectedRows.map(toRaw));
+        this.editRows('選んだ行の削除', () => {
+          this.ccfoliaLog.rows = this.ccfoliaLog.rows.filter(row => !selected.has(toRaw(row)));
+        });
+        this.clearSelection();
+        ElMessage({
+          type: 'info',
+          message: `${count}行を削除しました（${undoKeyLabel()} で元に戻せます）`,
+          duration: 2000,
+          grouping: true,
+        });
+      },
+      // 行を選んでいるときのキー操作。Delete（Mac は delete）で削除、Esc で選択を外す。
+      // 入力欄で文字を消しているときや、文字色の設定を出しているときは何もしない
+      handleSelectionKey(event) {
+        if (this.selectedKeys.size === 0 || this.colorPopover.visible) return;
+        if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+        if (event.key === 'Escape') {
+          this.clearSelection();
+        } else if (event.key === 'Delete' || event.key === 'Backspace') {
+          event.preventDefault();
+          this.removeSelected();
+        }
       },
       // 元に戻す・やり直したときに、磁石の選択を取り消す（行の位置が変わるため）
       resetSelection() {
@@ -242,13 +392,32 @@
         this.closeColorPopover();
         if (isSameName) return;
         this.colorBefore = row.color;
-        this.colorPopover = { visible: true, target: event.currentTarget, row, color: row.color, before: row.color };
+        this.colorPopover = { visible: true, target: event.currentTarget, row, rows: null, color: row.color, before: row.color };
       },
-      // 選んでいる途中の色を、色コードとして読めればクリックした行に反映する（履歴には記録しない）
+      // 選択バーの「文字色」を押したら、選んだ行（見出しは除く）の文字色の設定を出す（もう一度押したら閉じる）
+      openSelectionColorPopover(event) {
+        const isSameButton = this.colorPopover.visible && this.colorPopover.rows;
+        this.closeColorPopover();
+        if (isSameButton) return;
+        const rows = this.selectedSpeechRows;
+        if (rows.length === 0) return;
+        this.colorBefores = rows.map(row => row.color);
+        // 開いたときの色（1 行目の色）は、まだ選んだ色ではないため、ほかの色を選ぶまで行に反映しない
+        this.isColorPicked = false;
+        this.colorPopover = { visible: true, target: event.currentTarget, row: null, rows, color: rows[0].color, before: rows[0].color };
+      },
+      // 選んでいる途中の色を、色コードとして読めればクリックした行（選んだ行）に反映する（履歴には記録しない）
       previewColor(value) {
-        const { visible, row } = this.colorPopover;
+        const { visible, row, rows } = this.colorPopover;
         const color = normalizeColorCode(value);
-        if (!visible || !row || !color || color === normalizeColorCode(row.color)) return;
+        if (!visible || !color) return;
+        if (rows) {
+          if (!this.isColorPicked && color === normalizeColorCode(this.colorPopover.before)) return;
+          this.isColorPicked = true;
+          rows.forEach((x) => { x.color = color; });
+          return;
+        }
+        if (!row || color === normalizeColorCode(row.color)) return;
         row.color = color;
       },
       handleColorInput(event) {
@@ -257,14 +426,18 @@
       // 閉じる。「この行だけ」などを押さずに閉じたら、クリックした行を開く前の色に戻す
       closeColorPopover() {
         if (!this.colorPopover.visible) return;
-        const row = this.colorPopover.row;
-        if (row && row.color !== this.colorBefore) row.color = this.colorBefore;
+        const { row, rows } = this.colorPopover;
+        if (rows) {
+          rows.forEach((x, i) => { if (x.color !== this.colorBefores[i]) x.color = this.colorBefores[i]; });
+        } else if (row && row.color !== this.colorBefore) {
+          row.color = this.colorBefore;
+        }
         this.colorPopover = { ...this.colorPopover, visible: false };
       },
-      // 文字色の設定と名前以外の場所を押したら閉じる
+      // 文字色の設定と、名前・選択バーの「文字色」以外の場所を押したら閉じる
       closeColorPopoverOutside(event) {
         if (!this.colorPopover.visible) return;
-        if (event.target.closest?.('.speaker-color-popover, .speaker-name')) return;
+        if (event.target.closest?.('.speaker-color-popover, .speaker-name, .log-selection__color')) return;
         this.closeColorPopover();
       },
       // Esc で閉じる。元に戻す・やり直す（Ctrl+Z など。window で受けているためこちらが先に動く）の前にも、
@@ -273,15 +446,26 @@
         const key = event.key.toLowerCase();
         if (event.key === 'Escape' || ((event.ctrlKey || event.metaKey) && (key === 'z' || key === 'y'))) this.closeColorPopover();
       },
-      // 選んだ色をクリックした行だけ、またはその発言者のすべての行に付ける
-      applyColor(isAllRows) {
-        const { row } = this.colorPopover;
+      // 選んだ色を、クリックした行だけ（row）・その発言者のすべての行（speaker）・選んだ行（selection）に付ける
+      applyColor(target) {
+        const { row, rows } = this.colorPopover;
         const color = normalizeColorCode(this.colorPopover.color);
-        if (!row || !color) return;
+        if (!color) return;
+        if (target === 'selection') {
+          // 途中で反映した色をいったん戻してから付け直し、開く前の色を履歴に残す
+          rows.forEach((x, i) => { x.color = this.colorBefores[i]; });
+          const entry = changeRowsColor('選んだ行の文字色の変更', rows, color);
+          if (entry) this.history.record(entry);
+          this.colorBefores = rows.map(x => x.color);
+          this.closeColorPopover();
+          return;
+        }
+        const isAllRows = target === 'speaker';
+        if (!row) return;
         // 途中で反映した色をいったん戻してから付け直し、開く前の色を履歴に残す
         row.color = this.colorBefore;
-        const rows = isAllRows ? this.ccfoliaLog.rowsOfSpeaker(row.name) : [row];
-        const entry = changeRowsColor(isAllRows ? '発言者の色の変更' : '文字色の変更', rows, color);
+        const targetRows = isAllRows ? this.ccfoliaLog.rowsOfSpeaker(row.name) : [row];
+        const entry = changeRowsColor(isAllRows ? '発言者の色の変更' : '文字色の変更', targetRows, color);
         if (entry) this.history.record(entry);
         this.colorBefore = row.color;
         this.closeColorPopover();
@@ -364,6 +548,15 @@
       },
     },
     computed: {
+      // 選んでいる行（ログの並び順。出力しないタブの行は除く）
+      selectedRows() {
+        if (this.selectedKeys.size === 0) return [];
+        return this.ccfoliaLog.rows.filter(row => this.selectedKeys.has(rowKey(row)) && this.isRowVisible(row));
+      },
+      // 選んでいる行のうち、見出しでない行（文字色を変えられる行）
+      selectedSpeechRows() {
+        return this.selectedRows.filter(row => !row.is_divider);
+      },
       // 文字色の設定を出している発言者の行数
       speakerRowCount() {
         const row = this.colorPopover.row;
@@ -378,6 +571,8 @@
     watch: {
       initialCcfoliaLog: function(val) {
         this.ccfoliaLog = val;
+        // 別のログを読み込んだら、選んでいた行を外す
+        this.clearSelection();
       },
       ccfoliaLog: function(val) {
         this.$emit('changeCcFoliaLog', val);
@@ -431,6 +626,58 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   opacity: 0.95 !important;
   cursor: grabbing;
+}
+/* 見出し。右に選んだ行の操作（選んでいないときは選び方の説明）を出す */
+.log-editor__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 28px;
+}
+.log-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.log-selection .el-button + .el-button {
+  margin-left: 0;
+}
+.log-selection__count {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--el-color-primary);
+}
+.log-selection__hint {
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+}
+/* 選んでいる行。タブの背景色の上に薄い緑を重ね、枠を付ける */
+.log-editor .log-row.is-selected {
+  background-image: linear-gradient(var(--el-color-primary-light-8), var(--el-color-primary-light-8));
+  box-shadow: inset 0 0 0 2px var(--el-color-primary-light-3);
+}
+/* 選んだ行をまとめて動かしている間は、掴んだ行のほかの選んだ行を薄くする */
+.is-multi-dragging .log-editor__item:not(.sortable-ghost) .log-row.is-selected {
+  opacity: 0.4;
+}
+/* まとめて動かすときは、マウスについてくる行に動かす行数を出す */
+.log-editor__item.sortable-fallback.is-multi-drag {
+  overflow: visible;
+}
+.log-editor__item.sortable-fallback.is-multi-drag::after {
+  content: attr(data-drag-count);
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  background-color: var(--el-color-primary);
+  border-radius: 10px;
 }
 /* 名前をクリックすると文字色を変えられる（行はドラッグ用の手のカーソルのため、名前だけ指のカーソルにする） */
 .speaker-name {
